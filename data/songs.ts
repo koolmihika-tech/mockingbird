@@ -124,6 +124,7 @@ const ALL_SONGS: Song[] = [
     coverColor: "#D4C9A8",
     level: "2",
     displayName: "Placeholder",
+    archived: true,
     videoQueries: [
       "me gustas tu mano chao letra",
       "me gustas tu mano chao lyric video",
@@ -140,6 +141,7 @@ const ALL_SONGS: Song[] = [
     coverColor: "#C0A8C9",
     level: "2",
     displayName: "Placeholder",
+    archived: true,
     videoQueries: [
       "despacito luis fonsi",
       "despacito luis fonsi letra",
@@ -156,6 +158,7 @@ const ALL_SONGS: Song[] = [
     coverColor: "#A8B5C9",
     level: "2",
     displayName: "Placeholder",
+    archived: true,
     videoQueries: [
       "bailando enrique iglesias",
       "bailando enrique iglesias letra",
@@ -172,6 +175,7 @@ const ALL_SONGS: Song[] = [
     coverColor: "#C9A8A8",
     level: "2",
     displayName: "Placeholder",
+    archived: true,
     videoQueries: [
       "la bicicleta carlos vives shakira",
       "la bicicleta carlos vives shakira letra",

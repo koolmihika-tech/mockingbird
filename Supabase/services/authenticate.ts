@@ -127,15 +127,23 @@ export async function signInWithGoogle() {
   console.log("Google OAuth redirect URL:", result.url);
   const { params, errorCode } = getQueryParams(result.url);
   const code = params.code;
+  // The two failure stages are labelled so a TestFlight alert says where it broke:
+  // "redirect" = Supabase sent an error back instead of a code; "exchange" = the
+  // code came back but trading it for a session failed.
   if (!code) {
     const description = params.error_description ?? errorCode ?? "No auth code was returned.";
-    Alert.alert("Google Sign In Failed", description);
+    Alert.alert("Google Sign In Failed", `[redirect] ${description}`);
     throw new Error(description);
   }
 
-  const { data: sessionData, error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
+  // Pass the flow id from signInWithOAuth so the exchange uses this flow's own
+  // PKCE verifier rather than whichever verifier was stored most recently.
+  const { data: sessionData, error: sessionError } = await supabase.auth.exchangeCodeForSession(
+    code,
+    data.flowId ? { flowId: data.flowId } : undefined,
+  );
   if (sessionError) {
-    Alert.alert("Google Sign In Failed", sessionError.message);
+    Alert.alert("Google Sign In Failed", `[exchange] ${sessionError.message}`);
     throw sessionError;
   }
 
