@@ -1,0 +1,26 @@
+# Vocab bank
+
+A1–A2 Spanish vocabulary for lessons, grouped by CEFR sublevel and topic.
+
+| File | What it is |
+|---|---|
+| `words.txt` | Which words are in the bank, with their level and topics. **Edit this** to add, move or drop words. |
+| `entries.tsv` | Hand-written entries and corrections. Any filled cell overrides the source data. **Edit this** to fix a meaning, gender or example. |
+| `build_bank.py` | Joins the two files to the source data and writes the output. |
+| `../../data/vocab/bank.json` | Output for the app. |
+| `../../data/vocab/review.csv` | The same words as a spreadsheet, for checking by hand. Edits here are lost on rebuild. |
+
+Rebuild with `python ml/vocab/build_bank.py` (add `--download` the first time).
+
+Sublevels: sets such as weekdays, colors and numbers are pinned in `words.txt`.
+Everything else is split by frequency within its level and topic, so each
+sublevel covers every topic of its level. CEFR levels are not official: they
+combine the deck's labels, the iRead4Skills lexicon and hand judgement.
+
+## Sources and licences
+
+- [Language-Learning-decks](https://github.com/vbvss199/Language-Learning-decks): meanings and most example sentences. MIT, built on `wordfreq` data (CC BY-SA 4.0).
+- [doozan/spanish_data](https://github.com/doozan/spanish_data): frequency ranks (CC BY-SA 3.0, from hermitdave/FrequencyWords) and noun genders (CC BY-SA, from Wiktionary).
+- [iRead4Skills lexicons](https://zenodo.org/records/10889986): consulted when choosing levels. CC BY 4.0.
+
+These need crediting in the app. Check the share-alike terms before a paid launch.
