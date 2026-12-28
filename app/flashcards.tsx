@@ -1,13 +1,14 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Surface, Text, TouchableRipple } from "react-native-paper";
+import { AppScaffold } from "../components/AppScaffold";
+import { LevelCarousel } from "../components/LevelCarousel";
 import { useAppTheme, type AppTheme } from "../constants/theme";
 import { getLevelVocab } from "../data/lessonQuestions";
 import { getVocabDecks } from "../data/vocab/decks";
 import { useLevelProgress } from "../hooks/useLevelProgress";
-import { LevelCarousel } from "./LevelCarousel";
 
 type Icon = keyof typeof MaterialCommunityIcons.glyphMap;
 
@@ -41,9 +42,10 @@ const TOPIC_ICONS: Record<string, Icon> = {
 };
 const DEFAULT_TOPIC_ICON: Icon = "cards-outline";
 
-/** The Practice page's Flashcards tab: pick a level in the carousel, then one
- *  of its decks — the words from its lessons, or one vocab bank topic. */
-export function VocabDeckList() {
+/** Flashcards, opened from the Practice page: pick a level in the carousel,
+ *  then one of its decks — the words from its lessons, or one vocab bank
+ *  topic. */
+export default function FlashcardsScreen() {
   const router = useRouter();
   const theme = useAppTheme();
   const styles = useMemo(() => makeStyles(theme), [theme]);
@@ -54,15 +56,6 @@ export function VocabDeckList() {
   const locked = !!levelName && isLevelLocked(levelName);
   const decks = useMemo(() => (levelName ? getVocabDecks(levelName) : []), [levelName]);
   const lessonWordCount = useMemo(() => (levelName ? getLevelVocab(levelName).length : 0), [levelName]);
-
-  if (loading) return <ActivityIndicator color={theme.colors.primary} style={styles.message} />;
-  if (error || !levelName) {
-    return (
-      <Text variant="bodyMedium" style={[styles.message, styles.errorText]}>
-        {error ?? "No levels available yet."}
-      </Text>
-    );
-  }
 
   const renderDeck = (key: string, title: string, count: number, icon: Icon, route: string) => (
     <Surface key={key} elevation={0} style={[styles.deck, locked && styles.deckLocked]}>
@@ -94,36 +87,47 @@ export function VocabDeckList() {
   );
 
   return (
-    <>
-      <LevelCarousel
-        levels={levels}
-        statusOf={statusOf}
-        isLevelLocked={isLevelLocked}
-        initialLevelName={userLevel?.level_name}
-        onActiveChange={setActiveIndex}
-      />
-      <Text variant="titleMedium" style={styles.sectionLabel}>
-        Level {levelName} Decks
-      </Text>
-      {lessonWordCount > 0 &&
-        renderDeck("lessons", "Lesson words", lessonWordCount, "book-open-variant", `/levels/${levelName}/flashcards`)}
-      {decks.map((deck) =>
-        renderDeck(
-          deck.topic,
-          deck.title,
-          deck.entries.length,
-          TOPIC_ICONS[deck.topic] ?? DEFAULT_TOPIC_ICON,
-          `/levels/${levelName}/decks/${deck.topic}`
-        )
+    <AppScaffold title="Flashcards" back>
+      {loading ? (
+        <ActivityIndicator color={theme.colors.primary} style={styles.spinner} />
+      ) : error || !levelName ? (
+        <Text variant="bodyMedium" style={styles.errorText}>
+          {error ?? "No levels available yet."}
+        </Text>
+      ) : (
+        <ScrollView contentContainerStyle={styles.page} showsVerticalScrollIndicator={false}>
+          <LevelCarousel
+            levels={levels}
+            statusOf={statusOf}
+            isLevelLocked={isLevelLocked}
+            initialLevelName={userLevel?.level_name}
+            onActiveChange={setActiveIndex}
+          />
+          <Text variant="titleMedium" style={styles.sectionLabel}>
+            Level {levelName} Decks
+          </Text>
+          {lessonWordCount > 0 &&
+            renderDeck("lessons", "Lesson words", lessonWordCount, "book-open-variant", `/levels/${levelName}/flashcards`)}
+          {decks.map((deck) =>
+            renderDeck(
+              deck.topic,
+              deck.title,
+              deck.entries.length,
+              TOPIC_ICONS[deck.topic] ?? DEFAULT_TOPIC_ICON,
+              `/levels/${levelName}/decks/${deck.topic}`
+            )
+          )}
+        </ScrollView>
       )}
-    </>
+    </AppScaffold>
   );
 }
 
 const makeStyles = (theme: AppTheme) =>
   StyleSheet.create({
-    message: { marginVertical: 24 },
-    errorText: { color: theme.colors.error, textAlign: "center" },
+    spinner: { marginTop: 40 },
+    errorText: { color: theme.colors.error, textAlign: "center", marginTop: 40 },
+    page: { paddingTop: 20, paddingBottom: 48 },
     sectionLabel: { color: theme.colors.onBackground, marginHorizontal: 20, marginTop: 26, marginBottom: 12 },
     deck: {
       marginHorizontal: 16,

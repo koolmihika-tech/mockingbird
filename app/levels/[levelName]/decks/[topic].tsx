@@ -6,8 +6,8 @@ import { FlashCardCarousel, LEVEL_DECK_COLOR } from "../../../../components/Flas
 import { useAppTheme, type AppTheme } from "../../../../constants/theme";
 import { getVocabDecks } from "../../../../data/vocab/decks";
 
-/** Flashcards for one vocab bank topic at one level, opened from the Practice
- *  page's Flashcards tab. */
+/** Flashcards for one vocab bank topic at one level, opened from the
+ *  Flashcards page (app/flashcards.tsx). */
 export default function TopicDeckScreen() {
   const { levelName, topic } = useLocalSearchParams<{ levelName: string; topic: string }>();
   const theme = useAppTheme();

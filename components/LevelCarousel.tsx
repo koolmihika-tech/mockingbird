@@ -33,8 +33,7 @@ const STATUS_LABEL: Record<LevelStatus, string> = {
 const CARD_HEIGHT = 156;
 
 /** Snap-scrolling carousel of level cards (gradient by status) with page
- *  dots — the top of the Lessons page and the Practice tab's Flashcards
- *  section. Opens on `initialLevelName` (the user's level) once known.
+ *  dots — the top of the Lessons and Flashcards pages. Opens on `initialLevelName` (the user's level) once known.
  *  Tapping a card brings it to the center. */
 export function LevelCarousel({
   levels,
