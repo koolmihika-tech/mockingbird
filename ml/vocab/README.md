@@ -24,15 +24,18 @@ out of the bank above) into `../../data/vocab/extended/`, with the same topics
 and entry shape. **Nothing in the app reads it yet.** Rebuild with
 `python ml/vocab/build_extended.py` after `build_bank.py`.
 
-- `topics_extended.txt` holds the topic labels, words to drop and words marked
-  vulgar. **Edit this** to change them. Unlisted verbs go to "actions",
+- `topics_extended.txt` holds the topic labels, words to drop, and words marked
+  vulgar or sensitive. **Edit this** to change them. Unlisted verbs go to "actions",
   adjectives and adverbs to "description", nouns to "ideas".
 - Meanings and examples come straight from the deck and have only been checked
   by script. Review them before showing them to learners.
 - Levels are the deck's, except very common words rated B2 or higher become B1,
   and leftover A1-A2 words become A2.3. Sublevels go by frequency within each
   level and topic.
-- It has no `region` or `source` fields, and adds `vulgar`.
+- It has no `region` or `source` fields, and adds two markers. `vulgar` is true for
+  ordinary words that are also crude slang (*concha*); purely crude words are
+  dropped. `sensitive` lists any of `sex`, `drugs`, `violence`, or is empty.
+  Sex and drug words are dropped, except a few that are also about violence.
 
 ## Sources and licences
 

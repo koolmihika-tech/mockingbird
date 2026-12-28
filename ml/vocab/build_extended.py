@@ -34,6 +34,7 @@ from build_bank import DECK_POS, HERE, POS_NAMES, ROOT, TOPICS, UNRANKED, load_d
 OUT = ROOT / "data" / "vocab" / "extended"
 DEFAULT_TOPIC = {"v": "actions", "adj": "description", "adv": "description", "n": "ideas"}
 SUBLEVELS = {"B1": 3, "B2": 3, "C1": 2, "C2": 1}
+SENSITIVE = ("sex", "drugs", "violence")
 COMMON_RANK = 1500  # at least this frequent: never above B1
 
 # Words Wiktionary lacks in this spelling but which are worth keeping.
@@ -86,9 +87,9 @@ def is_derived(word: str, heads: set[str]) -> bool:
 
 
 def load_topics(path: Path) -> tuple[dict[tuple[str, str], list[str]], dict[str, set[str]], list[str]]:
-    """({(word, pos or ''): topics}, {"drop": words, "vulgar": words}, problems)."""
+    """({(word, pos or ''): topics}, {mark: words}, problems)."""
     topics: dict[tuple[str, str], list[str]] = {}
-    marks: dict[str, set[str]] = {"drop": set(), "vulgar": set()}
+    marks: dict[str, set[str]] = {k: set() for k in ("drop", "vulgar", *SENSITIVE)}
     problems: list[str] = []
     topic = None
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -154,7 +155,8 @@ def candidates(cache: Path, marks: dict[str, set[str]]) -> tuple[list[dict], Cou
                 level = "B1"
             out.append({
                 "word": word, "pos": pos, "gender": gender, "translation": e["translation"], "level": level,
-                "rank": rank, "vulgar": word in vulgar, "example": {"es": e["es"], "en": e["en"]},
+                "rank": rank, "vulgar": word in vulgar,
+                "sensitive": [k for k in SENSITIVE if word in marks[k]], "example": {"es": e["es"], "en": e["en"]},
             })
     out.sort(key=lambda e: (e["rank"], e["word"]))
     return out, dropped
@@ -170,6 +172,10 @@ def build(cache: Path) -> tuple[list[dict], Counter, list[str]]:
         e["topics"] = topics[keys[0]] if keys else [DEFAULT_TOPIC.get(e["pos"], "core")]
     problems += [f"topics_extended.txt: {w} is not an extended word" for w, _ in topics.keys() - used]
 
+    known = {e["word"] for e in words}
+    for k in ("vulgar", *SENSITIVE):
+        problems += [f"topics_extended.txt: [{k}] {w} is not an extended word" for w in sorted(marks[k] - known)]
+
     groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for e in words:  # already in frequency order
         groups[e["level"], e["topics"][0]].append(e)
@@ -180,7 +186,7 @@ def build(cache: Path) -> tuple[list[dict], Counter, list[str]]:
 
     order = list(TOPICS)
     words.sort(key=lambda e: (e["sublevel"], order.index(e["topics"][0]), e["rank"], e["word"]))
-    keys = ("word", "pos", "gender", "translation", "level", "sublevel", "topics", "vulgar", "rank", "example")
+    keys = ("word", "pos", "gender", "translation", "level", "sublevel", "topics", "vulgar", "sensitive", "rank", "example")
     for e in words:
         e["pos"] = POS_NAMES[e["pos"]]
     return [{k: e[k] for k in keys} for e in words], dropped, problems
@@ -193,11 +199,12 @@ def write(words: list[dict]) -> None:
     (OUT / "bank.json").write_text(f'{{\n"topics": {head},\n"words": [\n{rows}\n]\n}}\n', encoding="utf-8", newline="\n")
     with (OUT / "review.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["sublevel", "topic", "word", "pos", "gender", "translation", "example_es", "example_en", "extra_topics", "vulgar", "rank"])
+        w.writerow(["sublevel", "topic", "word", "pos", "gender", "translation", "example_es", "example_en", "extra_topics", "vulgar", "sensitive", "rank"])
         for e in words:
             w.writerow([
                 e["sublevel"], e["topics"][0], e["word"], e["pos"], e["gender"] or "", e["translation"], e["example"]["es"],
-                e["example"]["en"], " ".join(e["topics"][1:]), "yes" if e["vulgar"] else "", e["rank"],
+                e["example"]["en"], " ".join(e["topics"][1:]), "yes" if e["vulgar"] else "",
+                " ".join(e["sensitive"]), e["rank"],
             ])
 
 
