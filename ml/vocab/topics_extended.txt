@@ -1,0 +1,666 @@
+# Topics for the extended vocab bank (build_extended.py). Same topics as
+# words.txt. Words not listed here default to: verbs "actions", adjectives and
+# adverbs "description", nouns "ideas". word/n picks one part of speech.
+# A word under several topics gets the first as its main topic.
+# [drop] leaves words out; [vulgar] only marks them.
+
+
+
+
+[greetings]
+agradecimiento bendición brindis condolencia cortesía dedicatoria despedida felicitación homenaje pésame
+recibimiento reencuentro reverencia
+
+[core]
+acá adónde adonde aparte apenas asimismo aun cualquier cuanto dondequiera ídem inclusive mero ningún presto
+quizá repente respecto salvo sendos siquiera tal través viceversa
+
+[numbers]
+acre álgebra algoritmo altitud anchura ángulo aritmética billón binomio calcular cálculo cápita celsius
+centenar ciento cifra cilindro circunferencia cociente coeficiente cómputo cono conteo cota cuadrícula
+cuadrilátero cuádruple cuantía cuantificar cuantitativo cuarteto cúbico cucharadita cuota decena decimal
+densidad diámetro dígito dineral dúo duodécimo duplicar ecuación enésimo esfera espesor estadística exceso
+fracción galón geometría gota gradiente grosor hectárea hexagonal impar kilogramo legua libra longitud
+matemática máximo mayoría medición medida medir miligramo milímetro milla millar millardo mínimo montón
+múltiple multiplicación multiplicidad numeración numeral numérico onza palmo penúltimo pirámide pizca polígono
+porcentaje primario promedio pulgada puñado quilate quincena/n quinteto rasero ratio rectángulo recuento resto
+sinnúmero suma sumo tasa teorema tercio terna tonelada trapecio treintena trigésimo trillón trío triple
+undécimo unidad vector veintena veinticinco veinticuatro veintidós veintinueve veintiocho veintiséis
+veintisiete veintitrés veintiún veintiuno vértice vigésimo voltio volumen yarda
+
+[time]
+actualidad actualmente agenda ahorita alba albor almanaque amanecer ancestral aniversario anochecer antaño
+antelación antemano anterioridad anteriormente antiguamente antigüedad anual anualmente aplazamiento aplazar
+arcaico atraso aurora añito bicentenario bis caducar centenario constantemente contemporáneo continuamente
+crepúsculo cronograma cronología cronómetro cuaresma cuatrimestre datar década decenio definitivamente demora
+demorar diariamente diurno dominical duración duradero efeméride efímero entretanto estacional estival etapa
+eternamente eternidad eterno fase feriado festividad finalmente frecuencia frecuentemente fugaz futurista
+infinidad inicialmente inmediatamente inmediatez inmediato inminente instantáneo instante interanual intervalo
+invernal jornada jubileo jurásico lapso letargo lustro madrugada madrugar matutino medieval mensual
+mensualidad mensualmente milenario milenio natalicio nochebuena nochevieja nocturno ocasionalmente ocaso
+otrora pacha paleolítico perdurar periodicidad período periodo permanente perpetuidad perpetuo plazo porvenir
+posguerra postergar posteridad posterior posterioridad posteriormente postguerra prehistoria prehistórico
+prematuro pretérito previamente previo primaveral prórroga provisional próximamente puntualidad quincena
+quincenal ratito recién recientemente renacimiento repentinamente repentino retardo retrasar semanal
+semanalmente semestral semestre setiembre sexenio simultáneamente simultáneo solsticio súbitamente súbito
+tardanza tardío temporal temporalmente transcurrir transcurso transitorio trienio trimestral trimestre
+últimamente venidero vespertino vigencia vigente víspera
+
+[people]
+aborigen acompañante adolescencia adonis adultez adversario afgano aficionado afiliado afroamericano
+afrodescendiente albanés albano albino aldeano alias allegado americanista ancestro andaluz andino anfitrión
+anglo anglosajón antagonista antecesor antepasado antioqueño apodo aprendiz árabe arábigo aragonés argelino
+argento aristócrata armenio asiático asturiano ateniense austriaco austríaco baby balear barcelonés bastardo
+bebe bejarano belga benefactor bengalí bielorruso bisexual boba boliviano bonaerense boricua bosnio brasilero
+bretón bufón búlgaro burgués cadáver campesino canalla caníbal cantábrico capitalino captor caradura caribeño
+carioca castellano catalán celta centroafricano centroamericano chabón chacho chamo chamorro chaparro
+charlatán charro chava chaval chavo checo chiquillo chiquito chola cholo chusma ciudadanía cobarde compatriota
+compi cómplice conciudadano concursante confidente conocido contendiente contrincante cordobés coreano
+costarricense criatura crío criollo croata cui dama damnificado danés deceso defunción demografía descendiente
+desconocido difunto doncella ecuatoriano egipcio emigración emigrado emigrante eminencia enano enemigo
+entierro ermitaño escandinavo escocés eslavo eslovaco espartano etíope etnia étnico exiliado expatriado
+experto extremeño fallecido fallecimiento fanático farsante femenino feminidad filántropo filipino finlandés
+forastero friki fugitivo funeral galán galés gallego galo gaucho gay geek genealogía género genio gentío
+gentuza georgiano germánico germano gigante gitano godo gordita granadino gringa gringo guacho guaraní
+guatemalteco habitante hembra héroe heroína heterosexual hindi hindú hippie hipster hispánico hispanidad
+hispano hispanoamericano hispanohablante hombría homosexual homosexualidad hondureño huérfano huésped
+humanidad humano húngaro ibérico ibero iberoamericano idealista identidad idiota imbécil impostor indígena
+indigente indio individuo indonesio inmigración inmigrante integrante intruso iraní iraquí islandés israelí
+israelita jordano jovencita jovencito kurdo latino leonés lesbiana libanés libio líder ligue limeño llanero
+lolo lombardo londinense lugareño luso macedonio macho madridista madrileño madurez malagueño malandro malauí
+malayo maleante malhechor mamarracho manchego mandarín marroquí mártir masculinidad masculino mediterráneo
+mejicano mellizo mendigo mendocino mentor mestizo migración migrante milanés millennial minita minoría mongol
+montañés morisco moro morocho morra mozo muchedumbre multitud murciano naco napolitano nativo negrito nena
+nene neoyorquino nerd nica nicaragüense nigeriano niñez niñito nómada norcoreano nórdico norteamericano
+noruego novato occidental ocupante oponente oriental oriundo otomano paisa paisano pakistaní palestino
+palomino panamericano panameño paraguayo parisino participante patán paulista perdedor persa piba pibe pibito
+pillo pionero platense plebeyo poblador pobrecito portador porteño poseedor predecesor principiante prodigio
+profesionista prófugo prójimo pubertad puertorriqueño quechua racial ratero raza refugiado residencia
+residente rioplatense rival romano rumano saharaui salvadoreño saqueador saudí saudita secuaz senior sepelio
+serbio seudónimo sevillana sevillano sexo señoría señorito simpatizante sinvergüenza sirenita sirio
+sobrenombre sobreviviente socio somalí soviético soñador subsahariano sucesor sudafricano sudamericano sueco
+suizo sujeto sultana superviviente surcoreano tailandés tamil tártaro televidente thai tibetano tico tipa
+titular toledano toscano tramposo transexual transgénero travesti tribal tribu troyano tucumano turco
+ucraniano uruguayo vagabundo valenciano vándalo vaquero varón varonil vasallo vasco vato vecindario vejez
+velorio vencedor veneciano venezolano veracruzano veterano viejito vietnamita vikingo villano visitante
+vizcaíno wacho yankee yanqui
+
+[family]
+abuelito adopción adoptar adoptivo adulterio ahijado amante amiguito amistoso apareamiento bautizo bisabuela
+bisabuelo camarada camaradería casamiento casar comadre compadre compañerismo compinche compromiso concubina
+consorte convivir conyugal cónyuge criar cuñada descendencia dinastía divorciado divorciar divorcio engendrar
+estirpe fecundidad filial fraternal fraternidad genealógico heredar heredero herencia hermanastro hermandad
+hermanita hermanito hijito incesto infidelidad intrafamiliar ligue linaje madrastra mama mami mamita maternal
+maternidad materno matrimonial mayorazgo mimar natalidad noviazgo nuera nupcial padrastro padrino papi papito
+parental parentesco paternal paternidad paterno patriarca patriarcado poligamia pretendiente primogénito
+progenitor prole reconciliar solterón tata tita tutor unión vástago viuda viudo yaya yerno
+
+[body]
+ADN abdomen abdominal aborto abstinencia acné acostado acostar acupuntura adelgazar adicción adrenalina
+afección agonía agonizar agotamiento aguante agudo ahogo alcoholemia alcoholismo alérgico aliento amamantar
+aminoácido amnesia ampolla amputación anal analgésico anatomía anemia anestesia aneurisma angina anorexia
+ansiedad antebrazo antibiótico anticonceptivo anticuerpo antidepresivo antídoto apéndice apendicitis arañazo
+arruga arteria arterial articulación artritis asfixia asma atrofia auditivo autismo autopsia axila ayunar baba
+bacteria bacteriano barbilla barriga bazo bíceps bienestar bilis biopsia bisturí boquita botiquín bronquitis
+brote bucal cabellera cabello caca cadera cagar calambre calavera calcio callo calmante calvicie calvo camilla
+cana cáncer canilla cansancio capilar cápsula carcinoma cardiaco cardíaco cardio cardiología cardiovascular
+caries carita cartílago caspa castración ceguera célula celulitis cerebral cervical cesárea cicatriz ciego
+cigarrillo cigarro circuncisión cirrosis cirugía clavícula clínico clítoris cloroformo coagulación coito cojo
+colágeno cólera colesterol coleta colmillo colon columna coma complexión comprimido condón conmoción
+consultorio contagiar contagio contagioso convulsión córnea coronavirus corporal costilla costra covid craneal
+cráneo cresta cromosoma crónico cuarentena culo curación curandero cutáneo cutis demencia dengue dentadura
+dental deposición depresión derrame deshidratación desintoxicación desmayar desmayo desnutrición diabetes
+diabético diafragma diagnosticar diagnóstico diálisis diarrea digerir digestión digestivo discapacidad
+discapacitado disfunción dislexia dolencia donante dopaje dopamina dorsal dorso dosis drenar drogadicción
+drogadicto ebriedad ebullición edema embriaguez embrión encía enfermar enfermería enfermizo engordar entraña
+entrepierna envenenamiento enzima epidemia epidemiología epidermis epilepsia erección escalofrío esclerosis
+escroto esguince esófago espasmo esperma espermatozoide espina esqueleto esquizofrenia estatura esteroide
+estomacal estreñimiento estría estupefaciente excremento extremidad eyaculación facial fallecer farmacéutico
+fármaco fatiga fecundación femoral fémur fertilización feto fibrosis figura físico fisiología fisioterapia
+flequillo fobia fractura frente fumador ganglio gangrena gástrico gastritis gen gene genital genoma germen
+gestación ginecología glándula glóbulo glucosa glúteo gonorrea grano gusto hemoglobina hemorragia hemorroide
+hepático hepatitis hernia herpes hidratación hígado higiene hinchazón hipertensión hipotermia hocico
+homeopatía hormona hormonal hospitalización ibuprofeno implantación implante inanición incubación infarto
+infección infeccioso infectar inflamación influenza ingle inhalación inhibidor inmune inmunidad insomnio
+insulina intestinal intestino intoxicación inyección inyectar iris jeringa labial lacio lactancia lactante
+latir lepra leproso lesión leucemia ligamento linfocito linfoma llaga lóbulo lomo lumbar lunar lupus malaria
+malestar malnutrición mama manco mandíbula manita maquillar mareo masaje masturbación matriz mear mechón
+medicación medicinal médula melena mella membrana meningitis menopausia menstruación mental mentón metabólico
+metabolismo metástasis meñique microbio migraña miocardio miope miopía moco molar morbo mordedura moretón
+mucosa mudo muleta muscular musculatura músculo muslo mutación nacido nasal náusea nervio neumonía neurología
+neurona neuronal neurosis nicotina nodriza nuca nudillo nudo nutrición nutricional nutricionista nutriente
+obesidad obeso obstetricia ocular odontología oftalmología ojera ojito olfato ombligo oncología operar oral
+órgano orgasmo orina orinar óseo ovario óvulo oxigenado paladar paliativo palma palmar páncreas pandemia
+paracetamol parálisis paranoia parásito parir párpado parto patilla patita patología peca pediatría peinado
+pelaje pellejo peluca pelvis pene pestaña peste pezón picadura pié píldora pipí pisada placebo placenta plaga
+plaqueta plasma polio poro prescripción preservativo presión próstata proteína prótesis psicosis psicoterapia
+psiquiatría psiquiátrico psiquis pulmón pulmonar pulso pupila pus puño quemadura quimio quimioterapia
+quirófano quirúrgico quiste radiografía radioterapia reanimación recaída recto recuperación regazo
+rehabilitación renal reojo reposo respiratorio retina rizo riñón roncar rostro saliva saludable sanación sanar
+sangrado sangrar sanguíneo sanidad sanitario sarampión sebo secuela semen seno sensorial serotonina seso
+sexualidad sida sien sífilis silueta síndrome síntoma sobredosis sobrepeso sodomía sordera spa sudor suspiro
+sutura tabaco tableta tacto talle talón taquicardia tatuaje tejido tendón terapéutico terapia testosterona
+teta tez tiroides torácico tórax torso toxicidad toxina tragar transfusión transpiración transplante trasero
+trasplante trastorno tratamiento trauma traumatismo trenza trombosis tuberculosis tuerto tumor úlcera
+ultrasonido útero vacuna vacunación vacunar vagina varicela vejiga vello vena venda vendaje verruga vértebra
+vertebral vértigo vesícula vientre vigoroso viral viruela virus vomitar vómito vulva
+
+[food]
+aceituna ácido aderezo agar agridulce agrio aguardiente ahumado ahumar ají albahaca alfajor alfalfa alga
+alimentación alimentar alimentario alimenticio alita almeja almendra almidón aloe amargo amasar anguila antojo
+apetito apio arándano arepa aroma asado asador asar avena ayuno azafrán azucarero añejo bacalao bacon banana
+banano banquete barbacoa barman batata batida baya bellota berenjena birra bocado bocina bolillo bollo bombón
+botana brandy brindar brócoli burrito buñuelo cacao caducidad cafeína calamar caldo caloría camarón canela
+canelo canelón cantina capuchino carbohidrato carnero cáscara castaña catar catarina catering cava caviar
+cebada centeno cervecería cervecero ceviche champagne champán champaña cheddar chef chela chicha chicharrón
+choclo chocolatada churro cilantro cítrico cocción cocer cocido cóctel coctel col colador colorante comensal
+comestible comino condimento confitería conserva costilla coñac cremoso croqueta crujiente culinario cupcake
+curry damasco degustación degustar devorar dona donut dulzura elote emborrachar embutido espárrago especia
+espiga estofado exprimir exquisito extracto fermentación festín fiambre fibra filete frambuesa frutal frutilla
+galletita gamba gaseosa gastronomía gastronómico gelatina gin ginebra glucosa gluten golosina granada grano
+guarnición guayaba guinda guisante guiso gula haba hambriento heladería higo hongo hornear hortaliza infusión
+ingrediente jalea jengibre jerez jugoso kiwi lácteo lactosa langosta laurel lechería legumbre levadura licor
+licuado lima macarrón macedonia maduro mandarina mandioca manjar manteca manzanilla marañón marisco masa
+masticar mate mayonesa mejillón membrillo menta merendar merengue merluza mesón mezcal miga mijo milanesa
+moler mora morcilla morera mostaza nabo nacho nata nopal nutrir nutritivo oliva olivar orégano orgánico ostra
+palito palta panceta panqueque papaya papita parador parrilla pasa pastelito paté pechuga pepa perejil picada
+picado pimentón pincho pizzería podrido polenta pomelo porción poroto potable pozole puchero pulpa pulpo puré
+quinua ración ramen rancio rebanada refrigerante rellenar remolacha repollo repostería rodaja romero ron rosca
+saborear sake salame salar salitre salvia sardina sazón sediento semilla servir sésamo seta shot sidra soda
+soja sorbo sorgo soso soya sustento taberna tallarín tamal tamarindo tequila ternera tierno tinto tofu tomarse
+tomillo tónica tortita trago trigo trozo trucha trufa tupper vainilla vegano vegetal vodka whiskey whisky
+yogurt yuca ñoqui
+
+[home]
+acondicionador aguja alacena alambrado alambre alarma alberca albergar alcoba alero alfiler almacenar
+alojamiento alojar antesala aposento arrendador aseo ático azotea azulejo balde baldosa balneario banqueta
+baranda barandilla barda barniz barraca barril barrote basurero baúl bañar bisagra bodega bombonera box brasa
+brocha buró butaca cabaña cacerola cafetera cal caldera caldero calefacción calentador camarote camerino
+canasta candado candela carbón carcasa casero caseta casilla casita casona cazo cazuela cañería cemento
+cenicero cercado cerco cerradura cerrojo cesto chalet chapa choza cimiento cinta cisterna clóset cobertizo
+cobija cobijo cochera cofre cojín colada colcha columna combustión compartimento compartimiento compuerta
+congelador contenedor corcho cordel cornisa costal cubeta cubierta cuenco cuna decoración decorar departamento
+desagüe desinfección desinfectante desorden despensa destornillador desván detergente doméstico domiciliario
+domicilio electrodoméstico empedrado encendedor enchufar enchufe ensuciar escalinata escalón escuadra esponja
+estantería farol florero foco fogata fogón fontana fósforo frasco frazada frigorífico gancho gel goteo gotera
+grilla guardarropa habitacional habitar hacha hamaca heladera hilo hollín hormigón horquilla hospedaje huerto
+implemento inmobiliaria inmueble inodoro inquilino insecticida interruptor jacuzzi ladrillo lavadero lecho
+lejía leña licuadora lija litera llavero lona losa lounge maceta machete mampostería manguera manija mansión
+mantel mecha mesita microonda mimbre mobiliario moho morada mosaico motosierra mudanza mudar mugre muro pala
+palanca pañal paño peldaño pelusa percha persiana pico pila pilar pinza pomo porche portal portero portón
+propietario radiador rampa recámara recibidor reciclaje recipiente regadera reja rejilla reparación repisa
+residencia residencial retrete revocado revoque rinconada rodillo ropero sierra soga sombrilla tabique tablón
+taburete taladro tapadera tapete tapia tapiz tapón tarro tazón teja tender termo tetera tinte toallita tocador
+toldo tornillo tostadora trapo trasto tubería tuerca umbral utensilio vajilla valla vasito ventanal ventilar
+verja vestíbulo vestidor viga vitrina vivienda water yeso zócalo
+
+[clothing]
+albornoz alpargata ámbar anteojo arete aro atuendo bata bato bikini boina bolsón bordado bordar botín braga
+brazalete broche cachemira calza calzado calzón calzoncillo capa capote capucha careta casco/n caucho chaleco
+chancla colgante confección cordón corpiño corsé cosmética cosmético costura cremallera cristal cuero delantal
+depilación descalzo desnudar desodorante diadema diamante diseñador disfrazar encaje envoltorio escote esmalte
+esmeralda estampado estrenar faja fragancia franela gafa gala gema guardarropa hábito huso indiana
+indumentaria jade jean jersey joyita látex lazo lencería lente lino loción lona lucir malla manga manicura
+mantilla manto máscara mascarilla medallón media minifalda modelaje modista monedero nylon pantufla parche
+pasarela pendiente/n percha perla peto pichi piqué playera pollera poncho puño rayón remera retazo rubí saco
+sastre sobretodo solapa sostén suela sujetador tacón tanga tejer tejido terciopelo textil tirante toga túnica
+turbante turquesa uniforme velo vestidura vestimenta vestuario visera zafiro zapata
+
+[city]
+Amazonía Iberoamérica Norteamérica Noruega Oceanía Palestina Suiza abadía acá acceso acuario adobe afueras
+alameda albergue alcaide alcaldía alcantarilla alcázar aldea alfarería altar alumbrado anfiteatro arcada
+arrabal asentamiento asfalto asilo astillero atrio auditorio austral ayuntamiento azotea barriada barrial
+basílica bazar bodega boulevard boutique bulevar burdel cabaret calabozo calleja callejero callejón calzada
+cantina cantón capilla capitolio carpa casal casco caserío casino catacumba centralidad céntrico cercanía
+cervecería circunscripción circunvalación ciudadela coliseo colmado comarca comisaría comuna condado confín
+conservatorio consistorio consulado contaduría conurbano convento correccional costanera cripta cruce cuartel
+cúpula dique distrital distrito edificación ejido embajada emplazamiento enclave encrucijada entorno ermita
+estado estatua explanada fachada faro favela fortaleza fundición funeraria galería galpón glorieta granero
+guardería hábitat hangar hemeroteca herrería hipódromo hostel hostelería inmediación intersección juzgado
+kiosco locación local localidad localización lonja maestranza mall manicomio matadero mausoleo mazmorra
+mercadillo meridional merindad metrópoli metrópolis metropolitano mezquita mirador mojón molino monasterio
+monumento morgue motel muelle municipal municipalidad municipio muralla necrópolis nordeste noreste noroeste
+norteño notaría obelisco observatorio occidente orfanato orientación oriente pabellón palacio panteón
+papelería paradero paraje parroquia pasarela pavimentación pavimento pazo peatonal península penitenciaría
+pensión perfumería periferia perrera poblado poblamiento polideportivo pórtico posada prisión prostíbulo
+provincia provincial proximidad pueblito puerto quinta quiosco rascacielos recinto refinería refugio regional
+residencia resort reubicación rincón rotonda rúa ruina rumbo rural sanatorio saneamiento santuario sede
+septentrional sepulcro sepultura shopping sinagoga subregión suburbio sudeste sudoeste sureste sureño suroeste
+taberna taller templo terminal territorial territorio torreón tribunal tumba túnel urbanismo urbanización
+urbano urbe vecinal vecindad vecindario vereda vertedero viaducto vialidad vidriera villa zoo
+
+[travel]
+abordaje acampada acelerador aduana aduanero aéreo aeródromo aerolínea aeronáutico aeronave afluencia airbag
+alojamiento alojar ancla andante andanza ariete arribar atajo atasco aterrizaje aterrizar atlas atropellar
+atropello auto autódromo automovilista automovilístico autovía aviación aviador avioneta balsa barca bergantín
+bici bocina bodega bordo brújula buque bus cabalgar cabotaje caminante camionero camioneta campamento canoa
+capitán/n capó caravana carpa carrero carreta carretero carretilla carril carrocería carroza carruaje casco/n
+chasis chofer chófer choque ciclista cohete colisión combustible conducción congestión coordenada copiloto
+corbeta crucero cubierta depósito desembarcar desembarco despegar despegue desplazamiento destino desvío
+diésel dron ecoturismo eje embajada embarcación embarcadero embarcar embarque embrague escala escalada
+escapada escolta estadía estancia estrada estribo excursionista éxodo expedición extranjería ferrocarril
+ferroviario ferry flotilla folleto fragata fronterizo furgón galera gira grúa hélice internación itinerante
+itinerario jeep jinete kayak lancha lanzadera licencia locomoción locomotora maletero maletín maquinista marea
+marinero marino marítimo mástil metrobús módulo motel motociclista motor motora naufragio náufrago náutico
+naval nave navegación navegante navegar naviera navío neumático ómnibus parabrisas paracaídas paracaidista
+parachoques paraje partida pasaje pasajero patín peaje peatón peregrinación peregrinaje peregrino periférico
+periplo pista popa portuario proa procedencia puntero radiador recorrido regreso remar remo remolque
+repatriación reserva retorno retrovisor riel rotor ruta safari scooter sedán senda sendero señalización
+submarino subte tanque teleférico ticket timón todoterreno tour tráiler tramo transbordador transeúnte
+transitar tránsito transportación transportista tranvía trasladar traslado travesía trayecto trayectoria
+trazado triciclo trineo trip tripulación tripulante trocha turbina turbulencia utilitario vado vagón valija
+velero viajero vial viático visa visado volante yate
+
+[work]
+adiestramiento administración administrador administrar administrativo agenda agente agricultor agroindustria
+agrónomo aguinaldo albañil albañilería analista antropólogo apoderado aprendiz aprendizaje armero arqueólogo
+arquitectura artesanal artesanía artesano asalariado ascender ascenso asesor asesoría asistente aspirante
+astronauta astrónomo auditor auditoría autogestión auxiliar banquero barbero becario bibliotecario biógrafo
+biólogo bufete camarera camionero campesinado capacitación capacitado capacitar capataz cargo carnicero
+carpintería cerrajero chamba chef chequeo cirujano coach cobrador cofundador colaborador colega colocación
+comerciante comisionado comprador conferencia consejero conserje consorcio construcción constructor
+constructora consultor consultoría contabilidad contable contador contratación contratante contratista
+cooperación cooperativa coordinador corporación corporativo criada criado cuidador curador currar currículo
+currículum curro departamento dependiente desarrollador desempeñar desempeño desempleado desempleo designación
+despacho despido destitución detective dimisión dimitir directiva directivo dirigente diseñador distribuidor
+economista ejecutivo empleador emplear emplearse emprendedor emprendimiento empresariado empresarial
+empresario encargado enfermera ensamblaje ensamble entrenador entrevistador entrevistar envasado especialidad
+especialista especialización espía estilista exjefe expediente experto explotador fabricación fabricante
+fabricar factoría faena farmacéutico fiscal físico formulario franquicia freelance funcionario fundador
+ganadería ganadero gasoducto geólogo gerencia gerencial gerente gestión gestionar gestor ginecólogo
+gratificación gremial gremio guardabosque guardaespaldas hacendado herramienta herrero hidrocarburo holding
+honorario hostelería huelga huelguista inactividad industria industrial informático ingeniería innovación
+inspector intermediario internado intérprete interventor investigador jardinería jefatura jornada jornal
+jornalero joyero jubilación jubilado jubilar junta jurista labor laborable laboral laborar labrador labranza
+laburo librero liderar limpiador lugarteniente magnate mánager manager mantenimiento manualidad manufactura
+manufacturero maquinaria marinero masajista matemático mayordomo mediador mensajero metalurgia minería minero
+modelo moderador montaje multinacional negociador networking neurólogo nombramiento nómina notario obrero
+ocupación ocupacional oficial oficio oleoducto operador operario organizador panelista paramédico pasante
+pasantía pastor patrocinador patrocinio patrón patronal patrono pediatra pega pensionado pensionista peón
+perito petroquímica pistolero planificación planificar plantilla plusvalía portero postulación postulante
+practicante presencial procurador producción productividad productivo productor profesional profesionalidad
+profesionalismo programador proletariado proletario promotor prostitución prostituta psicólogo psiquiatra
+publicista pyme quehacer rectoría relevo remuneración remunerado renuncia renunciar reparador repartidor
+reportero representante salarial sastre secretaria secretaría sicario sindical sindicalismo sindicalista
+sindicato síndico sirviente sobrecarga sociólogo soldadura solicitante solicitud subdirector subjefe
+subordinado sucursal sueldo superintendencia superintendente supervisar supervisión supervisor taller técnico
+tejedor terapeuta tesorería tesorero torero trading traductor turno vacante verdugo viático vicepresidente
+vigilante vocación zapatero
+
+[school]
+abecedario abreviatura academia académico aceleración acetato acidez acrónimo adjetivo aleación alfabetización
+alumnado aminoácido amoniaco analfabetismo analfabeto análisis anexo anotación antítesis antropología
+apelativo aprendizaje aprobado apunte arqueología arsénico asignar asignatura asimetría asterisco astronomía
+ateneo atómico átomo autodidacta axioma bachiller bachillerato beca becario bibliografía bibliográfico
+bicarbonato bilingüe bilingüismo biología biológico bioquímica biotecnología bitácora braille calificación
+calificar caligrafía campus carbonato carbono cartografía cartón cartulina catalizador cátedra catedrático
+célula celulosa cianuro cloruro cole colegial colegiala coma/n combustión comilla compás compendio
+condensación condensador conferencia conferenciante conferencista congelación conjugación conjunción
+consonante constante correlación cuatrimestre cuestionario curricular currículo cursar decano deducción
+descubridor descubrimiento diagrama dialéctica dialecto dicción didáctico diminutivo dióxido diploma diplomado
+docencia docente doctorado doctoral ecología educacional educador educar educativo elasticidad electrodo
+electrón elemento enciclopedia ensayo enseñanza entonación enunciado epílogo epistemología erudición erudito
+escolar escolaridad escolarización escuelita espectro esquema estuche estudiantil estudioso ética etimología
+etiología evaluación evaporación exclamación experimental experimento facultad filología filosofía filosófico
+filósofo folio fonética fórmula fosfato fotón gentilicio geográfico geógrafo geología geometría glosario
+graduación graduar gráfico grafito gramatical guion hidrato hidrógeno hipótesis historiador historiografía
+homónimo índice inducción inercia inferencia inscripción instrucción instructor instruir intelecto intelectual
+intelectualidad interpretación interrogación interrogante invención invento inventor investigación investigar
+ion laboratorio lapicera latín lectivo lectura lenguaje léxico libreta librito licenciado licenciatura liceo
+lingüista lingüística lingüístico locución logia lógica logística lupa maestra maestría magisterio magnetismo
+máster matemáticamente materia matrícula matricular memorizar metafísica metodología microbiología microscopio
+molécula molecular monografía monóxido moraleja morfología nanotecnología naturalista neurociencia neutrón
+nitrato nitrógeno normalista notación notebook nuclear núcleo observación oración ortografía ortográfico
+oxidación óxido oxígeno paleontología paréntesis párrafo partícula pedagogía pedagógico pedagogo pensador
+pizarrón plagio plastilina plural plutonio ponencia posgrado positivismo postgrado preceptor predicado
+preescolar prefijo pregrado prepa preposición profe profesorado prólogo pronombre protón psicoanálisis
+psicología psicológico psique puntuación química químico quórum raciocinio racionalismo radiación rayuela
+razonamiento reactivo reactor rector rectorado recuadro redacción redactar reeducación refracción relatividad
+renglón repasar repaso resumen sabiduría sabio salinidad semántico semestre seminario sigma sílaba simbología
+simetría singular sinónimo sintaxis sociología subjuntivo subrayar sufijo sulfato sulfuro sustantivo tabla
+taller telescopio temario teología teoría teórico terminología tesis test tilde tinta tintero tipología
+titulación topografía traducir transcripción tutor tutoría tutorial uniforme universitario variable verbal
+viscosidad vocablo vocal/n voltio
+
+[shopping]
+IVA abaratar abastecimiento abasto abonar abono accionista acreedor adquisición agotar ahorro almacenaje
+almacenamiento amortización anticipo aprovisionamiento arancel arrendamiento arrendar austeridad autoconsumo
+avaricia avaro banca bancario bancarrota beneficio bono boutique bursátil cambiario canjear capitalización
+caridad catálogo catastro cheque clientela cobranza cobro coima colecta comercial comercializar comerciante
+comercio comisión compraventa comprobación comprobante concesión concesionario consumidor consumismo consumo
+contado contaduría contribuyente costado costear costo costoso cotización cotizar criptomoneda crowdfunding
+cuota cupón déficit depositar derroche desabastecimiento desembolso desfalco despilfarro detallista deuda
+deudor devaluación devolución distribución dividendo divisa donación donante donar donativo económico egreso
+embalaje empobrecimiento endeudamiento enganche enriquecimiento entrega envase envío erario escaparate
+especulación especulador etiqueta exención exportación exportador exportar extracto facturación facturar fiar
+fideicomiso financiación financiamiento financiar financiero finanza fiscal fiscalidad fisco fondo fortuna
+franco ganador ganancia ganga garantía gratuito gravamen guita hiperinflación hipoteca hipotecario impago
+importación importador importe impuesto indemnización indigencia inflación ingreso insolvencia intercambio
+inventario inversión inversionista inversor invertir legar libra licitación limosna lingote liquidación
+logotipo lote lucrativo lucro lujo lujoso macroeconomía malgastar manutención marketing mayorista merca
+mercadeo mercader mercadería mercadotecnia mercancía mercante mercantil mesada millonario minorista monetario
+monopolio mostrador multimillonario offshore oligarca opulencia outlet pagaré pago patrimonial patrimonio
+pérdida pesebre plazo póliza postor prebenda predial prestamista préstamo presupuesto privatización promoción
+propaganda propiedad propietario prospección proveedor publicitario puja quiebra rebaja recarga recargo
+recaudación recaudado recaudador recaudar recaudo recesión rédito reembolso regalía regatear remunerar renta
+rentabilidad rentable rentar retail reventa rifa rublo rubro saldar soborno solvente souvenir stock subasta
+subsidio subvención suministro superávit surtido tasa tasación tesoro tianguis traspaso tributación tributar
+tributario tributo trueque usura vale valioso valorar valorización varo vencimiento vitrina yen yuan
+
+[nature]
+abismo abono acantilado acequia acero acuático acueducto acuífero afluente agrario agrícola agricultura agro
+agropecuario aguacero agujero álamo alga algarrobo alquitrán altiplano alud aluminio amanecer amapola
+ambiental amonio antártico arado arbolado arboleda arbolito arbusto arce archipiélago arcilla arenal arenisca
+arenoso arrecife arroyo ártico asteroide astral astro atmósfera atmosférico avalancha azucena azufre azur
+bahía bambú barlovento barranco barro biodiversidad biosfera bochorno brillo bronce brotar brote bruma bulbo
+cabo cactus cadmio calentamiento caleta cálido caliza caluroso campestre campiña cantera caoba capullo carbón
+cardo cascada catarata cauce caudal caverna caña cañada cáñamo cañaveral cañón cedro ceiba celeste celestial
+ceniza cerezo cerro chacra charco chatarra chispa ciclón ciénaga cima clavel climático cloro cobalto cobre
+colmenar cometa confluencia conglomerado constelación contaminación contaminante contaminar continental coral
+corcho cordillera corral corteza cosecha cosechar cósmico cosmos costero cráter crecida cuarzo cuenca cueva
+cultivar cultivo cumbre dalia deforestación derrumbe desecho desembocadura desfiladero deshielo deslizamiento
+destello diluvio duna ébano eclipse ecología ecológico ecologista ecosistema embalse encina ensenada eólico
+erosión erupción escarcha espacial espacio espina espino espora espuma establo estanque estaño estelar estepa
+estero estiércol estopa estrato estrellita eucalipto evolución extinción fango fauna fertilizante fierro filón
+finca firmamento flora floral florecer florecimiento floresta fluvial follaje forestal fosa fósil fresno fruto
+galáctico galaxia geológico glaciar glifosato golfo gota gotita grama granado granero granito granizo grava
+gravedad gravitacional grieta gruta guindo hábitat hacienda helada hemisferio heno herbicida hídrico hiedra
+hierro higuera hoguera hongo horizonte hoya huerta huerto humedad humedal húmedo humo humus huracán iceberg
+incendio injerto intemperie inundación inundar invernadero isleño islote istmo jardinería jazmín junco jungla
+ladera laguna lauro lava lavanda levante leña lirio litio litoral llanura llovizna lluvioso lodo loma loto
+lucero luminoso lunar maca madero magma magnesio maleza manantial manganeso manglar manzano marea margarita
+marítimo mármol matorral medioambiental medioambiente mercurio meridiano meseta metálico metano meteorito
+meteorología meteorológico mies mina mineral montañoso monte monzón moral musgo naranjo narciso neblina
+nebulosa nevada níquel nogal noria oasis oleaje olivera olivo olmo orbe órbita orilla orquídea oscuridad ozono
+paja palmera pampa pantano páramo parcela pastizal pasto pastoreo pendiente/n península penumbra peral
+pesticida pétalo peña peñón pico pinar pino plaguicida planetario planicie platino plomo polar polen polo
+polución poniente potasio potrero poza pozo pradera prado precipicio precipitación pronóstico racha ráfaga
+ramal ramo rancho reciclaje reforestación regadío relámpago renovable repoblación represa reserva residuo
+resina resplandor riachuelo ribera riego risco roble rocío rocoso rosal roza sabana salina salvaje satélite
+sauce savia secano sembrado sembrar semilla sequedad sequía serranía siembra sierra sílice silo silvestre
+silvicultura sima sísmico sismo smog sodio solano solar soplar sostenibilidad sostenible submarino subsuelo
+subterráneo supernova tallo temblor tempestad templado terremoto terrenal terreno terrestre tifón titanio
+topografía torbellino tornado torrente tractor trébol tronco tropical trópico trueno tsunami tubérculo umbría
+universo uranio valle vapor vegetación vegetal vendimia vertido vertiente vieira vivero viña viñedo volcánico
+vórtice yacimiento yerba yodo zafra zinc zodiaco
+
+[animals]
+acuario aguijón alce aleta alita alondra alpaca alzada anfibio animalito asno ave avestruz avispa babosa
+ballena bandada beagle becerro bestia bestial bicho boa borrego bovino bozal buey búfalo buitre bulldog burra
+caballito cabrito cacería caimán camada camaleón camarón camello can canario canino caparazón capullo carnero
+carnívoro carroña castor caza cazador cazar cebo cebú cerda chacal chimpancé chinchilla chiva chivo choto
+ciervo cigüeña cisne cobra cochino colibrí colmena colmillo cóndor conejito corral correa corzo coyote cría
+crustáceo cucaracha cuco cuerno cuervo culebra depredador domar drago enjambre equitación erizo escama
+escarabajo escorpión esfinge especie espécimen establo felino fénix fiera foca galgo gallinero gallito galope
+ganadero ganado ganso garra garrapata garza gata gatito gavilán gaviota golondrina gorrión grillo guarida
+halcón hato herradura hiena hipopótamo hocico iguana incubadora invertebrado jabalí jaca jaguar jaula jauría
+ladilla ladrar ladrido lagartija lama langosta larva lechuza leona leopardo liebre lince lisa loba lobato
+lombriz lomo lora lucio madriguera mamífero mamut manada mapache mariquita marmota medusa merino
+microorganismo molusco morsa mula murciélago mustang nutria oca ojito oruga osito pajarito palomar palomo
+panal panda pantera parásito patito pavón pecera pepito perdigón perdiz perrito pesebre pichón pico pingüino
+piojo pitbull plumaje polilla pollito pony porcino potro presa preñado primate puerco pulga pulpo puma quetzal
+rabo rastreador rebaño reno reptil rinoceronte roedor rola rugido rugir ruiseñor saltamontes sanguijuela sapo
+simio telaraña tentáculo termita ternera tiburón topo tranca trote unicornio urraca venado vertebrado
+veterinaria víbora vicuña yegua zoología zorra
+
+[leisure]
+acampada acertijo acrobacia afición aficionado ajedrez alfil amistoso aniversario anzuelo apostar apuesta
+arbitraje árbitro arcade aro arquero atleta atlético atletismo autódromo automovilismo balompié balonmano
+banquete banquillo baraja básquet básquetbol basquetbol bate bateador beisbol billar bingo bocha bola boliche
+bolita bolo borrachera boxeador boxeo bromear bromista bucear buceo burla buzo cabalgata cabezazo caminata
+campamento campeonato cancha capitanía carrusel casino caza centrocampista chistoso ciclismo ciclista circo
+clasificación clasificar colección coleccionista columpio cometa comodín concursante concurso consola
+contraataque contragolpe contrarreloj corredor corrida cricket críquet crucero dado dardo defensa delantero
+deportista deportivo derbi derrota desempate desfile desmadre despeje divertir doblete dominó eliminatoria
+empatado empatar empate entrenador entrenamiento entreno entretener entretenido entretenimiento escalada
+escalar esgrima esparcimiento feria ferial festejar festejo festivo ficha fichaje finalista fitness frontón
+futbolista futbolístico futsal gamer gimnasia gimnasta golazo goleada goleador golf grada guardameta guirnalda
+gym handball hincha hinchada hobby hockey jaque jockey jonrón judo jueguito juerga jugabilidad jugada karate
+kart kayak lanzador lateral liga ligue liguilla lucha luchador lúdico magia mago malabar maratón marioneta
+masaje matador medalla medallero medallista mediocampista mediocampo montería mundialista mus muñeco nadador
+naipe navideño obsequio ocio olimpiada olimpíada olímpico pádel palco palo paralímpico parranda partida patear
+patinaje patrono payaso pelotazo peluche penalti pesa pesca petardo picnic pilates pirotecnia pista pívot
+piñata playoff póker pompa póquer porra portería portero portón/n pretemporada puntería puzzle quiniela
+quinteto rally rayuela récord recreación recreativo regalito regata relajación remate remo remontada rifa ring
+romería rompecabezas rugby ruleta runner saque sauna seguidor selección seleccionador semifinal senderismo
+skate ski snowboard sortear sorteo spa subcampeón supercopa superliga suplente surf taba tablero tándem
+taurino tauromaquia tenista tiro títere tobogán toreo trampolín triatlón tribuna triunfador triunfo trofeo
+trompo trotar vacación verbena vestuario victoria villancico yoga zaga zumba
+
+[media]
+CD acorde acordeón acto actuación actuar acuarela adagio afiche afinar álbum alegoría altavoz animación anime
+animé antología aplaudir aplauso argot armonía arpa artesanía artífice artístico audiencia audio audiovisual
+auditorio auricular autobiografía autógrafo autoría autorretrato bachata backstage bailarina bajista balada
+ballet bambalina barroco bastidor baterista biografía blues boceto bolero boletín bongo butaca camarógrafo
+camerino cancionero cantautor canto cantor caracterización carátula caricatura caricaturista cartel cartelera
+casting celebridad cerámica chelo cineasta cinema cinematografía cinematográfico clarinete clasicismo coautor
+columna columnista comediante comentarista cómic cómico comparsa compás componer composición compositor conga
+copla coreografía coreógrafo corneta corresponsal cortometraje cover crítica crítico crónica cronista cueca
+cultural cumbia danza debut diálogo dibujante difusión discografía discográfico diva doblado doblaje
+documental dramático dramaturgia dramaturgo dueto edición editar editor editorial efigie ejemplar elenco
+emisión emisora emitir encuadernación ensayar ensayista ensayo entrevistador episodio epístola epopeya
+escándalo escena escénico escenografía escultor espectacular espectador estatua estatuilla estéreo estética
+estrenar estreno estribillo estrofa exhibición exposición fábula fama fan fantasía farándula ficción film
+filmación filmar filme flamenco folclore folclórico folklore fotocopia fotográfico fotograma función gaceta
+gaita galardón galería gazeta género glamour gong gótico grabación grabado grabadora grabar graffiti grafiti
+guión guionista guitarrista himno historieta hit humorista icono iconografía ídolo ilustración ilustrador
+ilustrar imprenta impresor infografía instrumental interpretar jazz jota largometraje laúd leyenda libreto
+lienzo lira literario literatura litografía locutor madrigal maestra magazine mainstream manga/n manuscrito
+mariachi mecenas mediático melodía melodrama merengue metraje micrófono milonga mimo miniatura miniserie mito
+mitología modernismo moldura monólogo mosaico multimedia mural murga musa musical nana narración narrador
+narrar narrativa naturalismo noticiario noticiero novelista obituario oda óleo ópera opereta órgano orquesta
+pandereta panfleto pantomima paparazzi parábola parodia partitura peli percusión periodismo periodístico
+personificación pianista pictórico pincel pincelada platea plató playback playlist poema poemario poesía poeta
+poético pop portada posar póster preludio prensa presentador primicia productor prosa protagónico protagonismo
+protagonista protagonizar proyector publicación publicar punk radial radiodifusión radiofónico rap rapero
+realizador recital recopilatorio redactor reedición reggae reggaeton relatar relato remix renacentista reparto
+reportaje reportero reproducir reseña restaurador retablo retransmisión retratar retrato revelado rima rítmico
+rock rockero rodaje rodar rotativo ruda rumba saga sátira saxo seguidilla semanario semblanza serenata serial
+serie simbolismo sinfonía sinfónico sinopsis solista sonata soneto sonoro soprano soundtrack spoiler subtítulo
+superhéroe surrealismo suspense tango taquilla teatral techno tecno tele telediario teletón televisivo
+televisora telón tenor tertulia tertuliano titular tomo tonada tópico tragedia tráiler transmisión transmitir
+trap trilogía trompa trovador tv vals verso videoclip vinilo viola violinista viñeta vocalista western
+zarzuela
+
+[communication]
+aclaración aclarar aconsejar admitir adulación advertencia advertir afirmación afirmar alabar alegación alegar
+alegato algoritmo altavoz aludir amenaza amenazar androide antena antivirus anunciar app argumentación
+argumentar argumento asegurar aseveración auricular autenticación automatización aviso base blockchain blog
+blogger bloguero bromear burlar buscador buzón byte caché cache calumnia cargador cartel chamuyo chat chillar
+chip chisme ciber cibernética cibernético ciberseguridad circuito circular citar cobertura codificar código
+coloquio comentar compu computación computacional computador comunicación comunicado comunicador comunicar
+comunicarse comunicativo concluir conectividad conector confesar confesión configurar confirmar consulta
+consultar contestación contraseña control convencer conversatorio convocatoria correspondencia cortafuego
+crítica criticar cumplido dato debate debatir decirse declaración declarar definir demo descarga descargar
+descifrar desconectar desmentir destinatario detallar dialogar diálogo dicho difamación digital digitalización
+discurso discusión disertación dispositivo disputa disuadir ebook eléctrico electrificación electrónica
+electrónico elocuencia elocuente elogiar elogio email emoji emulador enchufe encriptación enfatizar engañar
+enlace escanear escáner escarnio eslogan estampilla eufemismo exclamar excusa exhorto exigir expresión fax
+fichero firmware formato foro garabato gesto grito guiño hablante hackear hackeo hacker hacking halago
+hardware hashtag icono info informática informático informativo insinuación insinuar instalar insultar insulto
+inteligencia interconexión interfaz interlocutor internauta interrogar interrogatorio interrumpir interruptor
+intervenir invocación jerga jeroglífico juramento jurar laptop láser lema lenguaje letrero link magnético mail
+maldecir malware manifiesto marcar meme memorando memorándum mención mencionar mensajería metadato metáfora
+micrófono mirada misiva módem mofa monitor mouse mueca murmullo navegador navegar negación negar negociación
+negociar nombrar notificación notificar offline online orador oratoria oyente palabrería pancarta perfil
+persuadir petición piratería piropo píxel pixel plataforma plática platicar podcast portabilidad portal
+portavoz posta postal postear pregón preguntarse pretexto procesador proclamación programación programar
+promesa pronunciamiento proponer prospecto protesta proverbio publicitar pulsación queja quejar radar rating
+recalcar receptor recitar reclamar reclamo recomendación recomendar referir refrán reiniciar remitente réplica
+replicar repositorio reprochar reproche resumir retórica retroalimentación revelar robot robótica rogar rótulo
+router ruego rumor sandez satélite seguidor sello sensor server servidor seña señalar silencio símbolo skin
+smartphone sms software solicitar spam streaming subida subrayar sugerencia sugerir súplica suplicar
+suscripción suscriptor susurrar susurro tableta técnica tecnología tecnológico telecomunicación telefonía
+telefónico telégrafo telegrama telepatía testimonio tono transcripción transmisor tuit tuitear tuiteo tuitero
+tweet twittero ultimátum usuario videoconferencia virtual virus voltaje voz web wifi wiki youtuber
+
+[feelings]
+acariciar actitud admiración admirar adorar afectivo afecto afectuoso aflicción agradar agradecido agrado
+agravio agresividad agresivo aguantar alegrar alentar alevosía aliviado aliviar alivio altruismo amabilidad
+amargado amargura ambición ambicioso amigable amorcito amoroso angustia anhelar anhelo animar ánimo animosidad
+ansia ansioso antipatía apasionado apatía apreciar aprecio arrebato arrechera arrecho arrepentido
+arrepentimiento arrepentir arrogancia arrogante arrojo asco asombrar asombro asombroso astucia astuto
+atormentar atracción atrevido atrevimiento audacia audaz augurio autoestima avaricia avergonzado avergonzar
+aversión bajeza barbaridad benevolencia berrinche besito bochorno bondad bondadoso bravo bromista cabreado
+cabreo cachetada cagón calidez calvario cansar capricho caprichoso caradura carcajada caricia carisma
+carismático cariñoso castidad cautela cauteloso celestial celo celoso cínico cinismo cobardía codicia cólera
+compasión compasivo complacencia complacer complejo comportamiento comprensivo compulsivo conducta confiado
+confort confusión conmover conmovido consolar constancia consuelo convicción coquetear coraje cordialidad
+cosquilla crudeza cruel crueldad culpa culpable curiosidad debilidad decepción decepcionado decepcionar decoro
+dedicación deleite deprimido deprimir desagrado desahogo desalentar desamor desamparo desánimo desavenencia
+descarado descaro desconcierto desconfiado desconfianza desconfiar descontento desdén desencanto desengaño
+desesperación desesperado desesperanza desesperar desfachatez deshonesto deshonra desilusión desinterés
+desleal desolación despecho despreciar desprecio desvelo detestar devoción dicha dichoso dignidad diligencia
+disciplinado disconformidad discreción disgustado disgustar disgusto dolido dudar ego egocéntrico egoísmo
+egoísta emocional emocionalmente emocionar emotivo empatía empoderamiento empuje enamoramiento enamorar
+encantador encanto enemistad enfadado enfado enfurecer enloquecer enojo ensueño entereza entristecer
+entusiasmado entusiasmar entusiasmo entusiasta envidia envidiar envidioso erotismo escepticismo escrúpulo
+esmero espantar espanto espontaneidad estado estima estimar estímulo estresado estresante estupidez estupor
+euforia éxtasis fanatismo fascinación fascinar fastidiar feeling ferocidad fervor fidelidad fiel filantropía
+flojera fracaso franqueza frivolidad frustración frustrado frustrar furia furioso furor gemido gemir
+generosidad gentileza gloria gozar gozo gracia gratitud grosería grosero hartazgo hazaña hermosura heroísmo
+hipocresía hipócrita histeria histérico honestidad honor honra honradez honrado horror hostil hostilidad
+humildad humilde humillación humillante humillar humor idiotez idolatría ilusión impaciencia impaciente ímpetu
+impresionar imprudente impulsivo impulso incertidumbre inconformidad incredulidad indiferencia indiferente
+indignación indignar indolencia infiel ingenio ingenioso ingenuidad ingenuo ingrato inmadurez inmaduro
+inocencia inocente inquieto inquietud insatisfacción insatisfecho inseguridad inseguro insensato insensible
+insolente instinto intimidar intolerante intrépido introspección intuición ira ironía irónico irrespetuoso
+irresponsable irritar júbilo lamentar lástima leal lealtad libido llanto llorón locura lujuria madurez maduro
+maldad malicia malvado martirio maña melancolía melancólico mentalidad mezquindad mimo misericordia modestia
+modesto molestia motivación narcisismo narcisista naturalidad necedad nerviosismo nostalgia nostálgico
+obediente obsesión obsesionado obsesionar obsesivo obstinado odioso ofender ofensa optimismo optimista orgullo
+osadía padecer pánico paranoico pavor pena penoso perdonar pereza perseverancia personalidad perverso
+pesimismo pesimista picardía piedad placentero placer predilección preocupación preocuparse prepotencia
+presentimiento prudencia prudente psicópata pudor quietud rabia rabioso rebeldía rechazo rectitud regocijo
+remordimiento rencor repugnancia repugnar repulsión resentimiento resignación resiliencia respetar respeto
+respetuoso ridiculez romance romanticismo rubor sarcasmo sarcástico satisfacción satisfecho saña seducción
+seducir sencillez sensación sensatez sensato sensibilidad sensible sensual sensualidad sentimental
+sentimentalismo serenidad sereno sigilo simpatía simpleza sinceridad soberbia soberbio sociable soledad
+solitario soltura sosiego sufrimiento sufrir sumiso suplicio susceptibilidad suspirar temeroso temor
+temperamento templanza temple tenacidad tensión tenso terco ternura terquedad terror terrorífico tierno
+timidez tolerancia tolerante tormento traición traicionero traidor tranquilidad tranquilizar tribulación vago
+valentía valor vanidad vehemencia venganza vengar vengativo vergonzoso violento viveza vulnerabilidad
+
+[description]
+
+
+[actions]
+
+
+[ideas]
+abstracto
+
+[society]
+DNI ONG abad abdicación abogacía abolición abolir absolutismo abstención abusador abuso acosador acoso
+activismo activista acusación acusado acusador acusar adivino adorar advocación agente agresión agresor
+agustino alcalde alférez alguacil alianza allanamiento allanar alma almirante alzamiento ametralladora
+amnistía amparo amuleto anarquía anarquismo anarquista anexión ángel angelical anticristo antidisturbio
+antisemitismo apartheid apelación apóstol arcángel archiduque arco/n aristocracia aristocrático armada armado
+armadura armamento armar armisticio arquidiócesis arrestar arresto arsenal artillería artillero arzobispado
+arzobispo asaltante asaltar asalto asamblea asedio asesinar asesinato asesino asilo asociación astrología
+asunción ateísmo atentado ateo atracar atraco atrocidad autodeterminación autogobierno autonomía autonómico
+autónomo autoridad autoritario autoritarismo bala balacera balazo ballesta baluarte bancada bandido bando
+barbarie barón barricada bastión batalla batallar batallón bautismo bautista bautizar bayoneta bélico bendecir
+bendición bendito biblia bíblico bipartidismo bizantino blasfemia blindaje bloqueo boicot bolchevique
+bolivariano bomba bombardear bombardeo bombardero bombazo brigada brigadier bruja brujería brujo brutalidad
+budismo budista búnker burgo burguesía burocracia burócrata burocrático caballería cabildo cabo cacique cadete
+califa califato cáliz camarilla campaña campesinado canciller cancillería candidato candidatura cannabis
+canónigo canonización capellán capitalismo capitalista capitán capo capricornio captura carabina carabinero
+carcelario cardenal carmelita cártel cartucho cartuja castigo castrense castrista catástrofe catecismo
+catequesis catolicismo caudillo cautiverio cañón celda celibato censo censor censura censurar centralismo
+ceremonia chamán chantaje chantajear circunscripción ciudadanía cívico civil civilización civismo clérigo
+clero clientelismo coacción coalición coartada cocaína coerción cofradía cohecho cohete colectividad colectivo
+colonia colonial colonialismo colonización colonizar colono comandancia comandante comando combate combatiente
+combatir comendador comicio comisario comisión comité comodoro comparecencia comparecer complicidad complot
+comunal comunero comunión comunismo comunista comunitario concejal concejo concilio cónclave conde condena
+condenado condenar condesa confederación confesar confesión confesionario confesor confiscación conflicto
+congregación congresista congreso conjuro conquista conquistador conquistar consagración conservador
+conservadurismo conspiración conspirador constitución constitucional constitucionalidad constitucionalismo
+cónsul contienda contrabandista contrabando contralor contraloría convento converso convicto corona coronel
+corregidor corregimiento corrupción corrupto corsario corte creencia creyente criminal criminalidad
+criminalización criminología crisis cristiandad cristianismo cristiano crucifijo crucifixión cruz cruzada
+cruzado cuartel culpabilidad culto cura curia custodia daga damnificado dardo decreto defensa defensivo
+defensor defensoría deidad delegación delegado delictivo delincuencia delincuente delinquir delito demanda
+demandado demandante demandar democracia demócrata democrático democratización democratizar demoníaco demonio
+denunciar deponer deportación deportar derechista derogación derogar derrocamiento derrocar derrota desahucio
+desalojo desarmar desarrollo desastre descolonización deserción desertor desigualdad desocupación
+despenalización déspota despotismo destacamento destierro destituido detective detención detenido detonación
+diablo diabólico diácono dictador dictadura dictatorial dinamita diócesis diosa diplomacia diplomático
+diputación diputado dirigencia discípulo discriminación disidencia disidente disparar disparo disturbio
+divinidad divino dominico dote droga ducado duende duque eclesiástico edicto edil ejecución ejecutado elección
+elector electorado electoral élite elite emancipación embajador embargo emblema emboscada emigrar emirato
+emperador emperatriz encarcelamiento encarcelar encíclica encubrimiento enfrentamiento enjuiciamiento
+enjuiciar enmienda epifanía equidad escaramuza escaño esclavista esclavitud esclavo escopeta escrutinio
+escuadrón escudo espada espía espionaje espíritu espiritual espiritualidad estadista estado/n estafa estafador
+estafar estamento estatal etnografía eucaristía eurodiputado eurozona evangélico evangelio evangelista
+evangelización evidencia exalcalde excarcelación exclusión exdirector exgobernador exilio exministro exorcismo
+exorcista explosión explosivo expresidente expropiación exterminio extorsión extorsionar extradición
+extremismo extremista facción falange falangista fantasma faraón fariseo fascismo fascista favoritismo fe
+fechoría federación federal federalismo federalista feligrés femicidio feminicidio feminismo feminista
+feudalismo feudo fianza fiscal fiscalía flecha flota fortificación fortín fraile franciscano franquismo
+franquista fraude fraudulento fray fronterizo fuero fundación fundamentalismo fundamentalista fusil
+fusilamiento fusilar gatillo gendarme gendarmería genocida genocidio geopolítica gladiador globalización
+gobernabilidad gobernación gobernador gobernante gobernanza gobernar golpe golpista granada granadero grillete
+guardia gubernamental gubernatura guerrero guerrilla guerrillero guillotina hachís hacinamiento hada hambruna
+hampa hebreo hechicero hechizo hemiciclo hereje herejía heroína hidalgo himno hinduismo homicida homicidio
+homofobia horca horóscopo huelga hueste humanismo humanitario hurto ideología ideológico ilegal ilegalidad
+ilícito imán imperial imperialismo imperialista imperio impuesto impugnación impunidad imputación incautación
+inclusión inconstitucional inconstitucionalidad independencia independentismo independentista independiente
+independizar indulto infanta infante infantería infernal infierno infracción infractor injusticia inquisición
+inspector instancia institución institucional insurgencia insurgente insurrección inteligencia intendencia
+intendente internacionalista interrogar interrogatorio intervención intervencionismo invadir invasión invasor
+investigación investigar islam islámico islamismo islamista izquierdista jeque jesuita judaísmo judicial judío
+jueza juicio jurado jurídicamente jurídico jurisdicción jurisprudencia justicia justicialista justiciero
+juzgado juzgar laborista lanza legal legalidad legalización legalizar legalmente legión legionario legislación
+legislador legislar legislativo legislatura legitimidad leninismo leninista levantamiento liberación liberal
+liberalismo liberalización liberar libertador lícito linchamiento litigio liturgia machismo machista maestre
+mafia mafioso magistrado magistratura maldición maltratar maltrato malversación maná mandatario mandato mando
+manifestación manifestante manifestar marcha marginación marginalidad mariguana marihuana marina marine
+mariscal marqués marxismo marxista masacrar masacre masón masonería matanza matar matón mercenario mesías
+metodista metralla milagro milagroso mili milicia miliciano milico militancia militante militar militarismo
+militarización ministerial ministerio ministro minoría misa miseria misil misión misionero misoginia monarca
+monarquía monárquico monasterio monja monje monseñor montonero mosquetero mosso motín multa munición municipal
+musulmán nación nacionalismo nacionalista nacionalización narco narcotraficante narcotráfico natividad
+naturalización navaja nazareno nazi nazismo neoliberal neoliberalismo neonazi nepotismo noble nobleza norma
+nuncio obispado obispo ocupación ofensiva oficialismo oficialista ofrenda oligarquía opio oposición opositor
+opresión opresor oprimir oración oráculo orar oratorio ordenamiento ordenanza organismo organización ortodoxia
+ortodoxo oscurantismo pacífico pacifista pacto pagano pandilla pandillero panista papado papal papeleta
+paraíso paramilitar paredón parlamentario parlamento párroco partidario pastor patria patriota patriótico
+patriotismo patrulla patrullaje patrullar patrullero pecado pecador pecar pelotón pena penal penalización
+penitencia pentecostés peronista persecución personería pionero pirata piscis pistola plebe plebiscito
+plegaria pleito plenario pluralismo poli policíaco policial polis politización politólogo pontificado
+pontífice populismo populista portavoz potestad precandidato predicación predicador predicar prefecto
+prefectura presbítero presidencia presidencial presidio presidir preso prevaricación principado prior
+prisionero procuraduría profecía profeta progre progresismo progresista proletariado promulgación promulgar
+prontuario proselitismo proteccionismo protectorado protesta protestante protestantismo protestar protocolo
+providencia proyectil purgatorio puñal querella rabino racismo racista radicalismo ratificación realeza
+rebelar rebelde rebelión reclusión recluta reclutamiento reclutar reconquista redada redención reencarnación
+referendo referéndum reforma reformista refriega refugio regencia regente regidor regimiento reglamento
+regulación rehén reinado reino reivindicación religiosidad religioso rendición represión reprimir república
+republicanismo republicano resolución resurrección retaguardia revolución revolucionario revólver rezar rezo
+rifle rito ritual robo sable sabotaje sacerdocio sacerdotal sacerdote sacramento sacrilegio sacristán
+sacristía sagrado sagrario salmo salvación samurai sanción sancionar santidad santísimo santuario saquear
+saqueo sargento satánico secretariado secta secuestrador secuestrar secuestro sedición segregación seminario
+senado senador sentencia sentenciar separatismo separatista serafín sermón servidumbre sexismo sexista señorío
+siervo sínodo sionismo sionista soberanía soberano sobornar soborno social socialdemocracia socialdemócrata
+socialismo socialista solidaridad solidario sor sospechoso subcomité subdesarrollo súbdito sublevación
+suboficial subsecretaría subsecretario subteniente subversión subversivo sufragio suicida suicidio sultán
+sumario superstición talismán tarot templario teniente teólogo terrorismo terrorista testamento testimonio
+tiranía tirano tiroteo torpedo tortura torturador torturar totalitario totalitarismo traficante traficar
+tratado tregua tribunal tribuno trinchera trono tropa ultraderecha ultramar urna usurpación usurpador vampiro
+vandalismo vanguardia vengador verdugo veredicto versículo vicario viceministro vicepresidencia victoria
+vidente vigilancia violación violador violar violencia violento virgen virginidad virreinato virrey vizconde
+voluntariado voluntario votación votante votar voto vudú xenofobia yihad yihadista zar zen zombi zombie
+
+[vulgar]
+arrecho bastardo boludear boludez boludo bosta cabrón caca cachondeo cachondo cagar cagón capullo chingón
+chota chucha cojonudo concha coña culo follar gilipollas gilipollez guarra hostia joder jodido madrazo mamón
+mear ojete paja pelotudo pendejada peo pinche puta puñetero teta zorra zorrilla
+
+[drop]
+algun baca band barbaro baroneso boom bowling capitan caracter cari cassette cedula cel celu cent centro
+champión chupo claúsula coa comun conciente cool cross dar di ene eternal exámen exprés fa fake fono frances
+fuel full futbol hold honda interes jardin jóven lar like lio living look marica match mediodia mena mexica
+min moça mp3 music net nisiquiera obscuro pág party paúl pea peda peje pib pina pola policiaco pope pro random
+razon refri respectar round seo share short single smart sport spot stage stand stress sud sup team til top
+track ultimo

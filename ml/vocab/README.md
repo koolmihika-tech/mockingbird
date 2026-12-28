@@ -17,6 +17,23 @@ Everything else is split by frequency within its level and topic, so each
 sublevel covers every topic of its level. CEFR levels are not official: they
 combine the deck's labels, the iRead4Skills lexicon and hand judgement.
 
+## Extended bank
+
+`build_extended.py` loads the rest of the deck (B1 to C2, plus A1-A2 words left
+out of the bank above) into `../../data/vocab/extended/`, with the same topics
+and entry shape. **Nothing in the app reads it yet.** Rebuild with
+`python ml/vocab/build_extended.py` after `build_bank.py`.
+
+- `topics_extended.txt` holds the topic labels, words to drop and words marked
+  vulgar. **Edit this** to change them. Unlisted verbs go to "actions",
+  adjectives and adverbs to "description", nouns to "ideas".
+- Meanings and examples come straight from the deck and have only been checked
+  by script. Review them before showing them to learners.
+- Levels are the deck's, except very common words rated B2 or higher become B1,
+  and leftover A1-A2 words become A2.3. Sublevels go by frequency within each
+  level and topic.
+- It has no `region` or `source` fields, and adds `vulgar`.
+
 ## Sources and licences
 
 - [Language-Learning-decks](https://github.com/vbvss199/Language-Learning-decks): meanings and most example sentences. MIT, built on `wordfreq` data (CC BY-SA 4.0).
