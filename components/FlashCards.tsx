@@ -29,7 +29,7 @@ export function FlashCardCarousel({ entries, color }: { entries: [string, string
         >
           <MaterialCommunityIcons name="chevron-left" size={26} style={styles.arrowText} />
         </Pressable>
-        <FlashCard key={word} word={word} definition={definition} color={color} />
+        <FlashCard key={index} word={word} definition={definition} color={color} />
         <Pressable
           onPress={() => setIndex((i) => Math.min(entries.length - 1, i + 1))}
           style={[styles.arrowBtn, index === entries.length - 1 && styles.arrowBtnDisabled]}

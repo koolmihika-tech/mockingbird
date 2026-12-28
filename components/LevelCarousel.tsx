@@ -35,22 +35,19 @@ const CARD_HEIGHT = 156;
 /** Snap-scrolling carousel of level cards (gradient by status) with page
  *  dots — the top of the Lessons page and the Practice tab's Flashcards
  *  section. Opens on `initialLevelName` (the user's level) once known.
- *  Tapping a card calls `onPressCard`, or just brings it to the center when
- *  none is given. */
+ *  Tapping a card brings it to the center. */
 export function LevelCarousel({
   levels,
   statusOf,
   isLevelLocked,
   initialLevelName,
   onActiveChange,
-  onPressCard,
 }: {
   levels: LevelEntry[];
   statusOf: (topics: LevelEntry["topics"]) => LevelStatus;
   isLevelLocked: (levelName: string) => boolean;
   initialLevelName?: string | null;
   onActiveChange?: (index: number) => void;
-  onPressCard?: (level: LevelEntry, index: number) => void;
 }) {
   const theme = useAppTheme();
   const styles = useMemo(() => makeStyles(theme), [theme]);
@@ -127,7 +124,7 @@ export function LevelCarousel({
 
       return (
         <Pressable
-          onPress={() => (onPressCard ? onPressCard(item, index) : goToIndex(index))}
+          onPress={() => goToIndex(index)}
           style={[
             styles.card,
             { width: CARD_WIDTH, marginHorizontal: SPACING / 2, opacity: locked ? 0.65 : 1 },
@@ -168,7 +165,7 @@ export function LevelCarousel({
         </Pressable>
       );
     },
-    [activeIndex, CARD_WIDTH, SPACING, goToIndex, isLevelLocked, onPressCard, statusOf, styles, theme]
+    [activeIndex, CARD_WIDTH, SPACING, goToIndex, isLevelLocked, statusOf, styles, theme]
   );
 
   return (
