@@ -974,5 +974,1683 @@
   "text": "no íbamos a parar",
   "distractor": "no íbamos a pasar",
   "clip": "e7fbe65c5cd5"
+ },
+ {
+  "id": "9-w-dolor",
+  "songId": "9",
+  "kind": "word",
+  "text": "dolor",
+  "distractor": "color",
+  "gloss": "pain; 'se me va el dolor'",
+  "clip": "641bd94d822c"
+ },
+ {
+  "id": "9-w-gente",
+  "songId": "9",
+  "kind": "word",
+  "text": "gente",
+  "distractor": "mente",
+  "gloss": "people; 'Gente de Zona' is the name of the featured group (proper noun)",
+  "clip": "b52e0a7a806e"
+ },
+ {
+  "id": "9-w-cerveza",
+  "songId": "9",
+  "kind": "word",
+  "text": "cerveza",
+  "distractor": "certeza",
+  "gloss": "beer; 'la cerveza y el tequila'",
+  "clip": "e996f592b0e4"
+ },
+ {
+  "id": "9-w-fantasía",
+  "songId": "9",
+  "kind": "word",
+  "text": "fantasía",
+  "distractor": "fantasma",
+  "gloss": "fantasy",
+  "clip": "bd9e27e0dcbd"
+ },
+ {
+  "id": "9-w-zona",
+  "songId": "9",
+  "kind": "word",
+  "text": "zona",
+  "distractor": "mona",
+  "gloss": "zone / area; 'Gente de Zona' is the name of the featured group (proper noun)",
+  "clip": "90dd8f26aeb1"
+ },
+ {
+  "id": "9-w-salga",
+  "songId": "9",
+  "kind": "word",
+  "text": "salga",
+  "distractor": "sala",
+  "gloss": "(that it) comes out / rises (subjunctive); 'que no salga el sol'",
+  "clip": "e4ca276a63b6"
+ },
+ {
+  "id": "9-w-noche",
+  "songId": "9",
+  "kind": "word",
+  "text": "noche",
+  "distractor": "coche",
+  "gloss": "night; 'una noche loca'",
+  "clip": "fdadc53ed478"
+ },
+ {
+  "id": "9-w-olor",
+  "songId": "9",
+  "kind": "word",
+  "text": "olor",
+  "distractor": "dolor",
+  "gloss": "smell / scent; 'la magia de tu olor'",
+  "clip": "7cb3778c3f5e"
+ },
+ {
+  "id": "9-w-mirada",
+  "songId": "9",
+  "kind": "word",
+  "text": "mirada",
+  "distractor": "tirada",
+  "gloss": "look / gaze; 'tu mirada dice'",
+  "clip": "445fd572a222"
+ },
+ {
+  "id": "9-w-color",
+  "songId": "9",
+  "kind": "word",
+  "text": "color",
+  "distractor": "dolor",
+  "gloss": "color",
+  "clip": "6dd0fe800114"
+ },
+ {
+  "id": "9-w-fuego",
+  "songId": "9",
+  "kind": "word",
+  "text": "fuego",
+  "distractor": "luego",
+  "gloss": "fire; 'ese fuego por dentro'",
+  "clip": "29a2923a326c"
+ },
+ {
+  "id": "9-w-cuerpo",
+  "songId": "9",
+  "kind": "word",
+  "text": "cuerpo",
+  "distractor": "cuero",
+  "gloss": "body; 'tu cuerpo y el mío'",
+  "clip": "74247235940c"
+ },
+ {
+  "id": "9-w-sentir",
+  "songId": "9",
+  "kind": "word",
+  "text": "sentir",
+  "distractor": "mentir",
+  "gloss": "to feel; 'sentir la magia'",
+  "clip": "7c6cb6063b4e"
+ },
+ {
+  "id": "9-w-tener",
+  "songId": "9",
+  "kind": "word",
+  "text": "tener",
+  "distractor": "temer",
+  "gloss": "to have; 'tener contigo una noche loca'",
+  "clip": "1ab1b3e3530d"
+ },
+ {
+  "id": "9-w-boca",
+  "songId": "9",
+  "kind": "word",
+  "text": "boca",
+  "distractor": "loca",
+  "gloss": "mouth",
+  "clip": "42a50539b0df"
+ },
+ {
+  "id": "9-p-ea0c0a815900",
+  "songId": "9",
+  "kind": "phrase",
+  "text": "besar tu boca",
+  "distractor": "pesar tu boca",
+  "clip": "ea0c0a815900"
+ },
+ {
+  "id": "9-p-42f6b62b504e",
+  "songId": "9",
+  "kind": "phrase",
+  "text": "tener contigo una noche loca",
+  "distractor": "temer contigo una noche loca",
+  "clip": "42f6b62b504e"
+ },
+ {
+  "id": "9-p-f377a37310d0",
+  "songId": "9",
+  "kind": "phrase",
+  "text": "la cerveza y el tequila",
+  "distractor": "la certeza y el tequila",
+  "clip": "f377a37310d0"
+ },
+ {
+  "id": "9-p-0a16d70e94d0",
+  "songId": "9",
+  "kind": "phrase",
+  "text": "gente de zona",
+  "distractor": "mente de zona",
+  "clip": "0a16d70e94d0"
+ },
+ {
+  "id": "9-p-90707302df57",
+  "songId": "9",
+  "kind": "phrase",
+  "text": "yo quiero estar contigo",
+  "distractor": "yo quiero restar contigo",
+  "clip": "90707302df57"
+ },
+ {
+  "id": "10-w-zona",
+  "songId": "10",
+  "kind": "word",
+  "text": "zona",
+  "distractor": "mona",
+  "gloss": "zone / area / neighborhood; 'canta en la zona'",
+  "clip": "90dd8f26aeb1"
+ },
+ {
+  "id": "10-w-canta",
+  "songId": "10",
+  "kind": "word",
+  "text": "canta",
+  "distractor": "carta",
+  "gloss": "sings; 'la que canta en la zona'",
+  "clip": "90665270c967"
+ },
+ {
+  "id": "10-w-lado",
+  "songId": "10",
+  "kind": "word",
+  "text": "lado",
+  "distractor": "dado",
+  "gloss": "side; 'de otro lado' = 'from somewhere else'",
+  "clip": "0b8bc0c4b4fa"
+ },
+ {
+  "id": "10-w-cadera",
+  "songId": "10",
+  "kind": "word",
+  "text": "cadera",
+  "distractor": "cadena",
+  "gloss": "hip; 'se mueve en su cadera'",
+  "clip": "0c13a1f7c7b6"
+ },
+ {
+  "id": "10-w-largo",
+  "songId": "10",
+  "kind": "word",
+  "text": "largo",
+  "distractor": "cargo",
+  "gloss": "long (masculine); 'su cabello es largo'",
+  "clip": "5e11eb4ff1cf"
+ },
+ {
+  "id": "10-w-niña",
+  "songId": "10",
+  "kind": "word",
+  "text": "niña",
+  "distractor": "piña",
+  "gloss": "girl; 'que es la niña'",
+  "clip": "42ebb3d2f151"
+ },
+ {
+  "id": "10-w-pasado",
+  "songId": "10",
+  "kind": "word",
+  "text": "pasado",
+  "distractor": "casado",
+  "gloss": "past; 'las heridas del pasado'",
+  "clip": "13861fd83846"
+ },
+ {
+  "id": "10-w-tanto",
+  "songId": "10",
+  "kind": "word",
+  "text": "tanto",
+  "distractor": "tonto",
+  "gloss": "so much; 'te quiero tanto'",
+  "clip": "66ffb96d1b56"
+ },
+ {
+  "id": "10-w-gente",
+  "songId": "10",
+  "kind": "word",
+  "text": "gente",
+  "distractor": "mente",
+  "gloss": "people; 'entre la gente'",
+  "clip": "b52e0a7a806e"
+ },
+ {
+  "id": "10-w-tipo",
+  "songId": "10",
+  "kind": "word",
+  "text": "tipo",
+  "distractor": "tiro",
+  "gloss": "guy / type; 'un tipo de otro lado'",
+  "clip": "db78ff0a8439"
+ },
+ {
+  "id": "10-w-cabello",
+  "songId": "10",
+  "kind": "word",
+  "text": "cabello",
+  "distractor": "caballo",
+  "gloss": "hair; 'su cabello es largo'",
+  "clip": "8ad73ce886cf"
+ },
+ {
+  "id": "10-w-bola",
+  "songId": "10",
+  "kind": "word",
+  "text": "bola",
+  "distractor": "hola",
+  "gloss": "ball; 'bola e trapo' = 'rag ball' (improvised football)",
+  "clip": "2ddb786aae2a"
+ },
+ {
+  "id": "10-w-trapo",
+  "songId": "10",
+  "kind": "word",
+  "text": "trapo",
+  "distractor": "trato",
+  "gloss": "rag / cloth; 'bola e trapo' = 'rag ball'",
+  "clip": "6270d71cca7d"
+ },
+ {
+  "id": "10-w-barco",
+  "songId": "10",
+  "kind": "word",
+  "text": "barco",
+  "distractor": "banco",
+  "gloss": "ship / boat; 'como un barco en las olas'",
+  "clip": "5ff84c75c4de"
+ },
+ {
+  "id": "10-w-baila",
+  "songId": "10",
+  "kind": "word",
+  "text": "baila",
+  "distractor": "bala",
+  "gloss": "dances; 'cuando ella baila sola'",
+  "clip": "5a43b9b312dc"
+ },
+ {
+  "id": "10-p-f0fc6839fca2",
+  "songId": "10",
+  "kind": "phrase",
+  "text": "le gusta más la casa",
+  "distractor": "le gusta más la pasa",
+  "clip": "f0fc6839fca2"
+ },
+ {
+  "id": "10-p-4962674d88a6",
+  "songId": "10",
+  "kind": "phrase",
+  "text": "caminando relajada entre la gente",
+  "distractor": "caminando relajada entre la mente",
+  "clip": "4962674d88a6"
+ },
+ {
+  "id": "10-p-9a402381f3e7",
+  "songId": "10",
+  "kind": "phrase",
+  "text": "y su cabello es largo",
+  "distractor": "y su caballo es largo",
+  "clip": "9a402381f3e7"
+ },
+ {
+  "id": "11-w-madre",
+  "songId": "11",
+  "kind": "word",
+  "text": "madre",
+  "distractor": "padre",
+  "gloss": "mother",
+  "clip": "10c4070b4a87"
+ },
+ {
+  "id": "11-w-vida",
+  "songId": "11",
+  "kind": "word",
+  "text": "vida",
+  "distractor": "viva",
+  "gloss": "life",
+  "clip": "c303fda042c8"
+ },
+ {
+  "id": "11-w-padre",
+  "songId": "11",
+  "kind": "word",
+  "text": "padre",
+  "distractor": "madre",
+  "gloss": "father",
+  "clip": "05d4ac9a1600"
+ },
+ {
+  "id": "11-w-cielo",
+  "songId": "11",
+  "kind": "word",
+  "text": "cielo",
+  "distractor": "hielo",
+  "gloss": "sky",
+  "clip": "b54cfda89820"
+ },
+ {
+  "id": "11-w-mirada",
+  "songId": "11",
+  "kind": "word",
+  "text": "mirada",
+  "distractor": "tirada",
+  "gloss": "look / gaze; 'en tu mirada'",
+  "clip": "445fd572a222"
+ },
+ {
+  "id": "11-w-amor",
+  "songId": "11",
+  "kind": "word",
+  "text": "amor",
+  "distractor": "amar",
+  "gloss": "love; 'cuánto amor a ti te cabe'",
+  "clip": "f56fe68c0a0a"
+ },
+ {
+  "id": "11-w-lado",
+  "songId": "11",
+  "kind": "word",
+  "text": "lado",
+  "distractor": "dado",
+  "gloss": "side; 'de otro lado' = 'from somewhere else'",
+  "clip": "0b8bc0c4b4fa"
+ },
+ {
+  "id": "11-w-tanta",
+  "songId": "11",
+  "kind": "word",
+  "text": "tanta",
+  "distractor": "tonta",
+  "gloss": "so much (feminine)",
+  "clip": "ad65d9fb49d4"
+ },
+ {
+  "id": "11-w-entero",
+  "songId": "11",
+  "kind": "word",
+  "text": "entero",
+  "distractor": "entro",
+  "gloss": "whole / entire",
+  "clip": "53d6aeac744d"
+ },
+ {
+  "id": "11-w-gente",
+  "songId": "11",
+  "kind": "word",
+  "text": "gente",
+  "distractor": "mente",
+  "gloss": "people; '¡mi gente!' = 'my people!'",
+  "clip": "b52e0a7a806e"
+ },
+ {
+  "id": "11-w-dios",
+  "songId": "11",
+  "kind": "word",
+  "text": "dios",
+  "distractor": "dos",
+  "gloss": "God",
+  "clip": "46ffd5161bf8"
+ },
+ {
+  "id": "11-w-muera",
+  "songId": "11",
+  "kind": "word",
+  "text": "muera",
+  "distractor": "fuera",
+  "gloss": "may he / she die",
+  "clip": "e287a6e6a032"
+ },
+ {
+  "id": "11-w-alma",
+  "songId": "11",
+  "kind": "word",
+  "text": "alma",
+  "distractor": "arma",
+  "gloss": "soul; 'que me llegue hasta el alma'",
+  "clip": "5f5ea3800d9a"
+ },
+ {
+  "id": "11-w-segundo",
+  "songId": "11",
+  "kind": "word",
+  "text": "segundo",
+  "distractor": "segunda",
+  "gloss": "second",
+  "clip": "d899f3b9c4f0"
+ },
+ {
+  "id": "11-w-derrame",
+  "songId": "11",
+  "kind": "word",
+  "text": "derrame",
+  "distractor": "derrama",
+  "gloss": "may it spill / shed; 'que se derrame'",
+  "clip": "0d1525c989ac"
+ },
+ {
+  "id": "11-p-580d67f1e68f",
+  "songId": "11",
+  "kind": "phrase",
+  "text": "a dios le pido",
+  "distractor": "a dos le pido",
+  "clip": "580d67f1e68f"
+ },
+ {
+  "id": "11-p-1ea1d0414087",
+  "songId": "11",
+  "kind": "phrase",
+  "text": "y mi corazón entero entregarte",
+  "distractor": "y mi corazón entro entregarte",
+  "clip": "1ea1d0414087"
+ },
+ {
+  "id": "11-p-5720638ba477",
+  "songId": "11",
+  "kind": "phrase",
+  "text": "un segundo más de vida",
+  "distractor": "un segundo más de viva",
+  "clip": "5720638ba477"
+ },
+ {
+  "id": "12-w-pedir",
+  "songId": "12",
+  "kind": "word",
+  "text": "pedir",
+  "distractor": "medir",
+  "gloss": "to ask for / to beg",
+  "clip": "499b7081af33"
+ },
+ {
+  "id": "12-w-enero",
+  "songId": "12",
+  "kind": "word",
+  "text": "enero",
+  "distractor": "entero",
+  "gloss": "January",
+  "clip": "6d5e647d87a5"
+ },
+ {
+  "id": "12-w-noche",
+  "songId": "12",
+  "kind": "word",
+  "text": "noche",
+  "distractor": "coche",
+  "gloss": "night",
+  "clip": "fdadc53ed478"
+ },
+ {
+  "id": "12-w-luna",
+  "songId": "12",
+  "kind": "word",
+  "text": "luna",
+  "distractor": "una",
+  "gloss": "moon",
+  "clip": "4b7fad4f3f94"
+ },
+ {
+  "id": "12-w-frío",
+  "songId": "12",
+  "kind": "word",
+  "text": "frío",
+  "distractor": "crío",
+  "gloss": "cold",
+  "clip": "3672f947601a"
+ },
+ {
+  "id": "12-w-vida",
+  "songId": "12",
+  "kind": "word",
+  "text": "vida",
+  "distractor": "viva",
+  "gloss": "life",
+  "clip": "c303fda042c8"
+ },
+ {
+  "id": "12-w-llega",
+  "songId": "12",
+  "kind": "word",
+  "text": "llega",
+  "distractor": "lleva",
+  "gloss": "arrives / comes",
+  "clip": "c54087975a4a"
+ },
+ {
+  "id": "12-w-tres",
+  "songId": "12",
+  "kind": "word",
+  "text": "tres",
+  "distractor": "tras",
+  "gloss": "three",
+  "clip": "0c9598733896"
+ },
+ {
+  "id": "12-w-calma",
+  "songId": "12",
+  "kind": "word",
+  "text": "calma",
+  "distractor": "cama",
+  "gloss": "calm / stillness; also 'calms'",
+  "clip": "8c464210bec2"
+ },
+ {
+  "id": "12-w-dolor",
+  "songId": "12",
+  "kind": "word",
+  "text": "dolor",
+  "distractor": "color",
+  "gloss": "pain; 'se me va el dolor'",
+  "clip": "641bd94d822c"
+ },
+ {
+  "id": "12-w-queda",
+  "songId": "12",
+  "kind": "word",
+  "text": "queda",
+  "distractor": "queja",
+  "gloss": "remains / is left",
+  "clip": "c5e0d5b2b03d"
+ },
+ {
+  "id": "12-w-amor",
+  "songId": "12",
+  "kind": "word",
+  "text": "amor",
+  "distractor": "amar",
+  "gloss": "love; 'cuánto amor a ti te cabe'",
+  "clip": "f56fe68c0a0a"
+ },
+ {
+  "id": "12-w-miente",
+  "songId": "12",
+  "kind": "word",
+  "text": "miente",
+  "distractor": "mente",
+  "gloss": "he / she lies",
+  "clip": "822483d21392"
+ },
+ {
+  "id": "12-w-nuevo",
+  "songId": "12",
+  "kind": "word",
+  "text": "nuevo",
+  "distractor": "huevo",
+  "gloss": "new",
+  "clip": "5043f762841a"
+ },
+ {
+  "id": "12-w-sobra",
+  "songId": "12",
+  "kind": "word",
+  "text": "sobra",
+  "distractor": "obra",
+  "gloss": "is left over / is more than enough",
+  "clip": "9d243991e3c6"
+ },
+ {
+  "id": "12-p-5fcb83c4e3a3",
+  "songId": "12",
+  "kind": "phrase",
+  "text": "llenará de primaveras este enero",
+  "distractor": "llenará de primaveras este entero",
+  "clip": "5fcb83c4e3a3"
+ },
+ {
+  "id": "12-p-4397ce7a9a68",
+  "songId": "12",
+  "kind": "phrase",
+  "text": "el corazón que te miente",
+  "distractor": "el corazón que te mente",
+  "clip": "4397ce7a9a68"
+ },
+ {
+  "id": "12-p-c42c507668ef",
+  "songId": "12",
+  "kind": "phrase",
+  "text": "siempre llega la calma",
+  "distractor": "siempre lleva la calma",
+  "clip": "c42c507668ef"
+ },
+ {
+  "id": "13-w-luego",
+  "songId": "13",
+  "kind": "word",
+  "text": "luego",
+  "distractor": "juego",
+  "gloss": "then / later; 'luego te me desapareces'",
+  "clip": "11e6ab9f3ce4"
+ },
+ {
+  "id": "13-w-muerte",
+  "songId": "13",
+  "kind": "word",
+  "text": "muerte",
+  "distractor": "suerte",
+  "gloss": "death",
+  "clip": "bcebd60294e3"
+ },
+ {
+  "id": "13-w-monte",
+  "songId": "13",
+  "kind": "word",
+  "text": "monte",
+  "distractor": "mente",
+  "gloss": "hill / woodland",
+  "clip": "5d07cf5e8ea6"
+ },
+ {
+  "id": "13-w-hijo",
+  "songId": "13",
+  "kind": "word",
+  "text": "hijo",
+  "distractor": "hilo",
+  "gloss": "son / child",
+  "clip": "cf233a5cdeed"
+ },
+ {
+  "id": "13-w-hacer",
+  "songId": "13",
+  "kind": "word",
+  "text": "hacer",
+  "distractor": "haber",
+  "gloss": "to do / to make; '¿qué voy a hacer?' = 'what am I going to do?'",
+  "clip": "44f7a54b02d5"
+ },
+ {
+  "id": "13-w-hembra",
+  "songId": "13",
+  "kind": "word",
+  "text": "hembra",
+  "distractor": "hebra",
+  "gloss": "female",
+  "clip": "059442459ee0"
+ },
+ {
+  "id": "13-w-tonto",
+  "songId": "13",
+  "kind": "word",
+  "text": "tonto",
+  "distractor": "tanto",
+  "gloss": "fool / foolish",
+  "clip": "90cedc8ca319"
+ },
+ {
+  "id": "13-w-lomo",
+  "songId": "13",
+  "kind": "word",
+  "text": "lomo",
+  "distractor": "como",
+  "gloss": "back / ridge (of an animal or a hill)",
+  "clip": "c56e8e71c7f3"
+ },
+ {
+  "id": "13-w-niño",
+  "songId": "13",
+  "kind": "word",
+  "text": "niño",
+  "distractor": "nido",
+  "gloss": "boy / child; 'un niño que adora'",
+  "clip": "36a2baf40df6"
+ },
+ {
+  "id": "13-w-sola",
+  "songId": "13",
+  "kind": "word",
+  "text": "sola",
+  "distractor": "hola",
+  "gloss": "alone / single (feminine); 'la vida es una sola' = 'you only have one life'",
+  "clip": "f6c7a3699fb3"
+ },
+ {
+  "id": "13-w-cuenta",
+  "songId": "13",
+  "kind": "word",
+  "text": "cuenta",
+  "distractor": "cuesta",
+  "gloss": "account; 'dar cuenta' = 'to report'",
+  "clip": "de7f6b3e6fbe"
+ },
+ {
+  "id": "13-w-padre",
+  "songId": "13",
+  "kind": "word",
+  "text": "padre",
+  "distractor": "madre",
+  "gloss": "father",
+  "clip": "05d4ac9a1600"
+ },
+ {
+  "id": "13-w-estar",
+  "songId": "13",
+  "kind": "word",
+  "text": "estar",
+  "distractor": "restar",
+  "gloss": "to be (state / location); 'estar contigo'",
+  "clip": "c72ef9660b1d"
+ },
+ {
+  "id": "13-w-cuna",
+  "songId": "13",
+  "kind": "word",
+  "text": "cuna",
+  "distractor": "una",
+  "gloss": "cradle",
+  "clip": "e5d411becf01"
+ },
+ {
+  "id": "13-w-llegar",
+  "songId": "13",
+  "kind": "word",
+  "text": "llegar",
+  "distractor": "llevar",
+  "gloss": "to arrive",
+  "clip": "ec24f23b3aec"
+ },
+ {
+  "id": "13-p-6d5f4c33a71a",
+  "songId": "13",
+  "kind": "phrase",
+  "text": "luna de plata",
+  "distractor": "luna de playa",
+  "clip": "6d5f4c33a71a"
+ },
+ {
+  "id": "13-p-40e8bf6bebe6",
+  "songId": "13",
+  "kind": "phrase",
+  "text": "si el niño llora",
+  "distractor": "si el nido llora",
+  "clip": "40e8bf6bebe6"
+ },
+ {
+  "id": "13-p-f481815609f9",
+  "songId": "13",
+  "kind": "phrase",
+  "text": "qué pretendes hacer",
+  "distractor": "qué pretendes haber",
+  "clip": "f481815609f9"
+ },
+ {
+  "id": "13-p-3883e3962101",
+  "songId": "13",
+  "kind": "phrase",
+  "text": "menguará la luna",
+  "distractor": "menguará la una",
+  "clip": "3883e3962101"
+ },
+ {
+  "id": "13-p-e8aeb5038e1d",
+  "songId": "13",
+  "kind": "phrase",
+  "text": "para no estar sola",
+  "distractor": "para no restar sola",
+  "clip": "e8aeb5038e1d"
+ },
+ {
+  "id": "14-w-noche",
+  "songId": "14",
+  "kind": "word",
+  "text": "noche",
+  "distractor": "coche",
+  "gloss": "night",
+  "clip": "fdadc53ed478"
+ },
+ {
+  "id": "14-w-viña",
+  "songId": "14",
+  "kind": "word",
+  "text": "viña",
+  "distractor": "vida",
+  "gloss": "vineyard",
+  "clip": "808fcdbc8e27"
+ },
+ {
+  "id": "14-w-vale",
+  "songId": "14",
+  "kind": "word",
+  "text": "vale",
+  "distractor": "valle",
+  "gloss": "it is worth",
+  "clip": "24c4de7fefa3"
+ },
+ {
+  "id": "14-w-comparte",
+  "songId": "14",
+  "kind": "word",
+  "text": "comparte",
+  "distractor": "comporte",
+  "gloss": "he / she shares",
+  "clip": "8727c78b05b6"
+ },
+ {
+  "id": "14-w-camino",
+  "songId": "14",
+  "kind": "word",
+  "text": "camino",
+  "distractor": "casino",
+  "gloss": "path / road",
+  "clip": "4c2b2db03dcd"
+ },
+ {
+  "id": "14-w-seca",
+  "songId": "14",
+  "kind": "word",
+  "text": "seca",
+  "distractor": "saca",
+  "gloss": "dry (feminine); also 'it dries'",
+  "clip": "a31ebca2b8c9"
+ },
+ {
+  "id": "14-w-humo",
+  "songId": "14",
+  "kind": "word",
+  "text": "humo",
+  "distractor": "fumo",
+  "gloss": "smoke",
+  "clip": "365429ef9c61"
+ },
+ {
+  "id": "14-w-cantar",
+  "songId": "14",
+  "kind": "word",
+  "text": "cantar",
+  "distractor": "contar",
+  "gloss": "to sing",
+  "clip": "ad900d7b11e9"
+ },
+ {
+  "id": "14-w-coca",
+  "songId": "14",
+  "kind": "word",
+  "text": "coca",
+  "distractor": "cosa",
+  "gloss": "the coca plant",
+  "clip": "af94c74c2fca"
+ },
+ {
+  "id": "14-w-nieve",
+  "songId": "14",
+  "kind": "word",
+  "text": "nieve",
+  "distractor": "nueve",
+  "gloss": "snow",
+  "clip": "c8cc05a1e657"
+ },
+ {
+  "id": "14-w-pena",
+  "songId": "14",
+  "kind": "word",
+  "text": "pena",
+  "distractor": "cena",
+  "gloss": "sorrow / grief / pain",
+  "clip": "b96ab516bf07"
+ },
+ {
+  "id": "14-w-bruto",
+  "songId": "14",
+  "kind": "word",
+  "text": "bruto",
+  "distractor": "fruto",
+  "gloss": "crude / raw; 'producto bruto' = 'gross product'",
+  "clip": "116ee7f978c2"
+ },
+ {
+  "id": "14-w-planeta",
+  "songId": "14",
+  "kind": "word",
+  "text": "planeta",
+  "distractor": "planta",
+  "gloss": "planet",
+  "clip": "c6f5aa325095"
+ },
+ {
+  "id": "14-w-frente",
+  "songId": "14",
+  "kind": "word",
+  "text": "frente",
+  "distractor": "fuente",
+  "gloss": "forehead; also 'in front of'",
+  "clip": "e439700a579f"
+ },
+ {
+  "id": "14-w-desierto",
+  "songId": "14",
+  "kind": "word",
+  "text": "desierto",
+  "distractor": "despierto",
+  "gloss": "desert",
+  "clip": "2f0ea218e63f"
+ },
+ {
+  "id": "14-p-d8565091a0e2",
+  "songId": "14",
+  "kind": "phrase",
+  "text": "aquí se comparte",
+  "distractor": "aquí se comporte",
+  "clip": "d8565091a0e2"
+ },
+ {
+  "id": "14-p-1e3218a69e77",
+  "songId": "14",
+  "kind": "phrase",
+  "text": "una viña repleta de uvas",
+  "distractor": "una vida repleta de uvas",
+  "clip": "1e3218a69e77"
+ },
+ {
+  "id": "14-p-d292c10f6226",
+  "songId": "14",
+  "kind": "phrase",
+  "text": "tengo los ríos",
+  "distractor": "tenso los ríos",
+  "clip": "d292c10f6226"
+ },
+ {
+  "id": "14-p-e0b59a389018",
+  "songId": "14",
+  "kind": "phrase",
+  "text": "aquí se respira lucha",
+  "distractor": "aquí se respira mucha",
+  "clip": "e0b59a389018"
+ },
+ {
+  "id": "14-p-c05cb4450c15",
+  "songId": "14",
+  "kind": "phrase",
+  "text": "para cantar con los coyotes",
+  "distractor": "para contar con los coyotes",
+  "clip": "c05cb4450c15"
+ },
+ {
+  "id": "15-w-tanto",
+  "songId": "15",
+  "kind": "word",
+  "text": "tanto",
+  "distractor": "tonto",
+  "gloss": "so much; 'de tanto caer' = 'from falling so much'",
+  "clip": "66ffb96d1b56"
+ },
+ {
+  "id": "15-w-nombre",
+  "songId": "15",
+  "kind": "word",
+  "text": "nombre",
+  "distractor": "hombre",
+  "gloss": "name",
+  "clip": "4832ec78c988"
+ },
+ {
+  "id": "15-w-baja",
+  "songId": "15",
+  "kind": "word",
+  "text": "baja",
+  "distractor": "caja",
+  "gloss": "low; also 'goes down'",
+  "clip": "0d9c30d37f6d"
+ },
+ {
+  "id": "15-w-nieve",
+  "songId": "15",
+  "kind": "word",
+  "text": "nieve",
+  "distractor": "nueve",
+  "gloss": "snow",
+  "clip": "c8cc05a1e657"
+ },
+ {
+  "id": "15-w-ruido",
+  "songId": "15",
+  "kind": "word",
+  "text": "ruido",
+  "distractor": "rudo",
+  "gloss": "noise",
+  "clip": "ce49d44fd93d"
+ },
+ {
+  "id": "15-w-vaya",
+  "songId": "15",
+  "kind": "word",
+  "text": "vaya",
+  "distractor": "haya",
+  "gloss": "colloquial clipped form of 'vayas' (you go / leave); 'tú no te vaya''",
+  "clip": "9c0e423663dc"
+ },
+ {
+  "id": "15-w-cansado",
+  "songId": "15",
+  "kind": "word",
+  "text": "cansado",
+  "distractor": "casado",
+  "gloss": "tired",
+  "clip": "bdbacf02bf1e"
+ },
+ {
+  "id": "15-w-muerte",
+  "songId": "15",
+  "kind": "word",
+  "text": "muerte",
+  "distractor": "suerte",
+  "gloss": "death",
+  "clip": "bcebd60294e3"
+ },
+ {
+  "id": "15-w-precisa",
+  "songId": "15",
+  "kind": "word",
+  "text": "precisa",
+  "distractor": "preciosa",
+  "gloss": "precise / exact (feminine)",
+  "clip": "f81283a3ada6"
+ },
+ {
+  "id": "15-w-luna",
+  "songId": "15",
+  "kind": "word",
+  "text": "luna",
+  "distractor": "una",
+  "gloss": "moon",
+  "clip": "4b7fad4f3f94"
+ },
+ {
+  "id": "15-w-cuerpo",
+  "songId": "15",
+  "kind": "word",
+  "text": "cuerpo",
+  "distractor": "cuero",
+  "gloss": "body; 'hacer de tu cuerpo un manuscrito'",
+  "clip": "74247235940c"
+ },
+ {
+  "id": "15-w-pase",
+  "songId": "15",
+  "kind": "word",
+  "text": "pase",
+  "distractor": "base",
+  "gloss": "may it happen / pass",
+  "clip": "090070303022"
+ },
+ {
+  "id": "15-w-espalda",
+  "songId": "15",
+  "kind": "word",
+  "text": "espalda",
+  "distractor": "espada",
+  "gloss": "back (of the body)",
+  "clip": "4eb06ea5b5e6"
+ },
+ {
+  "id": "15-w-camino",
+  "songId": "15",
+  "kind": "word",
+  "text": "camino",
+  "distractor": "casino",
+  "gloss": "path / road",
+  "clip": "4c2b2db03dcd"
+ },
+ {
+  "id": "15-w-mirada",
+  "songId": "15",
+  "kind": "word",
+  "text": "mirada",
+  "distractor": "tirada",
+  "gloss": "look / gaze; 'en tu mirada'",
+  "clip": "445fd572a222"
+ },
+ {
+  "id": "15-p-02be9b60431b",
+  "songId": "15",
+  "kind": "phrase",
+  "text": "un disparo de nieve",
+  "distractor": "un disparo de nueve",
+  "clip": "02be9b60431b"
+ },
+ {
+  "id": "15-p-0ef20ea2895b",
+  "songId": "15",
+  "kind": "phrase",
+  "text": "la palabra precisa",
+  "distractor": "la palabra preciosa",
+  "clip": "0ef20ea2895b"
+ },
+ {
+  "id": "15-p-6f397167f4b3",
+  "songId": "15",
+  "kind": "phrase",
+  "text": "para no verte tanto",
+  "distractor": "para no verte tonto",
+  "clip": "6f397167f4b3"
+ },
+ {
+  "id": "15-p-7c03fe22e571",
+  "songId": "15",
+  "kind": "phrase",
+  "text": "que caigan en mi espalda",
+  "distractor": "que caigan en mi espada",
+  "clip": "7c03fe22e571"
+ },
+ {
+  "id": "16-w-herida",
+  "songId": "16",
+  "kind": "word",
+  "text": "herida",
+  "distractor": "hervida",
+  "gloss": "wound; also 'wounded' (feminine)",
+  "clip": "93bc32e30a66"
+ },
+ {
+  "id": "16-w-barrio",
+  "songId": "16",
+  "kind": "word",
+  "text": "barrio",
+  "distractor": "barro",
+  "gloss": "neighbourhood",
+  "clip": "2ce33323f0ac"
+ },
+ {
+  "id": "16-w-peor",
+  "songId": "16",
+  "kind": "word",
+  "text": "peor",
+  "distractor": "por",
+  "gloss": "worse / worst",
+  "clip": "09a2cc937f43"
+ },
+ {
+  "id": "16-w-avenida",
+  "songId": "16",
+  "kind": "word",
+  "text": "avenida",
+  "distractor": "venida",
+  "gloss": "avenue",
+  "clip": "6ced8ec4f273"
+ },
+ {
+  "id": "16-w-lleva",
+  "songId": "16",
+  "kind": "word",
+  "text": "lleva",
+  "distractor": "llega",
+  "gloss": "carries / takes; 'una bici que me lleva'",
+  "clip": "fd10012a9bd1"
+ },
+ {
+  "id": "16-w-pescador",
+  "songId": "16",
+  "kind": "word",
+  "text": "pescador",
+  "distractor": "pecador",
+  "gloss": "fisherman",
+  "clip": "e67cebf9b9b5"
+ },
+ {
+  "id": "16-w-desierta",
+  "songId": "16",
+  "kind": "word",
+  "text": "desierta",
+  "distractor": "despierta",
+  "gloss": "deserted (feminine)",
+  "clip": "f5465f6b4896"
+ },
+ {
+  "id": "16-w-mira",
+  "songId": "16",
+  "kind": "word",
+  "text": "mira",
+  "distractor": "ira",
+  "gloss": "he / she looks; also 'look!'",
+  "clip": "ca84273789d6"
+ },
+ {
+  "id": "16-w-medio",
+  "songId": "16",
+  "kind": "word",
+  "text": "medio",
+  "distractor": "tedio",
+  "gloss": "half / middle",
+  "clip": "cabbbaf029cb"
+ },
+ {
+  "id": "16-w-valiente",
+  "songId": "16",
+  "kind": "word",
+  "text": "valiente",
+  "distractor": "caliente",
+  "gloss": "brave",
+  "clip": "b4755a1a3732"
+ },
+ {
+  "id": "16-w-lado",
+  "songId": "16",
+  "kind": "word",
+  "text": "lado",
+  "distractor": "dado",
+  "gloss": "side; 'de otro lado' = 'from somewhere else'",
+  "clip": "0b8bc0c4b4fa"
+ },
+ {
+  "id": "16-w-quinta",
+  "songId": "16",
+  "kind": "word",
+  "text": "quinta",
+  "distractor": "quita",
+  "gloss": "fifth (feminine)",
+  "clip": "665e999dbf3a"
+ },
+ {
+  "id": "16-w-vista",
+  "songId": "16",
+  "kind": "word",
+  "text": "vista",
+  "distractor": "lista",
+  "gloss": "sight / view",
+  "clip": "75a31fd05fe9"
+ },
+ {
+  "id": "16-w-esquina",
+  "songId": "16",
+  "kind": "word",
+  "text": "esquina",
+  "distractor": "esquiva",
+  "gloss": "street corner",
+  "clip": "d29ae7b14fee"
+ },
+ {
+  "id": "16-w-manda",
+  "songId": "16",
+  "kind": "word",
+  "text": "manda",
+  "distractor": "banda",
+  "gloss": "he / she sends / orders",
+  "clip": "d45de433fefa"
+ },
+ {
+  "id": "16-p-8c0dbde94116",
+  "songId": "16",
+  "kind": "phrase",
+  "text": "smith wesson del especial",
+  "distractor": "smith wesson del espacial",
+  "clip": "8c0dbde94116"
+ },
+ {
+  "id": "16-p-7eb714bdaec9",
+  "songId": "16",
+  "kind": "phrase",
+  "text": "y créanme gente",
+  "distractor": "y créanme mente",
+  "clip": "7eb714bdaec9"
+ },
+ {
+  "id": "16-p-e2459d3e53a4",
+  "songId": "16",
+  "kind": "phrase",
+  "text": "y pedro navaja",
+  "distractor": "y pero navaja",
+  "clip": "e2459d3e53a4"
+ },
+ {
+  "id": "16-p-286a567d1ea0",
+  "songId": "16",
+  "kind": "phrase",
+  "text": "no se ve un alma",
+  "distractor": "no se ve un arma",
+  "clip": "286a567d1ea0"
+ },
+ {
+  "id": "16-p-ee6b452844e1",
+  "songId": "16",
+  "kind": "phrase",
+  "text": "a hierro termina",
+  "distractor": "a cierro termina",
+  "clip": "ee6b452844e1"
+ },
+ {
+  "id": "17-w-cantor",
+  "songId": "17",
+  "kind": "word",
+  "text": "cantor",
+  "distractor": "cantar",
+  "gloss": "singer",
+  "clip": "815024726b9d"
+ },
+ {
+  "id": "17-w-ladera",
+  "songId": "17",
+  "kind": "word",
+  "text": "ladera",
+  "distractor": "madera",
+  "gloss": "hillside / slope",
+  "clip": "1fe73ece8871"
+ },
+ {
+  "id": "17-w-verde",
+  "songId": "17",
+  "kind": "word",
+  "text": "verde",
+  "distractor": "verme",
+  "gloss": "green",
+  "clip": "2030abee0fb9"
+ },
+ {
+  "id": "17-w-cerca",
+  "songId": "17",
+  "kind": "word",
+  "text": "cerca",
+  "distractor": "acerca",
+  "gloss": "near / close by",
+  "clip": "34bbe760fd8d"
+ },
+ {
+  "id": "17-w-fuerza",
+  "songId": "17",
+  "kind": "word",
+  "text": "fuerza",
+  "distractor": "fuera",
+  "gloss": "strength",
+  "clip": "7c2cfb35955c"
+ },
+ {
+  "id": "17-w-cuerpo",
+  "songId": "17",
+  "kind": "word",
+  "text": "cuerpo",
+  "distractor": "cuero",
+  "gloss": "body; 'hacer de tu cuerpo un manuscrito'",
+  "clip": "74247235940c"
+ },
+ {
+  "id": "17-w-duelo",
+  "songId": "17",
+  "kind": "word",
+  "text": "duelo",
+  "distractor": "suelo",
+  "gloss": "grief / mourning; also 'it hurts me'",
+  "clip": "4c693867b72e"
+ },
+ {
+  "id": "17-w-cien",
+  "songId": "17",
+  "kind": "word",
+  "text": "cien",
+  "distractor": "bien",
+  "gloss": "a hundred",
+  "clip": "2786f4877b90"
+ },
+ {
+  "id": "17-w-besar",
+  "songId": "17",
+  "kind": "word",
+  "text": "besar",
+  "distractor": "pesar",
+  "gloss": "to kiss; 'besar tu boca'",
+  "clip": "8d51689c937a"
+ },
+ {
+  "id": "17-w-marea",
+  "songId": "17",
+  "kind": "word",
+  "text": "marea",
+  "distractor": "marca",
+  "gloss": "tide",
+  "clip": "ad2160685f9a"
+ },
+ {
+  "id": "17-w-tener",
+  "songId": "17",
+  "kind": "word",
+  "text": "tener",
+  "distractor": "temer",
+  "gloss": "to have; 'tener contigo una noche loca'",
+  "clip": "1ab1b3e3530d"
+ },
+ {
+  "id": "17-w-playa",
+  "songId": "17",
+  "kind": "word",
+  "text": "playa",
+  "distractor": "plata",
+  "gloss": "beach; 'en una playa en Puerto Rico'",
+  "clip": "abd5cf4ffb5b"
+ },
+ {
+  "id": "17-w-vaya",
+  "songId": "17",
+  "kind": "word",
+  "text": "vaya",
+  "distractor": "haya",
+  "gloss": "colloquial clipped form of 'vayas' (you go / leave); 'tú no te vaya''",
+  "clip": "9c0e423663dc"
+ },
+ {
+  "id": "17-w-brea",
+  "songId": "17",
+  "kind": "word",
+  "text": "brea",
+  "distractor": "área",
+  "gloss": "tar / pitch",
+  "clip": "7cf03f0602a3"
+ },
+ {
+  "id": "17-w-vino",
+  "songId": "17",
+  "kind": "word",
+  "text": "vino",
+  "distractor": "vivo",
+  "gloss": "wine; also 'he / she came'",
+  "clip": "f0e4876639b7"
+ },
+ {
+  "id": "17-p-d0419c4f8e1a",
+  "songId": "17",
+  "kind": "phrase",
+  "text": "más alto que el horizonte",
+  "distractor": "más algo que el horizonte",
+  "clip": "d0419c4f8e1a"
+ },
+ {
+  "id": "17-p-6d763c9d751e",
+  "songId": "17",
+  "kind": "phrase",
+  "text": "empujad al mar mi barca",
+  "distractor": "empujad al mar mi marca",
+  "clip": "6d763c9d751e"
+ },
+ {
+  "id": "17-p-46e863da5f6f",
+  "songId": "17",
+  "kind": "phrase",
+  "text": "sus largas noches de invierno",
+  "distractor": "sus largas noches de infierno",
+  "clip": "46e863da5f6f"
+ },
+ {
+  "id": "17-p-57515dcf1ce1",
+  "songId": "17",
+  "kind": "phrase",
+  "text": "mi cuerpo será camino",
+  "distractor": "mi cuero será camino",
+  "clip": "57515dcf1ce1"
+ },
+ {
+  "id": "17-p-b7eb6e8dc72f",
+  "songId": "17",
+  "kind": "phrase",
+  "text": "sigue jugando en tu playa",
+  "distractor": "sigue jugando en tu plata",
+  "clip": "b7eb6e8dc72f"
+ },
+ {
+  "id": "18-w-tierra",
+  "songId": "18",
+  "kind": "word",
+  "text": "tierra",
+  "distractor": "sierra",
+  "gloss": "earth / land / soil",
+  "clip": "c7039f8547a7"
+ },
+ {
+  "id": "18-w-flor",
+  "songId": "18",
+  "kind": "word",
+  "text": "flor",
+  "distractor": "olor",
+  "gloss": "flower",
+  "clip": "4cb270f3d7c7"
+ },
+ {
+  "id": "18-w-matar",
+  "songId": "18",
+  "kind": "word",
+  "text": "matar",
+  "distractor": "atar",
+  "gloss": "to kill",
+  "clip": "8095ccd0f55e"
+ },
+ {
+  "id": "18-w-calmar",
+  "songId": "18",
+  "kind": "word",
+  "text": "calmar",
+  "distractor": "calamar",
+  "gloss": "to calm / to soothe",
+  "clip": "768811183f05"
+ },
+ {
+  "id": "18-w-canción",
+  "songId": "18",
+  "kind": "word",
+  "text": "canción",
+  "distractor": "sanción",
+  "gloss": "song",
+  "clip": "b7b043b04ba6"
+ },
+ {
+  "id": "18-w-poder",
+  "songId": "18",
+  "kind": "word",
+  "text": "poder",
+  "distractor": "poner",
+  "gloss": "to be able to; 'no poder tocarte' = 'not being able to touch you'",
+  "clip": "b1b3592ddf08"
+ },
+ {
+  "id": "18-w-amor",
+  "songId": "18",
+  "kind": "word",
+  "text": "amor",
+  "distractor": "amar",
+  "gloss": "love; 'cuánto amor a ti te cabe'",
+  "clip": "f56fe68c0a0a"
+ },
+ {
+  "id": "18-w-volar",
+  "songId": "18",
+  "kind": "word",
+  "text": "volar",
+  "distractor": "solar",
+  "gloss": "to fly",
+  "clip": "9510a0c1fd1b"
+ },
+ {
+  "id": "18-w-agua",
+  "songId": "18",
+  "kind": "word",
+  "text": "agua",
+  "distractor": "aguja",
+  "gloss": "water",
+  "clip": "c1962c232baf"
+ },
+ {
+  "id": "18-w-nadar",
+  "songId": "18",
+  "kind": "word",
+  "text": "nadar",
+  "distractor": "radar",
+  "gloss": "to swim",
+  "clip": "b6e1a00ea46d"
+ },
+ {
+  "id": "18-w-robar",
+  "songId": "18",
+  "kind": "word",
+  "text": "robar",
+  "distractor": "rodar",
+  "gloss": "to steal",
+  "clip": "d394e3ceda4b"
+ },
+ {
+  "id": "18-w-aire",
+  "songId": "18",
+  "kind": "word",
+  "text": "aire",
+  "distractor": "acre",
+  "gloss": "air",
+  "clip": "437ec6c121ea"
+ },
+ {
+  "id": "18-w-crecer",
+  "songId": "18",
+  "kind": "word",
+  "text": "crecer",
+  "distractor": "creer",
+  "gloss": "to grow",
+  "clip": "c722afa1f0e3"
+ },
+ {
+  "id": "18-w-cajón",
+  "songId": "18",
+  "kind": "word",
+  "text": "cajón",
+  "distractor": "cañón",
+  "gloss": "drawer / crate",
+  "clip": "cc4c401438ad"
+ },
+ {
+  "id": "18-w-menos",
+  "songId": "18",
+  "kind": "word",
+  "text": "menos",
+  "distractor": "menor",
+  "gloss": "less / fewer",
+  "clip": "4e16c8aa2c5c"
+ },
+ {
+  "id": "18-p-1c7a06b344ba",
+  "songId": "18",
+  "kind": "phrase",
+  "text": "me encantaría matar esta canción",
+  "distractor": "me encantaría matar esta sanción",
+  "clip": "1c7a06b344ba"
+ },
+ {
+  "id": "18-p-3ea9848c80b8",
+  "songId": "18",
+  "kind": "phrase",
+  "text": "como quisiera calmar mi aflicción",
+  "distractor": "como quisiera calamar mi aflicción",
+  "clip": "3ea9848c80b8"
+ },
+ {
+  "id": "18-p-4865f40aca56",
+  "songId": "18",
+  "kind": "phrase",
+  "text": "me encantaría robar tu corazón",
+  "distractor": "me encantaría rodar tu corazón",
+  "clip": "4865f40aca56"
  }
 ]

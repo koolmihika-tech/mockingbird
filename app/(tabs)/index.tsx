@@ -1,12 +1,14 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Appbar, Button, Card, Modal, Portal, Surface, Text, TextInput } from "react-native-paper";
 import { AppScaffold } from "../../components/AppScaffold";
 import { useAppTheme } from "../../constants/theme";
 import { useSupabaseAuth } from "../../context/SupabaseAuth";
+import { getGrade, getUnlockedGrades, GRADES } from "../../data/curriculum";
 import { SONGS, type Song } from "../../data/songs";
+import { useLevelProgress } from "../../hooks/useLevelProgress";
 import { fetchStartedSongIds } from "../../Supabase/services/activityHistory";
 import { getLoginStreak } from "../../Supabase/services/streak";
 
@@ -14,6 +16,7 @@ export default function Home() {
   const router = useRouter();
   const theme = useAppTheme();
   const { user, login, signup, loginWithGoogle, logout, isLoading } = useSupabaseAuth();
+  const { currentLevelName } = useLevelProgress();
   // The auth modal has two tabs — "login" and "signup" — the user picks up front.
   // `notice` carries the in-modal message (errors, or a nudge to the other tab).
   const [modalOpen, setModalOpen] = useState(false);
@@ -94,8 +97,27 @@ export default function Home() {
 
   const displayName = user?.user_metadata?.display_name ?? null;
 
-  const continueSongs = SONGS.filter((song) => startedIds.has(song.id));
-  const startSongs = SONGS.filter((song) => !startedIds.has(song.id));
+  // Only songs up to the learner's own CEFR grade, so the library grows as
+  // they progress and nothing already reached goes away (data/curriculum.ts).
+  const { unlockedSongs, hasSongsAhead } = useMemo(() => {
+    const grades = getUnlockedGrades(currentLevelName);
+    const top = grades[grades.length - 1];
+    const gradeOf = (song: Song) => getGrade(song.level);
+    return {
+      unlockedSongs: SONGS.filter((song) => {
+        const grade = gradeOf(song);
+        return !!grade && grades.includes(grade);
+      }),
+      // Whether any song is still to come, which is what the hint promises.
+      hasSongsAhead: SONGS.some((song) => {
+        const grade = gradeOf(song);
+        return !!grade && GRADES.indexOf(grade) > GRADES.indexOf(top);
+      }),
+    };
+  }, [currentLevelName]);
+
+  const continueSongs = unlockedSongs.filter((song) => startedIds.has(song.id));
+  const startSongs = unlockedSongs.filter((song) => !startedIds.has(song.id));
 
   const renderSongTile = (song: Song) => (
     <Pressable key={song.id} style={styles.songTile} onPress={() => router.push(`/song/${song.id}` as any)}>
@@ -188,6 +210,11 @@ export default function Home() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.carouselContent}>
             {startSongs.map(renderSongTile)}
           </ScrollView>
+        )}
+        {hasSongsAhead && (
+          <Text variant="bodySmall" style={[styles.lockedHint, { color: theme.colors.onSurfaceVariant }]}>
+            Keep completing levels to unlock more songs!
+          </Text>
         )}
 
         {/* Do a lesson */}
@@ -331,6 +358,7 @@ const styles = StyleSheet.create({
   },
   carouselContent: { paddingHorizontal: 20, gap: 16 },
   emptyRow: { paddingHorizontal: 20, paddingVertical: 4 },
+  lockedHint: { paddingHorizontal: 20, paddingTop: 10, fontStyle: "italic" },
   songTile: { width: 116, alignItems: "center" },
   songCover: {
     width: 108,

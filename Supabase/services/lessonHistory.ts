@@ -11,9 +11,9 @@ export interface LessonHistoryEntry {
 }
 
 // One row per lesson attempt: how long the learner spent on grammar- vs
-// vocab-tagged questions (data/lessonQuestions.ts Question.category), and
-// how accurately they answered each. lesson_id is levels.level_id — the same
-// uuid already used to look up a topic's questions (getLessonQuestions) —
+// vocab-tagged questions (Question.category), and
+// how accurately they answered each. lesson_id is
+// VocabLesson.level_id (data/curriculum.ts)
 // or, for song practice, a song's data/songs.ts historyId. Grammar fields
 // are omitted (inserted as null, not 0) for song sessions, which have no
 // grammar/vocab split: a 0 would read as a real failed attempt to the ML
@@ -46,7 +46,7 @@ export interface Attempt {
 }
 
 const PASSING_SCORE = 70; // Supabase/services/activityHistory.ts PASSING_SCORE
-const QUESTIONS_PER_CATEGORY = 4; // matches data/lessonQuestions.ts: 4 grammar + 4 vocab per topic
+const QUESTIONS_PER_CATEGORY = 4; // matches data/vocab/lessons.ts: 4 grammar + 4 vocab per topic
 
 function toDayNumber(createdAt: string): number {
   return new Date(createdAt).getTime() / 1000 / 86400;

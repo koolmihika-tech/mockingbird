@@ -1,0 +1,117 @@
+# Which words are in the vocab bank, and under which level and topic.
+# Edit this file by hand, then rerun: python ml/vocab/build_bank.py
+#
+#   [topic]               starts a topic (names are listed in build_bank.py)
+#   A1: word word ...     sublevel is chosen by frequency, within level + topic
+#   A1.2: word word ...   sublevel is fixed (keeps sets like weekdays together)
+#
+# word/n picks a part of speech (n v adj adv) when a spelling has several.
+# Use _ for spaces: por_favor. A word listed under several topics gets the first
+# as its main topic and the rest as extra topics.
+
+[greetings]
+A1.1: hola adiós gracias por_favor de_nada perdón lo_siento buenos_días buenas_tardes buenas_noches hasta_luego mucho_gusto bienvenido señor señora
+A2: saludo saludar disculpa disculpar encantado felicitar enhorabuena bienvenida presentar señorita agradecer
+
+[core]
+A1.1: el un yo tú él ella usted nosotros ellos ustedes este ese mi tu su qué quién cómo dónde cuándo cuánto cuál por_qué y o pero porque de a en con para por no sí también muy más menos mucho poco todo aquí allí
+A1.2: vosotros nuestro vuestro mío tuyo suyo me te se lo le nos que si como cuando donde al del sin sobre entre desde hasta tampoco otro algo nada alguien nadie alguno ninguno cada mismo solo/adv tan tanto casi ya así ahí allá
+A2: aquel mientras aunque pues entonces además según durante contra hacia incluso excepto sino cualquiera varios bastante demasiado suficiente quizás tal_vez ojalá solamente conmigo contigo así_que juntos medio
+
+[numbers]
+A1.1: número cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte
+A1.2: treinta cuarenta cincuenta sesenta setenta ochenta noventa cien mil primero segundo tercero
+A2.1: doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos millón cuarto/adj quinto sexto séptimo octavo noveno décimo
+A2: mitad docena doble cantidad par sumar restar dividir multiplicar gramo litro centímetro
+
+[time]
+A1.1: lunes martes miércoles jueves viernes sábado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre día semana mes año hoy mañana ayer ahora hora
+A1.2: primavera verano otoño invierno
+A1: noche tarde/n tarde/adv minuto tiempo vez momento siempre nunca a_veces antes después luego pronto temprano todavía fecha anoche mediodía próximo reloj
+A2: último siguiente anterior pasado futuro presente siglo época fin final principio inicio rato calendario horario anteayer medianoche enseguida jamás aún diario actual antiguo moderno reciente normalmente a_menudo de_repente atardecer durar tardar retraso temporada
+
+[people]
+A1: nombre apellido persona gente hombre mujer niño niña chico chica bebé joven viejo edad país español inglés francés alemán italiano mexicano americano chino canadiense grupo
+A2: muchacho muchacha adulto adolescente anciano caballero extranjero nacionalidad europeo latinoamericano estadounidense británico japonés ruso portugués argentino colombiano peruano cubano chileno brasileño irlandés holandés polaco griego africano australiano dominicano nacer nacimiento crecer morir muerte vivo muerto infancia juventud miembro moreno pelirrojo
+
+[family]
+A1.2: familia madre padre mamá papá hermano hermana hijo hija abuelo abuela tío tía primo esposo esposa novio novia amigo amiga casado compañero
+A2: marido pariente familiar sobrino sobrina nieto nieta cuñado suegro suegra gemelo pareja boda casarse matrimonio soltero amistad cariño abrazo abrazar beso besar relación cita cuidar enamorado compartir vecino
+
+[body]
+A1: cuerpo cabeza cara ojo oreja nariz boca diente pelo brazo mano dedo pierna pie corazón enfermo dolor descansar
+A2: salud sano enfermedad doler herida herido sangre hueso piel cuello espalda hombro pecho estómago codo rodilla tobillo pulgar uña muela garganta lengua labio mejilla ceja oído barba bigote cintura cerebro fiebre gripe resfriado tos toser alergia mareado medicina medicamento pastilla remedio aspirina jarabe vitamina clínica paciente/n ambulancia emergencia débil sudar respirar respiración curar sordo dieta estrés sueño embarazo afeitar peinar
+
+[food]
+A1: comida bebida agua leche café té jugo pan queso huevo arroz carne pollo pescado jamón sopa ensalada fruta verdura manzana naranja/n plátano limón uva fresa patata papa tomate zanahoria azúcar sal mantequilla chocolate helado galleta pastel postre sándwich hamburguesa pizza desayuno almuerzo cena comer beber desayunar almorzar cenar cocinar hambre sed plato vaso taza cuchara tenedor cuchillo botella menú restaurante
+A2: vino cerveza refresco zumo batido limonada alcohol hielo aceite vinagre salsa pimienta harina ajo cebolla lechuga pepino pimiento maíz frijol lenteja garbanzo espinaca calabaza champiñón aguacate piña sandía melón pera melocotón durazno cereza ciruela mango coco nuez cacahuete mermelada miel yogur crema cereal tostada bizcocho torta tarta flan caramelo chicle tortilla salchicha chorizo tocino salmón atún cordero pavo bistec albóndiga pasta fideo empanada paella guacamole bocadillo taco aperitivo merienda picante salado frito crudo fresco delicioso sabroso sabor receta olla sartén jarra copa servilleta cucharada lata alimento freír hervir pelar mezclar probar propina mesero vegetariano tapa bandeja
+
+[home]
+A1: casa apartamento habitación cuarto/n dormitorio cocina baño sala jardín puerta ventana cama mesa silla sofá lámpara luz llave espejo toalla jabón basura caja limpiar lavar piso
+A2: hogar suelo pared techo tejado escalera ascensor elevador pasillo salón comedor balcón terraza patio garaje sótano chimenea mueble armario cajón estante sillón alfombra cortina almohada manta sábana colchón horno estufa nevera refrigerador fregadero lavadora secadora lavabo ducha bañera grifo aspiradora plancha planchar escoba barrer fregar cubo vela timbre cepillo champú peine tijera martillo clavo linterna bombilla ventilador despertador papelera jarrón cesta cuerda alquilar alquiler mudarse limpieza electricidad gas perfume
+
+[clothing]
+A1: ropa camisa camiseta pantalón falda vestido/n zapato calcetín abrigo sombrero chaqueta bolsa gafas
+A2: traje corbata blusa suéter sudadera cinturón bota zapatilla sandalia guante bufanda gorra gorro pañuelo pijama bañador bolso bolsillo cartera billetera joya collar anillo pulsera paraguas seda lana algodón tela talla moda botón elegante vestir prenda disfraz coser maquillaje
+
+[city]
+A1: ciudad pueblo calle plaza parque tienda supermercado mercado banco hospital farmacia hotel museo biblioteca iglesia cine bar cafetería centro edificio lugar cerca lejos derecha izquierda arriba abajo dentro fuera delante detrás encima debajo
+A2: barrio avenida esquina cuadra puente torre fábrica estadio gimnasio zoológico catedral castillo cementerio cárcel panadería pastelería carnicería peluquería librería joyería lavandería ferretería discoteca club gasolinera semáforo acera fuente dirección norte sur oeste alrededor adelante atrás enfrente adentro afuera cruzar doblar girar entrada sitio zona área región capital distancia cercano ubicación
+
+[travel]
+A1: viaje viajar coche carro autobús tren avión taxi bicicleta metro barco aeropuerto estación billete boleto pasaporte maleta mapa kilómetro salida
+A2: vuelo volar turista turismo turístico equipaje reservar reservación recepción recepcionista hostal excursión acampar camping frontera carretera autopista camino tráfico accidente conductor conducir manejar estacionar aparcar estacionamiento aparcamiento camión moto motocicleta furgoneta vehículo automóvil rueda llanta freno gasolina bote andén parada llegada ida vuelta helicóptero asiento ventanilla guía aventura cancelar tarifa velocidad transporte partir
+
+[work]
+A1: trabajo trabajar oficina médico doctor enfermero policía cocinero camarero actor cantante abogado secretario ingeniero profesor
+A2: empleo empleado jefe empresa compañía negocio profesión carrera salario contrato reunión entrevista experiencia puesto proyecto director periodista escritor juez bombero cartero carpintero panadero peluquero mecánico electricista fontanero plomero jardinero granjero pescador taxista piloto científico arquitecto dentista veterinario fotógrafo pintor músico actriz bailarín cajero azafata niñera vendedor trabajador cliente contratar despedir firma firmar documento informe producto éxito ayudante responsable esfuerzo organizar
+
+[school]
+A1: escuela clase estudiante alumno profesor maestro libro cuaderno lápiz bolígrafo papel página palabra pregunta respuesta ejercicio tarea examen curso diccionario universidad escritorio letra frase idioma ejemplo estudiar aprender leer escribir enseñar practicar entender
+A2: colegio instituto aula pizarra borrador tiza goma regla pluma marcador pegamento carpeta mochila nota lección nivel tema texto título capítulo gramática vocabulario verbo pronunciación pronunciar acento ciencia matemáticas historia geografía física error repetir explicar explicación significar significado traducción describir descripción educación recreo estudio memoria duda solución escritura mayúscula minúscula calculadora lista completar alfabeto lengua
+
+[shopping]
+A1: dinero comprar vender pagar costar precio barato caro dólar euro peso kilo tienda
+A2: compra venta descuento oferta cuenta factura recibo efectivo tarjeta crédito moneda cambio centavo céntimo gastar gasto ahorrar prestar devolver cobrar coste gratis cola fila paquete marca calidad almacén carrito valer regalar dueño tamaño talla vendedor cliente cajero
+
+[nature]
+A1: sol luna cielo mar playa río montaña árbol flor planta calor frío lluvia llover nieve nevar viento mundo tierra campo aire fuego
+A2: naturaleza bosque selva desierto isla costa lago océano arena ola piedra roca colina volcán continente planeta estrella nube niebla tormenta rayo nublado soleado seco mojado temperatura grado clima hierba césped hoja rama raíz girasol arcoíris energía petróleo sombra polvo paisaje madera oro plata metal vidrio plástico granja plantar regar brisa ambiente hielo
+
+[animals]
+A1: animal perro gato caballo pájaro pez vaca cerdo ratón gallina
+A2: león tigre elefante oso lobo zorro mono jirafa cebra gorila serpiente tortuga rana lagarto cocodrilo delfín cangrejo pato gallo loro águila paloma búho conejo oveja cabra burro toro mosca mosquito abeja mariposa hormiga araña insecto gusano caracol rata ardilla canguro dinosaurio dragón mascota cachorro ala pata pluma nido morder veterinario pavo cordero
+
+[leisure]
+A1: jugar juego deporte fútbol pelota fiesta bailar nadar pasear cumpleaños regalo ganar vacaciones
+A2: equipo partido jugador entrenar campeón premio baloncesto béisbol tenis voleibol natación esquí esquiar patinar gol balón raqueta torneo juguete muñeca globo videojuego pasatiempo festival carnaval Navidad pascua tradición sorpresa invitación invitado celebrar celebración divertirse disfrutar pescar paseo relajar descanso montar saltar diversión lotería chiste broma piscina gimnasio estadio siesta
+
+[media]
+A1: música canción película foto guitarra piano cantar baile televisión radio periódico dibujar pintar escuchar
+A2: arte artista cuadro pintura dibujo escultura fotografía cámara teatro escenario obra novela cuento autor lector espectáculo concierto banda coro instrumento violín flauta tambor trompeta ritmo disco noticia revista programa canal televisor telenovela comedia drama personaje pantalla video vídeo sonido clásico popular publicidad anuncio artículo famoso escritor pintor músico actriz bailarín
+
+[communication]
+A1: teléfono celular móvil computadora ordenador internet mensaje carta correo llamar llamada hablar decir preguntar contestar información
+A2: responder conversación conversar charlar charla red teclado tecla portátil conexión conectar archivo copiar borrar imprimir impresora enviar mandar apagar encender chatear aplicación opinar opinión discutir gritar callar mentir mentira prometer avisar consejo pedir ofrecer comentario expresar informar señal contacto máquina aparato batería cable secreto
+
+[feelings]
+A1: feliz triste contento cansado aburrido divertido simpático amable serio inteligente alegre miedo amor amar gustar encantar sentir reír llorar sonreír
+A2: alegría tristeza felicidad susto vergüenza orgulloso enojado enojar enfadar nervioso tranquilo preocupado preocupar sorprendido emocionado emoción asustado asustar confundido cómodo generoso honesto mentiroso tímido perezoso educado valiente gracioso loco tonto curioso carácter sentimiento esperanza odio odiar desear deseo preferir molestar interesar temer calma calmar confiar confianza paciencia harto aburrir aburrimiento soportar sincero romántico extrañar infeliz pasión interés sonrisa risa lágrima sorprender
+
+[description]
+A1.2: color rojo azul verde amarillo negro blanco gris marrón rosa/adj naranja/adj
+A1: bueno malo mejor peor grande pequeño alto bajo largo corto nuevo bonito guapo feo hermoso lindo gordo rubio fácil difícil rápido lento limpio sucio abierto cerrado caliente lleno fuerte rico pobre importante interesante libre ocupado listo dulce diferente igual correcto posible favorito bien mal
+A2: mayor menor enorme ancho profundo altura pesado ligero duro blando suave oscuro claro brillante redondo cuadrado morado violeta dorado castaño vacío roto perfecto excelente estupendo maravilloso fantástico genial increíble terrible horrible peligroso seguro útil inútil raro extraño normal común especial típico verdadero falso simple sencillo complicado privado público ruidoso silencioso parecido similar distinto único completo entero exacto imposible probable ideal principal necesario grueso delgado flaco bello precioso adorable agradable desagradable grave urgente despacio lentamente rápidamente fácilmente correctamente triángulo círculo línea punto tamaño forma famoso moderno
+
+[actions]
+A1.1: ser estar tener haber hacer ir querer poder
+A1.2: llamarse levantarse acostarse ducharse sentarse
+A1: venir saber conocer ver mirar oír dar poner tomar traer llevar dejar salir entrar llegar volver vivir dormir abrir cerrar buscar encontrar perder pensar creer olvidar esperar necesitar usar ayudar empezar terminar parar caminar correr subir visitar preparar invitar pasar
+A2: deber seguir conseguir intentar tratar comenzar acabar quitar sacar meter tirar lanzar recoger coger agarrar empujar mover levantar despertar romper cortar construir crear arreglar cambiar mostrar esconder guardar llenar pegar golpear tocar caer bajar regresar quedar parecer permitir prohibir decidir elegir escoger aceptar recibir entregar cumplir continuar detener ocurrir suceder aparecer desaparecer acercar imaginar soñar recordar comprender reconocer descubrir funcionar utilizar colocar colgar robar salvar luchar proteger evitar resolver lograr comparar revisar acompañar separar unir juntar echar oler soler mejorar participar faltar importar contar
+
+[ideas]
+A1: cosa idea problema verdad vida parte tipo
+A2: razón causa manera modo plan decisión opción oportunidad suerte diferencia resultado situación condición caso hecho detalle sentido acuerdo posibilidad necesidad responsabilidad imagen actividad acción peligro recuerdo falta ayuda permiso tontería objeto imaginación conocimiento experiencia favor orden prueba riesgo
+
+[society]
+A2: gobierno presidente rey reina ley derecho política político guerra paz ejército soldado sociedad comunidad población religión dios santo cultura libertad igualdad seguridad ladrón crimen arma víctima testigo bandera internacional nacional mundial pobreza riqueza economía ciudadano princesa príncipe católico

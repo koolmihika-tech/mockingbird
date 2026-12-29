@@ -152,11 +152,13 @@ def candidates(word: str) -> list[str]:
 
 
 def load_songs() -> list[dict]:
-    """Songs that show up in the Listening picker (no displayName placeholder)."""
+    """Songs that show up in the Listening picker: the same ones data/songs.ts
+    exposes as SONGS (not archived) and components/SongPickerScreen.tsx lists
+    (no displayName placeholder)."""
     src = (ROOT / "data" / "songs.ts").read_text(encoding="utf-8")
     songs = []
     for block in re.findall(r"\{\s*\n\s*id: \"\d+\".*?\n  \}", src, flags=re.S):
-        if "displayName:" in block:
+        if "displayName:" in block or "archived: true" in block:
             continue
         songs.append(
             {

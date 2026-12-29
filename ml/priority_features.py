@@ -16,7 +16,7 @@ from sklearn.model_selection import GroupShuffleSplit
 
 FEATURE_COLS = ["weakness", "forgetting_decay", "confidence", "struggle_flag"]
 
-QUESTIONS_PER_CATEGORY = 4  # matches lessonQuestions.ts: 4 grammar + 4 vocab per topic
+QUESTIONS_PER_CATEGORY = 4  # matches data/vocab/lessons.ts: 4 grammar + 4 vocab per topic
 
 # An attempt "passes" a category at the same bar the app already uses to mark
 # a lesson complete (Supabase/services/activityHistory.ts PASSING_SCORE).

@@ -33,16 +33,6 @@ export async function fetchAvailableLevels(): Promise<Level[]> {
   });
 }
 
-export async function fetchAllLevelTopics(): Promise<LevelTopic[]> {
-  const { data, error } = await supabase
-    .schema("Mockingbird")
-    .from("levels")
-    .select("*");
-
-  if (error) throw error;
-  return data ?? [];
-}
-
 export async function saveUserLevel(userId: string, levelId: string): Promise<void> {
   const { error } = await supabase
     .schema("Mockingbird")

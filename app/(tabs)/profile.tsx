@@ -7,9 +7,11 @@ import { AppScaffold } from "../../components/AppScaffold";
 import { MasteryDial } from "../../components/MasteryDial";
 import { useAppTheme, withAlpha } from "../../constants/theme";
 import { useSupabaseAuth } from "../../context/SupabaseAuth";
+import { getCurrentLevelName } from "../../data/curriculum";
+import { fetchCompletedLessonIds } from "../../Supabase/services/activityHistory";
 import { fetchAvatars, fetchUserAvatar } from "../../Supabase/services/avatars";
 import { fetchUserGenres, type Genre } from "../../Supabase/services/genres";
-import { fetchUserLevel, type Level } from "../../Supabase/services/levels";
+import { fetchUserLevel } from "../../Supabase/services/levels";
 import { fetchTopicMastery, type TopicMastery } from "../../Supabase/services/mastery";
 import { getLoginStreak } from "../../Supabase/services/streak";
 
@@ -17,7 +19,7 @@ export default function ProfileScreen() {
   const router = useRouter();
   const theme = useAppTheme();
   const { user, logout } = useSupabaseAuth();
-  const [level, setLevel] = useState<Level | null>(null);
+  const [level, setLevel] = useState<string | null>(null);
   const [genres, setGenres] = useState<Genre[]>([]);
   const [streak, setStreak] = useState<number | null>(null);
   const [mastery, setMastery] = useState<TopicMastery[]>([]);
@@ -41,9 +43,10 @@ export default function ProfileScreen() {
       fetchTopicMastery(user.id),
       fetchAvatars(),
       fetchUserAvatar(user.id),
+      fetchCompletedLessonIds(user.id),
     ])
-      .then(([levelData, genreData, streakData, masteryData, avatarCatalogue, avatarTitle]) => {
-        setLevel(levelData);
+      .then(([levelData, genreData, streakData, masteryData, avatarCatalogue, avatarTitle, completedLessons]) => {
+        setLevel(getCurrentLevelName(levelData?.level_name, completedLessons));
         setGenres(genreData);
         setStreak(streakData);
         setMastery(masteryData);
@@ -79,7 +82,7 @@ export default function ProfileScreen() {
               {displayName}
             </Text>
             <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-              {level ? `Level ${level.level_name}` : user ? "Level not set" : "—"}
+              {level ? `Level ${level}` : user ? "Level not set" : "—"}
             </Text>
           </View>
 

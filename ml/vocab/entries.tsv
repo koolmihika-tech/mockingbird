@@ -1,0 +1,264 @@
+word	pos	gender	translation	example_es	example_en	region
+hola	interj		hello; hi	Hola, ¿cómo estás?	Hi, how are you?	
+adiós	interj		goodbye	Adiós, nos vemos mañana.	Goodbye, see you tomorrow.	
+por favor	phrase		please	Un café, por favor.	A coffee, please.	
+de nada	phrase		you're welcome	—Gracias. —De nada.	"Thank you." "You're welcome."	
+lo siento	phrase		I'm sorry	Lo siento, no hablo inglés.	I'm sorry, I don't speak English.	
+buenos días	phrase		good morning	Buenos días, señora López.	Good morning, Mrs. López.	
+buenas tardes	phrase		good afternoon	Buenas tardes, ¿tiene una mesa libre?	Good afternoon, do you have a free table?	
+buenas noches	phrase		good evening; good night	Buenas noches, hasta mañana.	Good night, see you tomorrow.	
+hasta luego	phrase		see you later	Hasta luego, Ana.	See you later, Ana.	
+mucho gusto	phrase		nice to meet you	Mucho gusto, me llamo Carlos.	Nice to meet you, my name is Carlos.	
+enhorabuena	interj		congratulations	¡Enhorabuena por tu nuevo trabajo!	Congratulations on your new job!	Spain
+el	det		the (masculine)	El libro está en la mesa.	The book is on the table.	
+un	det		a; an (masculine)	Tengo un perro.	I have a dog.	
+yo	pron		I	Yo soy de México.	I am from Mexico.	
+tú	pron		you (informal)	¿Tú hablas español?	Do you speak Spanish?	
+él	pron		he	Él es mi hermano.	He is my brother.	
+ella	pron		she	Ella es mi hermana.	She is my sister.	
+usted	pron		you (formal)	¿Cómo está usted?	How are you?	
+nosotros	pron		we	Nosotros vivimos aquí.	We live here.	
+vosotros	pron		you all (informal)	¿Vosotros sois españoles?	Are you all Spanish?	Spain
+ellos	pron		they	Ellos trabajan en un banco.	They work at a bank.	
+ustedes	pron		you all	¿Ustedes tienen hambre?	Are you all hungry?	
+mi	det		my	Mi casa es pequeña.	My house is small.	
+tu	det		your (informal)	¿Dónde está tu hermano?	Where is your brother?	
+su	det		his; her; their; your (formal)	Su nombre es Laura.	Her name is Laura.	
+nuestro	det		our	Nuestro profesor es simpático.	Our teacher is nice.	
+vuestro	det		your (plural, informal)	¿Este es vuestro coche?	Is this your car?	Spain
+mío	pron		mine	Ese libro es mío.	That book is mine.	
+tuyo	pron		yours (informal)	¿Este teléfono es tuyo?	Is this phone yours?	
+suyo	pron		his; hers; theirs; yours (formal)	El coche rojo es suyo.	The red car is his.	
+me	pron		me; myself	Mi madre me llama todos los días.	My mother calls me every day.	
+te	pron		you; yourself (informal)	Te quiero mucho.	I love you very much.	
+se	pron		himself; herself; themselves; yourself (formal)	Ana se levanta a las siete.	Ana gets up at seven.	
+lo	pron		it; him	No lo sé.	I don't know it.	
+le	pron		to him; to her; to you (formal)	Le doy el libro a Marta.	I give the book to Marta.	
+nos	pron		us; ourselves	Pedro nos ayuda con la tarea.	Pedro helps us with the homework.	
+qué	pron		what	¿Qué quieres comer?	What do you want to eat?	
+quién	pron		who	¿Quién es ella?	Who is she?	
+cuándo	adv		when	¿Cuándo es tu cumpleaños?	When is your birthday?	
+cuánto	pron		how much	¿Cuánto cuesta?	How much does it cost?	
+cuál	pron		which; what	¿Cuál es tu color favorito?	What is your favorite color?	
+por qué	phrase		why	¿Por qué estás triste?	Why are you sad?	
+y	conj		and	Quiero pan y queso.	I want bread and cheese.	
+o	conj		or	¿Quieres té o café?	Do you want tea or coffee?	
+pero	conj		but	Es caro, pero me gusta.	It's expensive, but I like it.	
+porque	conj		because	No voy porque estoy cansado.	I'm not going because I'm tired.	
+de	prep		of; from	Soy de España.	I am from Spain.	
+a	prep		to; at	Voy a la playa.	I'm going to the beach.	
+en	prep		in; on; at	Vivo en Madrid.	I live in Madrid.	
+con	prep		with	Vivo con mis padres.	I live with my parents.	
+para	prep		for; in order to	Este regalo es para ti.	This gift is for you.	
+por	prep		for; by; through	Gracias por la comida.	Thank you for the food.	
+al	prep		to the; at the (a + el)	Vamos al cine.	We're going to the movies.	
+del	prep		of the; from the (de + el)	La puerta del baño está abierta.	The bathroom door is open.	
+sin	prep		without	Café sin azúcar, por favor.	Coffee without sugar, please.	
+sobre	prep		on; about	El libro es sobre animales.	The book is about animals.	
+entre	prep		between; among	El banco está entre el hotel y el museo.	The bank is between the hotel and the museum.	
+desde	prep		from; since	Vivo aquí desde enero.	I have lived here since January.	
+hasta	prep		until; up to	La tienda abre hasta las ocho.	The store is open until eight.	
+que	conj		that; who; which	Creo que es verdad.	I think that it's true.	
+si	conj		if	Si llueve, no salimos.	If it rains, we don't go out.	
+como	conj		like; as	Es alto como su padre.	He is tall like his father.	
+cuando	conj		when	Cuando llego a casa, como algo.	When I get home, I eat something.	
+algo	pron		something	¿Quieres beber algo?	Do you want something to drink?	
+nada	pron		nothing	No veo nada.	I don't see anything.	
+alguien	pron		someone	Alguien llama a la puerta.	Someone is knocking at the door.	
+nadie	pron		no one	No hay nadie en casa.	There is no one at home.	
+aquel	det		that (over there)	Aquel edificio es un hotel.	That building over there is a hotel.	
+mientras	conj		while	Escucho música mientras cocino.	I listen to music while I cook.	
+aunque	conj		although; even though	Salimos aunque hacía frío.	We went out even though it was cold.	
+pues	conj		well; then	Pues, no estoy seguro.	Well, I'm not sure.	
+según	prep		according to	Según mi madre, va a llover.	According to my mother, it's going to rain.	
+durante	prep		during; for	Trabajé en Perú durante dos años.	I worked in Peru for two years.	
+contra	prep		against	Jugamos contra un equipo muy bueno.	We played against a very good team.	
+hacia	prep		toward	Caminamos hacia el río.	We walked toward the river.	
+excepto	prep		except	Abrimos todos los días excepto el lunes.	We open every day except Monday.	
+sino	conj		but rather	No es médico, sino enfermero.	He's not a doctor but a nurse.	
+cualquiera	pron		anyone; any	Cualquiera puede aprender a cocinar.	Anyone can learn to cook.	
+tal vez	phrase		maybe; perhaps	Tal vez vamos mañana.	Maybe we'll go tomorrow.	
+ojalá	interj		hopefully; I hope	Ojalá haga sol mañana.	I hope it's sunny tomorrow.	
+conmigo	pron		with me	¿Quieres venir conmigo?	Do you want to come with me?	
+contigo	pron		with you (informal)	Quiero hablar contigo.	I want to talk with you.	
+así que	phrase		so	Llovía, así que tomamos un taxi.	It was raining, so we took a taxi.	
+juntos	adj		together	Mis amigos y yo estudiamos juntos.	My friends and I study together.	
+dieciocho	num		eighteen	Mi hermano tiene dieciocho años.	My brother is eighteen years old.	
+cuarto	adj		fourth	Vivo en el cuarto piso.	I live on the fourth floor.	
+cuarto	n	m	room	Mi cuarto es pequeño.	My room is small.	
+mayo	n	m	May	Mi cumpleaños es en mayo.	My birthday is in May.	
+julio	n	m	July	En julio hace mucho calor.	In July it's very hot.	
+tarde	n	f	afternoon; evening	Estudio por la tarde.	I study in the afternoon.	
+tarde	adv		late	Hoy llego tarde a clase.	Today I'm arriving late to class.	
+a veces	phrase		sometimes	A veces como en un restaurante.	Sometimes I eat at a restaurant.	
+a menudo	phrase		often	Visito a mis abuelos a menudo.	I visit my grandparents often.	
+de repente	phrase		suddenly	De repente empezó a llover.	Suddenly it started to rain.	
+paciente	n	mf	patient	El médico habla con el paciente.	The doctor talks with the patient.	
+bistec	n	m	steak	Pedí un bistec con papas.	I ordered a steak with potatoes.	
+gafas	n	f	glasses	Necesito gafas para leer.	I need glasses to read.	
+derecha	n	f	right (side)	El baño está a la derecha.	The bathroom is on the right.	
+fuera	adv		outside; out	Los niños juegan fuera.	The children play outside.	
+matemáticas	n	f	mathematics	Las matemáticas son difíciles para mí.	Mathematics is difficult for me.	
+minúscula	n	f	lowercase letter	Los días se escriben con minúscula.	The days are written with a lowercase letter.	
+vacaciones	n	f	vacation	Estamos de vacaciones en la playa.	We are on vacation at the beach.	
+Navidad	n	f	Christmas	Celebramos la Navidad con la familia.	We celebrate Christmas with the family.	
+divertirse	v		to have fun	Los niños se divirtieron en el parque.	The children had fun in the park.	
+rosa	adj		pink	Mi hermana lleva una falda rosa.	My sister is wearing a pink skirt.	
+naranja	adj		orange (color)	Tengo una camiseta naranja.	I have an orange T-shirt.	
+llamarse	v		to be called; to be named	Me llamo Sofía.	My name is Sofía.	
+levantarse	v		to get up	Me levanto a las siete.	I get up at seven.	
+ducharse	v		to take a shower	Me ducho por la mañana.	I take a shower in the morning.	
+color	n	m				
+azúcar	n	m				
+mar	n	m				
+calor	n	m				
+radio	n	f				
+arte	n	m				
+capital	n	f				
+disco	n	m	record; disc			
+personaje	n	m				
+pijama	n	m				
+sartén	n	f				
+fin	n	m				
+médico	n	m				
+soldado	n	m				
+papa	n	f	potato			Latin America
+policía	n	mf	police officer	El policía ayuda a la gente.	The police officer helps people.	
+perdón	interj		sorry; excuse me	Perdón, ¿dónde está la estación?	Excuse me, where is the station?	
+piso	n	m	floor; apartment (Spain)			
+hijo	n	m	son			
+compañero	n	m	classmate; coworker; companion			
+donde	adv		where	Esta es la casa donde vivo.	This is the house where I live.	
+listo	adj		ready; smart			
+enfermero	n	m	nurse			
+frase	n	f	sentence; phrase			
+billete	n	m	ticket; banknote			Spain
+metro	n	m	subway; meter			
+pasear	v		to go for a walk			
+fuente	n	f	fountain; source	La fuente está en el centro de la plaza.	The fountain is in the center of the square.	
+doblar	v		to turn; to fold	Dobla a la izquierda en la esquina.	Turn left at the corner.	
+parecido	adj		similar; alike	Tu coche es parecido al mío.	Your car is similar to mine.	
+cuadrado	adj		square	La mesa de la cocina es cuadrada.	The kitchen table is square.	
+completo	adj		complete; full	Escribe tu nombre completo aquí.	Write your full name here.	
+exacto	adj		exact	¿Cuál es la hora exacta?	What is the exact time?	
+brillante	adj		bright; brilliant	Me gustan los colores brillantes.	I like bright colors.	
+familiar	n	mf	relative; family member	Tengo un familiar en Chile.	I have a relative in Chile.	
+actual	adj		current; present			
+anterior	adj		previous			
+último	adj		last; latest			
+científico	n	m	scientist	El científico trabaja en un laboratorio.	The scientist works in a laboratory.	
+efectivo	n	m	cash	Quiero pagar en efectivo.	I want to pay in cash.	
+presente	n	m	present	Es importante vivir en el presente.	It's important to live in the present.	
+mayúscula	n	f	capital letter	Los nombres se escriben con mayúscula.	Names are written with a capital letter.	
+portátil	n	m	laptop	Trabajo con mi portátil en el café.	I work on my laptop at the café.	Spain
+esquí	n	m	skiing; ski	El esquí es un deporte de invierno.	Skiing is a winter sport.	
+aplicación	n	f	app; application			
+red	n	f	network; net			
+tocar	v		to touch; to play (an instrument)			
+ida	n	f	outward trip	Quiero un boleto de ida y vuelta.	I want a round-trip ticket.	
+vuelta	n	f	return; turn; walk			
+partido	n	m	game; match; (political) party			
+restar	v		to subtract			
+jamás	adv		never			
+extrañar	v		to miss (someone)			Latin America
+guardar	v		to keep; to put away; to save			
+firma	n	f	signature			
+tardar	v		to take (time)			
+tarifa	n	f	fare; rate			
+timbre	n	m	doorbell			
+discutir	v		to argue; to discuss			
+soportar	v		to stand; to put up with			
+carácter	n	m	personality; character			
+opinar	v		to think; to give an opinion			
+consejo	n	m	advice			
+cuenta	n	f	bill; account			
+pimienta	n	f	pepper (spice)			
+noticia	n	f	news; piece of news			
+dios	n	m	god; God			
+santo	adj		holy; saint			
+burro	n	m	donkey			
+canguro	n	m	kangaroo	El canguro salta muy alto.	The kangaroo jumps very high.	
+cubo	n	m	bucket; cube	Llena el cubo de agua.	Fill the bucket with water.	
+tenis	n	m	tennis			
+incluso	adv		even			
+cola	n	f	line (of people); tail			
+zapatilla	n	f	sneaker; slipper			
+costa	n	f	coast			
+regla	n	f	rule; ruler			
+talla	n	f	size (clothing)			
+pelar	v		to peel			
+coche	n					Spain
+patata	n					Spain
+ordenador	n					Spain
+móvil	n					Spain
+camarero	n					Spain
+zumo	n					Spain
+bocadillo	n					Spain
+melocotón	n					Spain
+conducir	v					Spain
+aparcar	v					Spain
+aparcamiento	n					Spain
+ascensor	n					Spain
+grifo	n					Spain
+fontanero	n					Spain
+bañador	n					Spain
+coger	v					Spain
+enfadar	v					Spain
+vídeo	n					Spain
+céntimo	n					Spain
+coste	n					Spain
+furgoneta	n					Spain
+cacahuete	n					Spain
+azafata	n					Spain
+tarta	n					Spain
+fregar	v					Spain
+carro	n					Latin America
+jugo	n					Latin America
+computadora	n					Latin America
+celular	n					Latin America
+boleto	n					Latin America
+durazno	n					Latin America
+manejar	v					Latin America
+estacionar	v					Latin America
+estacionamiento	n					Latin America
+elevador	n					Latin America
+plomero	n					Latin America
+mesero	n					Latin America
+llanta	n					Latin America
+reservación	n					Latin America
+refrigerador	n					Latin America
+frijol	n					Latin America
+cuadra	n					Latin America
+enojar	v					Latin America
+enojado	adj					Latin America
+centavo	n					Latin America
+torta	n					Latin America
+billetera	n					Latin America
+video	n					Latin America
+abril	n	m	April	Mi cumpleaños es en abril.	My birthday is in April.	
+noche	n	f	night	Trabajo por la noche.	I work at night.	
+temprano	adv		early	Me levanto temprano cada día.	I get up early every day.	
+sentir	v		to feel	Siento frío en las manos.	I feel cold in my hands.	
+esperar	v		to wait; to hope			
+amar	v		to love	Amo a mi familia.	I love my family.	
+uno	num		one	¿Cuántos hermanos tienes? Solo uno.	How many brothers do you have? Only one.	
+perder	v		to lose; to miss			
+carta	n	f	letter			
+internet	n	m	internet			
+mentiroso	adj		dishonest; lying	Es una persona muy mentirosa.	He is a very dishonest person.	
+quedar	v		to stay; to be left; to meet up			
+pintura	n	f	painting; paint			
+ochocientos	num		eight hundred	El libro tiene ochocientas páginas.	The book has eight hundred pages.	
+gracioso	adj		funny			
+contar	v		to count; to tell	Te voy a contar una historia.	I'm going to tell you a story.	
+descubrir	v		to discover	Descubrimos un restaurante nuevo.	We discovered a new restaurant.	
+clavo	n	m	nail (for hammering)			
+muela	n	f	molar; back tooth			
+caracol	n	m	snail			
+balón	n	m	ball (large)			
+mango	n	m	mango			
+permiso	n	m	permission			
+educado	adj		polite			
+distinto	adj		different			
+raro	adj		strange; rare			
+demasiado	adj		too much; too many	Hay demasiada gente aquí.	There are too many people here.	

@@ -4,7 +4,7 @@ import { Animated, Pressable, StyleSheet, Text as RNText, View } from "react-nat
 import { Text } from "react-native-paper";
 import { useAppTheme, type AppTheme } from "../constants/theme";
 
-/** Card color for level decks (app/levels/[levelName]/flashcards.tsx), in
+/** Card color for level decks (app/levels/[levelName]/decks/[topic].tsx), in
  *  the same pastel family as song covers. */
 export const LEVEL_DECK_COLOR = "#C9BFE8";
 
@@ -29,7 +29,7 @@ export function FlashCardCarousel({ entries, color }: { entries: [string, string
         >
           <MaterialCommunityIcons name="chevron-left" size={26} style={styles.arrowText} />
         </Pressable>
-        <FlashCard key={word} word={word} definition={definition} color={color} />
+        <FlashCard key={index} word={word} definition={definition} color={color} />
         <Pressable
           onPress={() => setIndex((i) => Math.min(entries.length - 1, i + 1))}
           style={[styles.arrowBtn, index === entries.length - 1 && styles.arrowBtnDisabled]}
