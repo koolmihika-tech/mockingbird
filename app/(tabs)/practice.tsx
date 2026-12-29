@@ -8,10 +8,10 @@ import { useAppTheme } from "../../constants/theme";
 type Icon = keyof typeof MaterialCommunityIcons.glyphMap;
 type Tone = "primary" | "tertiary" | "secondary" | "streak";
 const DECKS: { label: string; sub: string; route: string; icon: Icon; tone: Tone }[] = [
-  { label: "Reading & Writing", sub: "Lessons from the language", route: "/lessons", icon: "book-open-variant", tone: "primary" },
   { label: "Listening", sub: "Tune your ear", route: "/listening", icon: "headphones", tone: "secondary" },
   { label: "Speaking", sub: "Say it out loud", route: "/speaking", icon: "microphone-variant", tone: "streak" },
   { label: "Flashcards", sub: "Vocab decks by topic", route: "/flashcards", icon: "cards-outline", tone: "tertiary" },
+  { label: "Reading & Writing Quizzes", sub: "Lessons from the language", route: "/lessons", icon: "book-open-variant", tone: "primary" },
 ];
 
 export default function PracticeScreen() {

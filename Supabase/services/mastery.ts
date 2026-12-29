@@ -1,5 +1,5 @@
+import { CURRICULUM, VOCAB_LESSONS } from "../../data/curriculum";
 import { supabase } from "../lib/supabase";
-import { fetchAllLevelTopics, type LevelTopic } from "./levels";
 
 export interface TopicMastery {
   focusArea: string;
@@ -9,7 +9,7 @@ export interface TopicMastery {
 
 export interface SubtopicMastery {
   levelId: string;
-  topic: string; // levels.topics
+  topic: string; // vocab topic title
   accuracy: number | null;
   attempts: number;
 }
@@ -22,7 +22,7 @@ export interface TopicMasteryDetail {
 
 type AccuracySum = { total: number; count: number };
 
-// lesson_history.total_accuracy summed per lesson_id (== levels.level_id), for one user.
+// lesson_history.total_accuracy summed per lesson_id (== VocabLesson.level_id), for one user.
 async function fetchAccuracyByLevelId(userId: string): Promise<Map<string, AccuracySum>> {
   const { data: history, error } = await supabase
     .from("lesson_history")
@@ -44,23 +44,14 @@ async function fetchAccuracyByLevelId(userId: string): Promise<Map<string, Accur
   return sums;
 }
 
-// Unique levels.focus_area values, in level progression order.
-function orderedFocusAreas(levelTopics: LevelTopic[]): string[] {
-  const areas: string[] = [];
-  for (const t of [...levelTopics].sort((a, b) => Number(a.level_name) - Number(b.level_name))) {
-    if (t.focus_area && !areas.includes(t.focus_area)) areas.push(t.focus_area);
-  }
-  return areas;
-}
-
-// One entry per levels.focus_area, in level progression order — including
+// One entry per level title in data/curriculum.ts, in level progression order — including
 // topics the user hasn't attempted yet (accuracy: null) — so the profile
 // page can show a mastery dial for every topic.
 export async function fetchTopicMastery(userId: string): Promise<TopicMastery[]> {
-  const [sumsByLevelId, levelTopics] = await Promise.all([fetchAccuracyByLevelId(userId), fetchAllLevelTopics()]);
+  const sumsByLevelId = await fetchAccuracyByLevelId(userId);
 
   const sumsByFocusArea = new Map<string, AccuracySum>();
-  for (const t of levelTopics) {
+  for (const t of VOCAB_LESSONS) {
     const levelSum = sumsByLevelId.get(t.level_id);
     if (!t.focus_area || !levelSum) continue;
     const entry = sumsByFocusArea.get(t.focus_area) ?? { total: 0, count: 0 };
@@ -69,7 +60,7 @@ export async function fetchTopicMastery(userId: string): Promise<TopicMastery[]>
     sumsByFocusArea.set(t.focus_area, entry);
   }
 
-  return orderedFocusAreas(levelTopics).map((focusArea) => {
+  return CURRICULUM.map(({ focusArea }) => {
     const entry = sumsByFocusArea.get(focusArea);
     return {
       focusArea,
@@ -80,11 +71,11 @@ export async function fetchTopicMastery(userId: string): Promise<TopicMastery[]>
 }
 
 // Drill-down for the "View details" page: the cumulative accuracy across a
-// whole focus area, plus one entry per subtopic (levels.topics row) within it.
+// whole focus area, plus one entry per vocab topic within it.
 export async function fetchTopicMasteryDetail(userId: string, focusArea: string): Promise<TopicMasteryDetail> {
-  const [sumsByLevelId, levelTopics] = await Promise.all([fetchAccuracyByLevelId(userId), fetchAllLevelTopics()]);
+  const sumsByLevelId = await fetchAccuracyByLevelId(userId);
 
-  const areaTopics = levelTopics.filter((t) => t.focus_area === focusArea);
+  const areaTopics = VOCAB_LESSONS.filter((t) => t.focus_area === focusArea);
 
   let overallTotal = 0;
   let overallCount = 0;

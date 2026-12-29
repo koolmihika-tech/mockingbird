@@ -8,14 +8,14 @@ export interface Question {
   options?: string[];
   answer: string;
   // Tags the question as testing a grammar structure or a vocabulary word.
-  // Set on all static lesson-topic questions (see data/lessonQuestions.ts);
+  // Set on all static lesson-topic questions (see data/vocab/lessons.ts);
   // optional because AI-generated song/topic questions don't set it.
   category?: "grammar" | "vocab";
   // Teaches the rule behind the answer; shown once the learner has answered.
   // Required on static lesson questions; the edge function asks Gemini for
   // one too, but it's optional here in case a response omits it.
   explanation?: string;
-  // Static lesson-topic extras (data/lessonQuestions.ts). Text inside **…**
+  // Static lesson-topic extras (data/vocab/lessons.ts, data/archive). Text inside **…**
   // is rendered bold.
   // The Spanish sentence the question is about: for vocab, a sentence using
   // targetWord; for fill_blank, the sentence with the ____ to fill in.

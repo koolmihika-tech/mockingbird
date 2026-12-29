@@ -7,7 +7,7 @@ A1–A2 Spanish vocabulary for lessons, grouped by CEFR sublevel and topic.
 | `words.txt` | Which words are in the bank, with their level and topics. **Edit this** to add, move or drop words. |
 | `entries.tsv` | Hand-written entries and corrections. Any filled cell overrides the source data. **Edit this** to fix a meaning, gender or example. |
 | `build_bank.py` | Joins the two files to the source data and writes the output. |
-| `../../data/vocab/bank.json` | Output for the app. |
+| `../../data/vocab/bank.json` | Output. The app reads it through `lessonWords.json` (see below). |
 | `../../data/vocab/review.csv` | The same words as a spreadsheet, for checking by hand. Edits here are lost on rebuild. |
 
 Rebuild with `python ml/vocab/build_bank.py` (add `--download` the first time).
@@ -21,7 +21,7 @@ combine the deck's labels, the iRead4Skills lexicon and hand judgement.
 
 `build_extended.py` loads the rest of the deck (B1 to C2, plus A1-A2 words left
 out of the bank above) into `../../data/vocab/extended/`, with the same topics
-and entry shape. **Nothing in the app reads it yet.** Rebuild with
+and entry shape. Rebuild with
 `python ml/vocab/build_extended.py` after `build_bank.py`.
 
 - `topics_extended.txt` holds the topic labels, words to drop, and words marked
@@ -36,6 +36,16 @@ and entry shape. **Nothing in the app reads it yet.** Rebuild with
   ordinary words that are also crude slang (*concha*); purely crude words are
   dropped. `sensitive` lists any of `sex`, `drugs`, `violence`, or is empty.
   Sex and drug words are dropped, except a few that are also about violence.
+
+## Lessons and flashcards
+
+`build_lessons.py` combines both banks into `../../data/vocab/lessonWords.json`, the
+only vocab file the app loads. Rerun it after either script above. Which topics
+each level teaches is set in `../../data/curriculum.ts`.
+
+It marks each word in its Spanish example, and `align.py` marks the meaning in the
+English one. Lessons quiz only words with both marked (about 97%); flashcards use
+them all. The grammar half of each lesson is handwritten in `../../data/grammar/`.
 
 ## Sources and licences
 

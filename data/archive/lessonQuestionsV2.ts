@@ -1,10 +1,13 @@
-import type { Question } from "../Supabase/services/questions";
+// ARCHIVED: the grammar + vocab topic lessons used until levels were rebuilt
+// around the vocab bank (data/curriculum.ts). Nothing imports this file.
+
+import type { Question } from "../../Supabase/services/questions";
 
 // Static, hand-authored practice questions for the lessons pathway's
 // topic lessons (independent of songs). No API call — same questions for
 // every user. Organized by subcategory (levels.focus_area), then by topic
 // (levels.topics), matching the "levels" table in Supabase.
-// (The original question set is archived in data/archive/lessonQuestionsV1.ts.)
+// (The original question set is archived in lessonQuestionsV1.ts.)
 //
 // Each topic has 8 questions — 4 vocab and 4 grammar — interleaved:
 // - vocab: a Spanish sentence using a word from the topic, with a

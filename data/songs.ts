@@ -10,6 +10,9 @@ export interface Song {
   artist: string;
   coverColor: string;
   displayName?: string;
+  /** data/curriculum.ts level the song belongs to ("1"-"16"); the Songs tab
+   *  shows only songs at the learner's level. Graded on how hard the lyrics
+   *  are, not on chart popularity. */
   level: string;
   videoQueries: string[];
   videoIds: string[];
@@ -22,11 +25,10 @@ const ALL_SONGS: Song[] = [
   {
     id: "1",
     historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a01",
-    archived: true,
     name: "Vivir Mi Vida",
     artist: "Marc Anthony",
     coverColor: "#E8C5A0",
-    level: "1",
+    level: "6",
     videoQueries: [
       "vivir mi vida marc anthony",
       "vivir mi vida marc anthony letra",
@@ -58,7 +60,7 @@ const ALL_SONGS: Song[] = [
     name: "Limón y Sal",
     artist: "Julieta Venegas",
     coverColor: "#B5C9A8",
-    level: "2",
+    level: "3",
     videoQueries: [
       "limon y sal julieta venegas",
       "limon y sal julieta venegas letra",
@@ -74,7 +76,7 @@ const ALL_SONGS: Song[] = [
     name: "Mejor Que Ayer",
     artist: "Diego Torres",
     coverColor: "#A9BFD4",
-    level: "2",
+    level: "4",
     videoQueries: [
       "mejor que ayer diego torres",
       "mejor que ayer diego torres letra",
@@ -90,7 +92,7 @@ const ALL_SONGS: Song[] = [
     name: "Robarte un Beso",
     artist: "Carlos Vives Sebastián Yatra",
     coverColor: "#C9B8D4",
-    level: "2",
+    level: "5",
     videoQueries: [
       "robarte un beso carlos vives sebastian yatra",
       "robarte un beso carlos vives sebastian yatra letra",
@@ -106,7 +108,7 @@ const ALL_SONGS: Song[] = [
     name: "La Libertad",
     artist: "Álvaro Soler",
     coverColor: "#A8C9C0",
-    level: "1",
+    level: "2",
     videoQueries: [
       "la libertad alvaro soler",
       "la libertad alvaro soler letra",
@@ -136,12 +138,11 @@ const ALL_SONGS: Song[] = [
   {
     id: "8",
     historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a08",
+    archived: true, // sexually suggestive; replaced by "Vivir Sin Aire" at level 9
     name: "Despacito",
     artist: "Luis Fonsi",
     coverColor: "#C0A8C9",
-    level: "2",
-    displayName: "Placeholder",
-    archived: true,
+    level: "9",
     videoQueries: [
       "despacito luis fonsi",
       "despacito luis fonsi letra",
@@ -156,9 +157,7 @@ const ALL_SONGS: Song[] = [
     name: "Bailando",
     artist: "Enrique Iglesias",
     coverColor: "#A8B5C9",
-    level: "2",
-    displayName: "Placeholder",
-    archived: true,
+    level: "8",
     videoQueries: [
       "bailando enrique iglesias",
       "bailando enrique iglesias letra",
@@ -173,9 +172,7 @@ const ALL_SONGS: Song[] = [
     name: "La Bicicleta",
     artist: "Carlos Vives Shakira",
     coverColor: "#C9A8A8",
-    level: "2",
-    displayName: "Placeholder",
-    archived: true,
+    level: "7",
     videoQueries: [
       "la bicicleta carlos vives shakira",
       "la bicicleta carlos vives shakira letra",
@@ -183,6 +180,126 @@ const ALL_SONGS: Song[] = [
       "la bicicleta karaoke",
     ],
     videoIds: ["-UV0QGLmYys"],
+  },
+  {
+    id: "11",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a0b",
+    name: "A Dios Le Pido",
+    artist: "Juanes",
+    coverColor: "#C9C0A8",
+    level: "10",
+    videoQueries: [
+      "a dios le pido juanes",
+      "a dios le pido juanes letra",
+      "a dios le pido juanes lyric video",
+      "a dios le pido juanes karaoke",
+    ],
+    videoIds: ["IC0dGymtQa0", "lHlW50z9VMU"],
+  },
+  {
+    id: "12",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a0c",
+    name: "Corazón Partío",
+    artist: "Alejandro Sanz",
+    coverColor: "#B8A9D4",
+    level: "11",
+    videoQueries: [
+      "corazon partio alejandro sanz",
+      "corazon partio alejandro sanz letra",
+      "corazon partio alejandro sanz lyric video",
+      "corazon partio alejandro sanz karaoke",
+    ],
+    videoIds: ["YxFUwGaxKTo", "okyJbMWqkM8"],
+  },
+  {
+    id: "13",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a0d",
+    name: "Hijo de la Luna",
+    artist: "Mecano",
+    coverColor: "#A8C9B5",
+    level: "12",
+    videoQueries: [
+      "hijo de la luna mecano",
+      "hijo de la luna mecano letra",
+      "hijo de la luna mecano lyric video",
+      "hijo de la luna mecano karaoke",
+    ],
+    videoIds: ["iM9Nx7RYPqs", "vmC2PDJSyPs"],
+  },
+  {
+    id: "14",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a0e",
+    name: "Latinoamérica",
+    artist: "Calle 13",
+    coverColor: "#D4B8A9",
+    level: "13",
+    videoQueries: [
+      "latinoamerica calle 13",
+      "latinoamerica calle 13 letra",
+      "latinoamerica calle 13 lyric video",
+      "latinoamerica calle 13 karaoke",
+    ],
+    videoIds: ["DkFJE8ZdeG8", "gNbDjjBOzJM"],
+  },
+  {
+    id: "15",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a0f",
+    name: "Ojalá",
+    artist: "Silvio Rodríguez",
+    coverColor: "#A9C0C9",
+    level: "14",
+    videoQueries: [
+      "ojala silvio rodriguez",
+      "ojala silvio rodriguez letra",
+      "ojala silvio rodriguez lyric video",
+      "ojala silvio rodriguez karaoke",
+    ],
+    videoIds: ["zsg3Fdy7Kh0", "A_ZZ6IX4uk0"],
+  },
+  {
+    id: "16",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a10",
+    name: "Pedro Navaja",
+    artist: "Rubén Blades",
+    coverColor: "#C9B5A8",
+    level: "15",
+    videoQueries: [
+      "pedro navaja ruben blades",
+      "pedro navaja ruben blades letra",
+      "pedro navaja ruben blades lyric video",
+      "pedro navaja ruben blades karaoke",
+    ],
+    videoIds: ["xe4jSbcKiUQ", "0hcoNykaI3k"],
+  },
+  {
+    id: "17",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a11",
+    name: "Mediterráneo",
+    artist: "Joan Manuel Serrat",
+    coverColor: "#B5A8C9",
+    level: "16",
+    videoQueries: [
+      "mediterraneo joan manuel serrat",
+      "mediterraneo joan manuel serrat letra",
+      "mediterraneo joan manuel serrat lyric video",
+      "mediterraneo joan manuel serrat karaoke",
+    ],
+    videoIds: ["cZ74Tx_5MtE", "1qfh-BhVKZc"],
+  },
+  {
+    id: "18",
+    historyId: "6a1e6b1a-0b1b-4b9e-9a5d-1f9c6e2a1a12",
+    name: "Vivir Sin Aire",
+    artist: "Maná",
+    coverColor: "#A8C0A9",
+    level: "9",
+    videoQueries: [
+      "vivir sin aire mana",
+      "vivir sin aire mana letra",
+      "vivir sin aire mana lyric video",
+      "vivir sin aire mana karaoke",
+    ],
+    videoIds: ["g3uxeG1rrlE", "Mr1pHZ2_xJU"],
   },
 ];
 

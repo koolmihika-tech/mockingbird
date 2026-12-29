@@ -4,7 +4,7 @@ import { Animated, Pressable, StyleSheet, Text as RNText, View } from "react-nat
 import { Text } from "react-native-paper";
 import { useAppTheme, type AppTheme } from "../constants/theme";
 
-/** Card color for level decks (app/levels/[levelName]/flashcards.tsx), in
+/** Card color for level decks (app/levels/[levelName]/decks/[topic].tsx), in
  *  the same pastel family as song covers. */
 export const LEVEL_DECK_COLOR = "#C9BFE8";
 

@@ -42,7 +42,7 @@ SEED = 42
 
 # --- simulation size ---
 NUM_USERS = 400
-NUM_TOPICS = 16  # matches LESSON_SUBCATEGORIES in data/lessonQuestions.ts
+NUM_TOPICS = 16  # matches LESSON_SUBCATEGORIES in data/archive/lessonQuestionsV2.ts
 CATEGORIES = ["grammar", "vocab"]
 SIM_DAYS = 150
 SESSIONS_PER_USER_MEAN = 150  # ~1/day; each session revisits 1-2 topics, not always a fresh one

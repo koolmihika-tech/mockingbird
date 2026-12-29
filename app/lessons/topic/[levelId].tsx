@@ -1,47 +1,39 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
-import { Text } from "react-native-paper";
+import { Button, Text } from "react-native-paper";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { QuestionCard } from "../../../components/QuestionCards";
 import { useAppTheme } from "../../../constants/theme";
 import { useSupabaseAuth } from "../../../context/SupabaseAuth";
-import { getGrammarFocus, getLessonId, getLessonQuestions } from "../../../data/lessonQuestions";
+import { getLesson } from "../../../data/curriculum";
+import { getGrammarFocus } from "../../../data/grammar";
+import { buildLessonQuestions } from "../../../data/vocab/lessons";
 import { logActivity } from "../../../Supabase/services/activityHistory";
 import { logLessonHistory } from "../../../Supabase/services/lessonHistory";
 
+/** A lesson: vocab questions on random words from one topic at one CEFR grade,
+ *  mixed with grammar questions on one conjugation. Different each time. */
 export default function TopicPracticeScreen() {
   const router = useRouter();
   const theme = useAppTheme();
   const { user } = useSupabaseAuth();
-  const { levelId, topic, label } = useLocalSearchParams<{ levelId: string; topic: string; label: string }>();
+  const { levelId } = useLocalSearchParams<{ levelId: string }>();
 
-  const questions = getLessonQuestions(levelId);
-  const lessonId = getLessonId(levelId);
-  const grammarFocus = getGrammarFocus(levelId);
+  const lesson = getLesson(levelId);
+  const [questions] = useState(() => (lesson ? buildLessonQuestions(lesson.grade, lesson.topic) : []));
+  const [answers, setAnswers] = useState<(boolean | null)[]>(() => questions.map(() => null));
 
-  // Writing-prompt (short_answer) questions can't be auto-graded, so they
-  // start counted as correct; multiple_choice/fill_blank start unanswered.
-  const [answers, setAnswers] = useState<(boolean | null)[]>(
-    () => questions?.map((q) => (q.type === "short_answer" ? true : null)) ?? []
-  );
-
-  // Attributes the time between consecutive answer events to whichever
-  // question was just answered, bucketed by its grammar/vocab category —
-  // an approximation since questions can be answered in any order and idle
-  // time before the very first or after the very last answer isn't counted.
+  // Attributes the time between consecutive answers to the question just
+  // answered, by category — an approximation, since questions can be answered
+  // in any order and idle time after the last answer isn't counted.
   const lastEventTimeRef = useRef(Date.now());
-  const grammarTimeMsRef = useRef(0);
-  const vocabTimeMsRef = useRef(0);
+  const timeMsRef = useRef({ grammar: 0, vocab: 0 });
 
   function handleAnswered(index: number, correct: boolean) {
     const now = Date.now();
-    const delta = now - lastEventTimeRef.current;
+    timeMsRef.current[questions[index].category ?? "vocab"] += now - lastEventTimeRef.current;
     lastEventTimeRef.current = now;
-
-    const category = questions?.[index]?.category;
-    if (category === "grammar") grammarTimeMsRef.current += delta;
-    else if (category === "vocab") vocabTimeMsRef.current += delta;
 
     setAnswers((prev) => {
       const next = [...prev];
@@ -51,24 +43,17 @@ export default function TopicPracticeScreen() {
   }
 
   async function handleExit() {
-    if (user && lessonId && questions && questions.length > 0) {
-      const correctCount = answers.filter((a) => a === true).length;
-      const score = Math.round((correctCount / questions.length) * 100);
-      await logActivity(user.id, "lesson", lessonId, score);
-
-      const accuracyOf = (category: "grammar" | "vocab") => {
-        const indices = questions.reduce<number[]>((acc, q, i) => {
-          if (q.category === category) acc.push(i);
-          return acc;
-        }, []);
-        if (indices.length === 0) return 0;
-        const correct = indices.filter((i) => answers[i] === true).length;
-        return Math.round((correct / indices.length) * 100);
+    // Just looking (e.g. on the way to the flashcards) isn't an attempt.
+    if (user && lesson && answers.some((a) => a !== null)) {
+      const accuracyOf = (category?: "grammar" | "vocab") => {
+        const results = answers.filter((_, i) => !category || questions[i].category === category);
+        return Math.round((results.filter((a) => a === true).length / results.length) * 100);
       };
-
-      await logLessonHistory(user.id, levelId, {
-        grammarTimeSec: Math.round(grammarTimeMsRef.current / 1000),
-        vocabTimeSec: Math.round(vocabTimeMsRef.current / 1000),
+      const score = accuracyOf();
+      await logActivity(user.id, "lesson", lesson.lessonId, score);
+      await logLessonHistory(user.id, lesson.level_id, {
+        grammarTimeSec: Math.round(timeMsRef.current.grammar / 1000),
+        vocabTimeSec: Math.round(timeMsRef.current.vocab / 1000),
         grammarAccuracy: accuracyOf("grammar"),
         vocabAccuracy: accuracyOf("vocab"),
         totalAccuracy: score,
@@ -77,27 +62,38 @@ export default function TopicPracticeScreen() {
     router.back();
   }
 
-  return (
-    <AppScaffold title={label ?? topic} back onBack={handleExit}>
-      <ScrollView contentContainerStyle={styles.container}>
-        <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant, marginBottom: grammarFocus ? 4 : 20 }}>
-          {topic}
+  if (!lesson) {
+    return (
+      <AppScaffold title="Lesson" back>
+        <Text variant="bodyMedium" style={[styles.errorText, { color: theme.colors.error }]}>
+          Lesson not found.
         </Text>
-        {grammarFocus && (
-          <Text variant="labelLarge" style={{ color: theme.colors.primary, marginBottom: 20 }}>
-            Grammar: {grammarFocus}
-          </Text>
-        )}
+      </AppScaffold>
+    );
+  }
 
-        {questions && questions.length > 0 ? (
-          questions.map((q, i) => (
-            <QuestionCard key={i} question={q} onAnswered={(correct) => handleAnswered(i, correct)} />
-          ))
-        ) : (
-          <Text variant="bodyMedium" style={{ color: theme.colors.error, textAlign: "center", marginTop: 20 }}>
-            No practice questions available for this topic yet.
-          </Text>
-        )}
+  return (
+    <AppScaffold title={lesson.topics} back onBack={handleExit}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
+          Level {lesson.level_name} · {questions.length} questions
+        </Text>
+        <Text variant="labelLarge" style={{ color: theme.colors.primary, marginTop: 4 }}>
+          Grammar: {getGrammarFocus(lesson.grade, lesson.topic)}
+        </Text>
+        <Button
+          mode="text"
+          icon="cards-outline"
+          compact
+          onPress={() => router.push(`/levels/${lesson.level_name}/decks/${lesson.topic}` as any)}
+          style={styles.studyBtn}
+        >
+          Study the flashcards
+        </Button>
+
+        {questions.map((q, i) => (
+          <QuestionCard key={i} question={q} onAnswered={(correct) => handleAnswered(i, correct)} />
+        ))}
       </ScrollView>
     </AppScaffold>
   );
@@ -105,4 +101,6 @@ export default function TopicPracticeScreen() {
 
 const styles = StyleSheet.create({
   container: { padding: 20, paddingBottom: 48 },
+  studyBtn: { alignSelf: "flex-start", marginTop: 4, marginBottom: 16 },
+  errorText: { textAlign: "center", marginTop: 40 },
 });
