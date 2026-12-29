@@ -3,7 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Button, Modal, Portal, Surface, Text } from "react-native-paper";
-import { getLyrics, parseSyncedLyrics } from "../../../api/lrclib";
+import { getSongLyrics, parseSyncedLyrics } from "../../../api/lrclib";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { PronunciationResult } from "../../../components/PronunciationResult";
 import { useAppTheme, type AppTheme } from "../../../constants/theme";
@@ -108,7 +108,7 @@ export default function SongSpeakingScreen() {
     setLines(null);
     setLyric(null);
 
-    getLyrics(song.name, song.artist)
+    getSongLyrics(song)
       .then((result) => {
         if (cancelled) return;
         const raw = result?.syncedLyrics

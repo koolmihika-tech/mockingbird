@@ -1,8 +1,8 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
-import { ActivityIndicator, Appbar, Avatar, Button, Card, Chip, ProgressBar, Surface, Text } from "react-native-paper";
+import { ActivityIndicator, Appbar, Avatar, Button, Card, Dialog, Portal, ProgressBar, Surface, Text } from "react-native-paper";
 import { AppScaffold } from "../../components/AppScaffold";
 import { MasteryDial } from "../../components/MasteryDial";
 import { useAppTheme, withAlpha } from "../../constants/theme";
@@ -10,7 +10,6 @@ import { useSupabaseAuth } from "../../context/SupabaseAuth";
 import { getCurrentLevelName } from "../../data/curriculum";
 import { fetchCompletedLessonIds } from "../../Supabase/services/activityHistory";
 import { fetchAvatars, fetchUserAvatar } from "../../Supabase/services/avatars";
-import { fetchUserGenres, type Genre } from "../../Supabase/services/genres";
 import { fetchUserLevel } from "../../Supabase/services/levels";
 import { fetchTopicMastery, type TopicMastery } from "../../Supabase/services/mastery";
 import { getLoginStreak } from "../../Supabase/services/streak";
@@ -18,18 +17,34 @@ import { getLoginStreak } from "../../Supabase/services/streak";
 export default function ProfileScreen() {
   const router = useRouter();
   const theme = useAppTheme();
-  const { user, logout } = useSupabaseAuth();
+  const { user, logout, deleteAccount } = useSupabaseAuth();
   const [level, setLevel] = useState<string | null>(null);
-  const [genres, setGenres] = useState<Genre[]>([]);
   const [streak, setStreak] = useState<number | null>(null);
   const [mastery, setMastery] = useState<TopicMastery[]>([]);
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(true);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  useEffect(() => {
+  function closeDeleteDialog() {
+    setConfirmingDelete(false);
+    setDeleteError(null);
+  }
+
+  async function handleDeleteAccount() {
+    setDeleting(true);
+    setDeleteError(null);
+    const result = await deleteAccount();
+    setDeleting(false);
+    if (result.ok) closeDeleteDialog();
+    else setDeleteError(result.error ?? "Could not delete your account");
+  }
+
+  // Reloaded on focus so changes made in preferences show on return.
+  useFocusEffect(useCallback(() => {
     if (!user) {
       setLevel(null);
-      setGenres([]);
       setStreak(null);
       setMastery([]);
       setAvatarUrl(undefined);
@@ -38,16 +53,14 @@ export default function ProfileScreen() {
     }
     Promise.all([
       fetchUserLevel(user.id),
-      fetchUserGenres(user.id),
       getLoginStreak(user.id),
       fetchTopicMastery(user.id),
       fetchAvatars(),
       fetchUserAvatar(user.id),
       fetchCompletedLessonIds(user.id),
     ])
-      .then(([levelData, genreData, streakData, masteryData, avatarCatalogue, avatarTitle, completedLessons]) => {
+      .then(([levelData, streakData, masteryData, avatarCatalogue, avatarTitle, completedLessons]) => {
         setLevel(getCurrentLevelName(levelData?.level_name, completedLessons));
-        setGenres(genreData);
         setStreak(streakData);
         setMastery(masteryData);
         const chosen = avatarCatalogue.find((a) => a.title === avatarTitle);
@@ -55,7 +68,7 @@ export default function ProfileScreen() {
       })
       .catch(() => Alert.alert("Error", "Could not load your profile."))
       .finally(() => setLoading(false));
-  }, [user]);
+  }, [user]));
 
   const displayName = user?.user_metadata?.display_name ?? "—";
   // Weekly streak goal used purely for the visual progress bar.
@@ -135,33 +148,48 @@ export default function ProfileScreen() {
             </Surface>
           )}
 
-          {/* Genre preferences */}
-          <Text variant="titleMedium" style={[styles.sectionLabel, { color: theme.colors.onBackground }]}>
-            Genre preferences
-          </Text>
-          {genres.length > 0 ? (
-            <View style={styles.chipWrap}>
-              {genres.map((genre) => (
-                <Chip key={genre.genre_id} icon="music" style={styles.chip} onPress={() => router.push("/preferences")}>
-                  {genre.genre_name}
-                </Chip>
-              ))}
-            </View>
-          ) : (
-            <Surface style={[styles.emptyCard, { backgroundColor: theme.colors.surfaceVariant }]} elevation={0}>
-              <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-                {user ? "Not set yet — tap edit to choose your favorites." : "—"}
-              </Text>
-            </Surface>
-          )}
-
           {user && (
             <Button mode="outlined" icon="logout" onPress={logout} style={styles.logoutBtn}>
               Log out
             </Button>
           )}
+          {user && (
+            <Button
+              mode="text"
+              icon="delete-outline"
+              textColor={theme.colors.error}
+              onPress={() => setConfirmingDelete(true)}
+              style={styles.deleteBtn}
+            >
+              Delete account
+            </Button>
+          )}
         </ScrollView>
       )}
+
+      <Portal>
+        <Dialog visible={confirmingDelete} onDismiss={closeDeleteDialog} dismissable={!deleting}>
+          <Dialog.Title>Delete account?</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">
+              This permanently deletes your account, including your history, progress and badges. It cannot be undone.
+            </Text>
+            {deleteError && (
+              <Text variant="bodyMedium" style={{ color: theme.colors.error, marginTop: 12 }}>
+                {deleteError}
+              </Text>
+            )}
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={closeDeleteDialog} disabled={deleting}>
+              Cancel
+            </Button>
+            <Button textColor={theme.colors.error} onPress={handleDeleteAccount} loading={deleting} disabled={deleting}>
+              Delete
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
     </AppScaffold>
   );
 }
@@ -176,8 +204,7 @@ const styles = StyleSheet.create({
   progressBar: { height: 10, borderRadius: 8 },
   sectionLabel: { marginTop: 28, marginBottom: 12 },
   masteryWrap: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 16 },
-  chipWrap: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  chip: {},
   emptyCard: { borderRadius: 16, padding: 16 },
   logoutBtn: { marginTop: 32 },
+  deleteBtn: { marginTop: 8 },
 });

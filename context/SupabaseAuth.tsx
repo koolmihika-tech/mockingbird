@@ -1,7 +1,8 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { supabase } from "../Supabase/lib/supabase";
-import { signIn, signInWithGoogle, signOut, signUp } from "../Supabase/services/authenticate";
+import { deleteAccount as deleteUserAccount, signIn, signInWithGoogle, signOut, signUp } from "../Supabase/services/authenticate";
 import { DEFAULT_AVATAR, updateUserAvatar } from "../Supabase/services/avatars";
+import { ensureDefaultPrefs } from "../Supabase/services/preferences";
 
 export type AuthResult = { ok: boolean; error?: string };
 
@@ -11,6 +12,7 @@ interface SupabaseAuthContextType {
   signup: (email: string, password: string, displayName?: string) => Promise<AuthResult>;
   loginWithGoogle: () => Promise<AuthResult>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<AuthResult>;
   isLoading: boolean;
   error: string | null;
 }
@@ -21,6 +23,7 @@ const SupabaseAuthContext = createContext<SupabaseAuthContextType>({
   signup: async () => ({ ok: false }),
   loginWithGoogle: async () => ({ ok: false }),
   logout: async () => {},
+  deleteAccount: async () => ({ ok: false }),
   isLoading: false,
   error: null,
 });
@@ -40,6 +43,13 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
     });
     return () => listener.subscription.unsubscribe();
   }, []);
+
+  // Covers every way of signing in, Google included.
+  const userId: string | undefined = user?.id;
+  useEffect(() => {
+    if (!userId) return;
+    ensureDefaultPrefs(userId).catch((e) => console.error("Failed to set default genre:", e));
+  }, [userId]);
 
   async function login(email: string, password: string): Promise<AuthResult> {
     setIsLoading(true);
@@ -101,8 +111,19 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }
 
+  async function deleteAccount(): Promise<AuthResult> {
+    try {
+      await deleteUserAccount();
+      setUser(null);
+      return { ok: true };
+    } catch (e: any) {
+      console.error("Failed to delete account:", e);
+      return { ok: false, error: e.message ?? "Could not delete your account" };
+    }
+  }
+
   return (
-    <SupabaseAuthContext.Provider value={{ user, login, signup, loginWithGoogle, logout, isLoading, error }}>
+    <SupabaseAuthContext.Provider value={{ user, login, signup, loginWithGoogle, logout, deleteAccount, isLoading, error }}>
       {children}
     </SupabaseAuthContext.Provider>
   );

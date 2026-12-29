@@ -3,11 +3,13 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-au
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { Button, Surface, Text } from "react-native-paper";
+import { ActivityIndicator, Button, Surface, Text } from "react-native-paper";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { useAppTheme, type AppTheme } from "../../../constants/theme";
 import { clipFor, LISTENING_ITEMS, type ListeningItem } from "../../../data/listening";
+import { getGrade } from "../../../data/curriculum";
 import { SONGS } from "../../../data/songs";
+import { useSongUnlock } from "../../../hooks/useSongUnlock";
 
 /** Slow-mode playback speed (1 is normal). */
 const SLOW_RATE = 0.7;
@@ -32,6 +34,7 @@ export default function SongListeningScreen() {
   const theme = useAppTheme();
   const styles = makeStyles(theme);
   const song = SONGS.find((s) => s.id === id);
+  const { loading, isSongUnlocked } = useSongUnlock();
 
   const items = useMemo(() => LISTENING_ITEMS.filter((i) => i.songId === id), [id]);
 
@@ -128,6 +131,21 @@ export default function SongListeningScreen() {
         <Text variant="titleMedium" style={{ color: theme.colors.onSurface, padding: 24 }}>
           Song not found.
         </Text>
+      </AppScaffold>
+    );
+  }
+
+  // Also guards direct links to a song the learner has not reached.
+  if (loading || !isSongUnlocked(song)) {
+    return (
+      <AppScaffold title="Listening" back>
+        {loading ? (
+          <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 32 }} />
+        ) : (
+          <Text variant="bodyMedium" style={styles.emptyText}>
+            Listening practice for this song unlocks at level {getGrade(song.level)}.
+          </Text>
+        )}
       </AppScaffold>
     );
   }

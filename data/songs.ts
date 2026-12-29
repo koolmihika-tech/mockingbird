@@ -14,6 +14,9 @@ export interface Song {
    *  shows only songs at the learner's level. Graded on how hard the lyrics
    *  are, not on chart popularity. */
   level: string;
+  /** Pinned lrclib record, meant to be timed to videoIds[0]; matching by name
+   *  alone can return a version timed to a different recording. */
+  lyricsId?: number;
   videoQueries: string[];
   videoIds: string[];
   // Kept in the data (with its vocabulary, history id, etc.) but left out of
@@ -29,6 +32,7 @@ const ALL_SONGS: Song[] = [
     artist: "Marc Anthony",
     coverColor: "#E8C5A0",
     level: "6",
+    lyricsId: 7284920,
     videoQueries: [
       "vivir mi vida marc anthony",
       "vivir mi vida marc anthony letra",
@@ -45,6 +49,7 @@ const ALL_SONGS: Song[] = [
     artist: "Mano Chao",
     coverColor: "#D4A9A9",
     level: "1",
+    lyricsId: 35801963,
     videoQueries: [
       "me gustas tu mano chao",
       "me gustas tu mano chao letra",
@@ -61,6 +66,7 @@ const ALL_SONGS: Song[] = [
     artist: "Julieta Venegas",
     coverColor: "#B5C9A8",
     level: "3",
+    lyricsId: 932050,
     videoQueries: [
       "limon y sal julieta venegas",
       "limon y sal julieta venegas letra",
@@ -77,6 +83,7 @@ const ALL_SONGS: Song[] = [
     artist: "Diego Torres",
     coverColor: "#A9BFD4",
     level: "4",
+    lyricsId: 7970586,
     videoQueries: [
       "mejor que ayer diego torres",
       "mejor que ayer diego torres letra",
@@ -93,6 +100,7 @@ const ALL_SONGS: Song[] = [
     artist: "Carlos Vives Sebastián Yatra",
     coverColor: "#C9B8D4",
     level: "5",
+    lyricsId: 10698214,
     videoQueries: [
       "robarte un beso carlos vives sebastian yatra",
       "robarte un beso carlos vives sebastian yatra letra",
@@ -109,6 +117,7 @@ const ALL_SONGS: Song[] = [
     artist: "Álvaro Soler",
     coverColor: "#A8C9C0",
     level: "2",
+    lyricsId: 1712977,
     videoQueries: [
       "la libertad alvaro soler",
       "la libertad alvaro soler letra",
@@ -158,6 +167,7 @@ const ALL_SONGS: Song[] = [
     artist: "Enrique Iglesias",
     coverColor: "#A8B5C9",
     level: "8",
+    lyricsId: 3516775,
     videoQueries: [
       "bailando enrique iglesias",
       "bailando enrique iglesias letra",
@@ -173,6 +183,7 @@ const ALL_SONGS: Song[] = [
     artist: "Carlos Vives Shakira",
     coverColor: "#C9A8A8",
     level: "7",
+    lyricsId: 4052710,
     videoQueries: [
       "la bicicleta carlos vives shakira",
       "la bicicleta carlos vives shakira letra",
@@ -188,6 +199,7 @@ const ALL_SONGS: Song[] = [
     artist: "Juanes",
     coverColor: "#C9C0A8",
     level: "10",
+    lyricsId: 1633355,
     videoQueries: [
       "a dios le pido juanes",
       "a dios le pido juanes letra",
@@ -203,6 +215,7 @@ const ALL_SONGS: Song[] = [
     artist: "Alejandro Sanz",
     coverColor: "#B8A9D4",
     level: "11",
+    lyricsId: 1092639,
     videoQueries: [
       "corazon partio alejandro sanz",
       "corazon partio alejandro sanz letra",
@@ -218,6 +231,7 @@ const ALL_SONGS: Song[] = [
     artist: "Mecano",
     coverColor: "#A8C9B5",
     level: "12",
+    lyricsId: 1095670,
     videoQueries: [
       "hijo de la luna mecano",
       "hijo de la luna mecano letra",
@@ -233,6 +247,7 @@ const ALL_SONGS: Song[] = [
     artist: "Calle 13",
     coverColor: "#D4B8A9",
     level: "13",
+    lyricsId: 3482202,
     videoQueries: [
       "latinoamerica calle 13",
       "latinoamerica calle 13 letra",
@@ -248,6 +263,7 @@ const ALL_SONGS: Song[] = [
     artist: "Silvio Rodríguez",
     coverColor: "#A9C0C9",
     level: "14",
+    lyricsId: 3116634,
     videoQueries: [
       "ojala silvio rodriguez",
       "ojala silvio rodriguez letra",
@@ -263,6 +279,7 @@ const ALL_SONGS: Song[] = [
     artist: "Rubén Blades",
     coverColor: "#C9B5A8",
     level: "15",
+    lyricsId: 1305611,
     videoQueries: [
       "pedro navaja ruben blades",
       "pedro navaja ruben blades letra",
@@ -278,6 +295,7 @@ const ALL_SONGS: Song[] = [
     artist: "Joan Manuel Serrat",
     coverColor: "#B5A8C9",
     level: "16",
+    lyricsId: 5116682,
     videoQueries: [
       "mediterraneo joan manuel serrat",
       "mediterraneo joan manuel serrat letra",
@@ -293,6 +311,7 @@ const ALL_SONGS: Song[] = [
     artist: "Maná",
     coverColor: "#A8C0A9",
     level: "9",
+    lyricsId: 1101999,
     videoQueries: [
       "vivir sin aire mana",
       "vivir sin aire mana letra",

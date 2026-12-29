@@ -7,18 +7,12 @@ import { useAppTheme } from "../constants/theme";
 import { useSupabaseAuth } from "../context/SupabaseAuth";
 import { updateDisplayName } from "../Supabase/services/authenticate";
 import { fetchAvatars, fetchUserAvatar, updateUserAvatar, type Avatar as AvatarOption } from "../Supabase/services/avatars";
-import { fetchGenres, fetchUserGenres, type Genre } from "../Supabase/services/genres";
 import { fetchAvailableLevels, fetchUserLevel, saveUserLevel, type Level } from "../Supabase/services/levels";
-import { saveUserPrefs } from "../Supabase/services/preferences";
-
-const NO_PREFERENCE = "no preference";
 
 export default function PreferencesScreen() {
   const router = useRouter();
   const theme = useAppTheme();
   const { user } = useSupabaseAuth();
-  const [genres, setGenres] = useState<Genre[]>([]);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
   const [avatars, setAvatars] = useState<AvatarOption[]>([]);
   // Holds the chosen avatar's `title` (the key stored in Mockingbird.user_avatar).
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
@@ -31,15 +25,12 @@ export default function PreferencesScreen() {
   useEffect(() => {
     if (!user) return;
     Promise.all([
-      fetchGenres(),
       fetchAvailableLevels(),
       fetchUserLevel(user.id),
-      fetchUserGenres(user.id),
       fetchAvatars(),
       fetchUserAvatar(user.id),
     ])
-      .then(([genreData, levelData, currentLevel, currentGenres, avatarData, currentAvatar]) => {
-        setGenres(genreData);
+      .then(([levelData, currentLevel, avatarData, currentAvatar]) => {
         setLevels(levelData);
         setAvatars(avatarData);
         if (currentLevel) {
@@ -48,7 +39,6 @@ export default function PreferencesScreen() {
           const chip = levelData.find((l) => l.level_name === currentLevel.level_name);
           setSelectedLevel((chip ?? currentLevel).level_id);
         }
-        if (currentGenres.length > 0) setSelected(new Set(currentGenres.map((g) => g.genre_id)));
         if (user.user_metadata?.display_name) setName(user.user_metadata.display_name);
         if (currentAvatar) setSelectedAvatar(currentAvatar);
       })
@@ -59,45 +49,17 @@ export default function PreferencesScreen() {
       .finally(() => setLoading(false));
   }, [user]);
 
-  function toggleGenre(genre: Genre) {
-    const isNoPreference = genre.genre_name.trim().toLowerCase() === NO_PREFERENCE;
-
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(genre.genre_id)) {
-        next.delete(genre.genre_id);
-        return next;
-      }
-
-      if (isNoPreference) {
-        return new Set([genre.genre_id]);
-      }
-
-      genres
-        .filter((g) => g.genre_name.trim().toLowerCase() === NO_PREFERENCE)
-        .forEach((g) => next.delete(g.genre_id));
-      next.add(genre.genre_id);
-      return next;
-    });
-  }
-
-  const canContinue = name.trim().length > 0 && selected.size > 0 && selectedLevel !== null;
+  const canContinue = name.trim().length > 0 && selectedLevel !== null;
 
   async function handleContinue() {
     if (!user || !canContinue || !selectedLevel) return;
 
     setSaving(true);
     try {
-      await updateDisplayName(name.trim());
-      if (selectedAvatar) {
-        try {
-          await updateUserAvatar(user.id, selectedAvatar);
-        } catch (avatarError) {
-          console.error("Failed to save avatar:", avatarError);
-        }
-      }
-      await saveUserPrefs(user.id, Array.from(selected));
+      if (selectedAvatar) await updateUserAvatar(user.id, selectedAvatar);
       await saveUserLevel(user.id, selectedLevel);
+      // Last: this updates `user`, which makes other screens reload.
+      await updateDisplayName(name.trim());
       router.replace("/profile");
     } catch (e) {
       console.error("Failed to save preferences:", e);
@@ -169,7 +131,7 @@ export default function PreferencesScreen() {
 
           <View style={styles.section}>
             <Text variant="titleMedium" style={{ color: theme.colors.onBackground, fontWeight: "700" }}>
-              What&apos;s your current level?
+              Your current level
             </Text>
             <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: 6 }}>
               More levels are coming soon.
@@ -186,32 +148,6 @@ export default function PreferencesScreen() {
                     onPress={() => setSelectedLevel(level.level_id)}
                   >
                     Level {level.level_name}
-                  </Chip>
-                ))}
-              </View>
-            )}
-          </View>
-
-          <View style={styles.section}>
-            <Text variant="titleMedium" style={{ color: theme.colors.onBackground, fontWeight: "700" }}>
-              What do you like to listen to?
-            </Text>
-            <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: 6 }}>
-              Pick at least one genre to personalize your experience.
-            </Text>
-            {loading ? (
-              <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 24 }} />
-            ) : (
-              <View style={styles.grid}>
-                {genres.map((genre) => (
-                  <Chip
-                    key={genre.genre_id}
-                    icon="music"
-                    selected={selected.has(genre.genre_id)}
-                    showSelectedCheck
-                    onPress={() => toggleGenre(genre)}
-                  >
-                    {genre.genre_name}
                   </Chip>
                 ))}
               </View>

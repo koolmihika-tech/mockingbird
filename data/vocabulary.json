@@ -432,7 +432,11 @@
     "y": "and",
     "ya": "already / now; 'ya no' = 'no longer'",
     "yatra": "Yatra — Sebastián Yatra, the featured singer (proper noun)",
-    "yo": "I"
+    "yo": "I",
+    "se'": "ser, clipped as sung: to be",
+    "ala'": "alas, clipped as sung: wings",
+    "vaya'": "vayas, clipped as sung: (that you) go — from ir",
+    "reí'": "reír, clipped as sung: to laugh"
   },
   "La Libertad": {
     "cuatro": "four",
@@ -530,7 +534,15 @@
     "y": "and",
     "mí": "me",
     "me": "to me",
-    "da": "matters"
+    "da": "matters",
+    "ay": "oh! / ah! (exclamation)",
+    "que": "that / which",
+    "lo": "it; 'lo que' = 'what / that which'",
+    "será": "will be — from ser",
+    "hey": "hey! (shout)",
+    "oh": "oh (sung syllable)",
+    "oh-eh-oh": "sung syllables with no meaning",
+    "del": "of the / from the (de + el)"
   },
   "Despacito": {
     "a": "to / at; 'pasito a pasito'; 'a besos'",
@@ -963,7 +975,8 @@
     "y": "and",
     "yo": "I",
     "zona": "zone / area / neighborhood; 'canta en la zona'",
-    "óyeme": "listen to me / hey (oye + me) — from oír"
+    "óyeme": "listen to me / hey (oye + me) — from oír",
+    "pa'": "para, clipped as sung: for / so that"
   },
   "Fin de Semana": {
     "fin de semana": "weekend",
@@ -1156,7 +1169,8 @@
     "viene": "it comes — from venir",
     "y": "and",
     "ya": "already / now",
-    "yo": "I"
+    "yo": "I",
+    "partio'": "partido, clipped as sung: broken / split"
   },
   "Hijo de la Luna": {
     "a": "to / at (preposition)",
@@ -1278,7 +1292,9 @@
     "una": "a / one — indefinite article / number, feminine singular",
     "vez": "time / occasion; 'tal vez' = 'perhaps'",
     "y": "and",
-    "yo": "I"
+    "yo": "I",
+    "ah": "ah (sung syllable)",
+    "ah-ah-ah": "sung syllables with no meaning"
   },
   "Latinoamérica": {
     "a": "to / at (preposition)",
@@ -1511,7 +1527,11 @@
     "viva": "long live; also 'alive' (feminine)",
     "voc": "Portuguese 'você' = you",
     "y": "and",
-    "yo": "I"
+    "yo": "I",
+    "pa'": "para, clipped as sung: for / so that",
+    "não": "Portuguese: no / not",
+    "você": "Portuguese: you",
+    "doloris": "'Doloris', part of a Portuguese phrase sung as written; likely 'dolores' (pains)"
   },
   "Ojalá": {
     "a": "to / at (preposition)",
@@ -1603,7 +1623,8 @@
     "viejo": "old",
     "visiones": "visions",
     "voz": "voice",
-    "y": "and"
+    "y": "and",
+    "instrumental": "instrumental break (no singing)"
   },
   "Pedro Navaja": {
     "a": "to / at (preposition)",
@@ -1856,7 +1877,16 @@
     "yo": "I",
     "york": "York; 'Nueva York' = 'New York'",
     "zaguán": "entrance hall / doorway",
-    "zapatillas": "trainers / sneakers"
+    "zapatillas": "trainers / sneakers",
+    "pa'": "para, clipped as sung: for / to",
+    "to'": "todos, clipped as sung: everyone / all",
+    "na'": "nada, clipped as sung: nothing",
+    "i": "English: I",
+    "like": "English: like",
+    "live": "English: to live",
+    "in": "English: in",
+    "camara'": "camarada, clipped as sung: buddy / comrade",
+    "buenso": "likely 'bueno' (good), as the lyrics spell it"
   },
   "Mediterráneo": {
     "a": "to / at (preposition)",
@@ -2005,7 +2035,8 @@
     "volver": "to return / to come back",
     "voy": "I go / I am going; 'voy a' + infinitive = 'I am going to' — from ir",
     "y": "and",
-    "yo": "I"
+    "yo": "I",
+    "lalarailara": "sung syllables with no meaning"
   },
   "Vivir Sin Aire": {
     "aflicción": "affliction / deep sorrow",

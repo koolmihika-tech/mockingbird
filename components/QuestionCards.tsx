@@ -199,7 +199,7 @@ export function FillBlankCard({
           value={value}
           onChangeText={setValue}
           editable={!checked}
-          placeholder="Escribe tu respuesta"
+          placeholder="Write your response"
           autoCapitalize="none"
           outlineColor={checked ? (isCorrect ? theme.colors.success : theme.colors.error) : undefined}
           activeOutlineColor={checked ? (isCorrect ? theme.colors.success : theme.colors.error) : undefined}

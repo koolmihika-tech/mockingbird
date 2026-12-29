@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { ActivityIndicator, Button, Surface, Text } from "react-native-paper";
 import YoutubePlayer, { YoutubeIframeRef } from "react-native-youtube-iframe";
-import { getLyrics, parseSyncedLyrics } from "../../api/lrclib";
+import { getSongLyrics, parseSyncedLyrics } from "../../api/lrclib";
 import { AppScaffold } from "../../components/AppScaffold";
 import { useAppTheme, type AppTheme } from "../../constants/theme";
 import { useSupabaseAuth } from "../../context/SupabaseAuth";
@@ -212,7 +212,7 @@ export default function SongPlayerScreen() {
     setSyncedLines(null);
     setPlainLyrics(null);
     setActiveLine(0);
-    getLyrics(song.name, song.artist)
+    getSongLyrics(song)
       .then((result) => {
         if (result?.syncedLyrics) {
           setSyncedLines(parseSyncedLyrics(result.syncedLyrics));

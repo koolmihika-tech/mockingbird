@@ -1,10 +1,11 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { Surface, Text, TouchableRipple } from "react-native-paper";
+import { ActivityIndicator, Surface, Text, TouchableRipple } from "react-native-paper";
 import { AppScaffold } from "./AppScaffold";
 import { useAppTheme } from "../constants/theme";
 import { SONGS } from "../data/songs";
+import { useSongUnlock } from "../hooks/useSongUnlock";
 
 type Icon = keyof typeof MaterialCommunityIcons.glyphMap;
 
@@ -24,6 +25,10 @@ export function SongPickerScreen({
 }) {
   const router = useRouter();
   const theme = useAppTheme();
+  const { loading, isSongUnlocked } = useSongUnlock();
+  // Listening lists a song only once its CEFR grade is reached.
+  const gated = route === "listening";
+  const songs = SONGS.filter((s) => !s.displayName && (!gated || isSongUnlocked(s)));
 
   return (
     <AppScaffold title={title} back>
@@ -31,8 +36,11 @@ export function SongPickerScreen({
         <Text variant="bodyMedium" style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}>
           {subtitle}
         </Text>
+        {gated && loading ? (
+          <ActivityIndicator color={theme.colors.primary} />
+        ) : (
         <View style={styles.grid}>
-          {SONGS.filter((s) => !s.displayName).map((song) => (
+          {songs.map((song) => (
             <TouchableRipple
               key={song.id}
               onPress={() => router.push(`/songs/${song.id}/${route}` as any)}
@@ -53,6 +61,7 @@ export function SongPickerScreen({
             </TouchableRipple>
           ))}
         </View>
+        )}
       </ScrollView>
     </AppScaffold>
   );

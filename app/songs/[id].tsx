@@ -4,7 +4,9 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native"
 import { Surface, Text } from "react-native-paper";
 import { AppScaffold } from "../../components/AppScaffold";
 import { useAppTheme, type AppTheme } from "../../constants/theme";
+import { getGrade } from "../../data/curriculum";
 import { SONGS } from "../../data/songs";
+import { useSongUnlock } from "../../hooks/useSongUnlock";
 
 // Web keeps the original side-by-side layout; native mobile stacks the
 // square on top of the skill rectangles instead of placing them beside it.
@@ -21,6 +23,7 @@ export default function SongHubScreen() {
   const router = useRouter();
   const theme = useAppTheme();
   const styles = makeStyles(theme);
+  const { loading, isSongUnlocked } = useSongUnlock();
 
   const song = SONGS.find((s) => s.id === id);
 
@@ -66,24 +69,27 @@ export default function SongHubScreen() {
           {/* Skill panels, each linking to that skill's per-song page.
               Stacked beneath the square on mobile, beside it in a column on web. */}
           <View style={styles.skillColumn}>
-            {SKILLS.map((skill) => (
+            {SKILLS.map((skill) => {
+              const locked = skill.route === "listening" && (loading || !isSongUnlocked(song));
+              return (
               <Surface
                 key={skill.label}
-                style={[styles.skillRect, { backgroundColor: theme.colors.surfaceVariant }]}
+                style={[styles.skillRect, { backgroundColor: theme.colors.surfaceVariant, opacity: locked ? 0.55 : 1 }]}
                 elevation={0}
               >
                 <Pressable
                   style={styles.skillRectInner}
-                  disabled={!skill.route}
-                  onPress={() => skill.route && router.push(`/songs/${song.id}/${skill.route}` as any)}
+                  disabled={locked}
+                  onPress={() => router.push(`/songs/${song.id}/${skill.route}` as any)}
                 >
-                  <MaterialCommunityIcons name={skill.icon} size={20} color={theme.colors.onSurfaceVariant} />
+                  <MaterialCommunityIcons name={locked ? "lock-outline" : skill.icon} size={20} color={theme.colors.onSurfaceVariant} />
                   <Text variant="labelLarge" style={{ color: theme.colors.onSurfaceVariant }}>
-                    {skill.label}
+                    {locked && !loading ? `${skill.label} · unlocks at ${getGrade(song.level)}` : skill.label}
                   </Text>
                 </Pressable>
               </Surface>
-            ))}
+              );
+            })}
           </View>
         </View>
       </ScrollView>

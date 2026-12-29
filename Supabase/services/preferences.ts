@@ -11,20 +11,24 @@ export async function hasUserPrefs(userId: string): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
-export async function saveUserPrefs(userId: string, genreIds: string[]): Promise<void> {
-  const { error: deleteError } = await supabase
+/** Genres can't be chosen in the app, so a user without a preference row gets
+ *  "No preference". */
+export async function ensureDefaultPrefs(userId: string): Promise<void> {
+  if (await hasUserPrefs(userId)) return;
+
+  const { data: genre, error: genreError } = await supabase
     .schema("Mockingbird")
-    .from("user_prefs")
-    .delete()
-    .eq("user_id", userId);
+    .from("Genre")
+    .select("genre_id")
+    .ilike("genre_name", "no preference")
+    .single();
 
-  if (deleteError) throw deleteError;
+  if (genreError) throw genreError;
 
-  const rows = genreIds.map((genre_id) => ({ user_id: userId, genre_id }));
   const { error } = await supabase
     .schema("Mockingbird")
     .from("user_prefs")
-    .insert(rows);
+    .insert({ user_id: userId, genre_id: genre.genre_id });
 
   if (error) throw error;
 }

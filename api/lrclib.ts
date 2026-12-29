@@ -59,3 +59,12 @@ export function parseSyncedLyrics(lrc: string): { time: number; text: string }[]
     })
     .filter(Boolean) as { time: number; text: string }[];
 }
+
+/** A song's pinned lyrics record, or a name match if it has none. */
+export async function getSongLyrics(song: { name: string; artist: string; lyricsId?: number }): Promise<LrclibTrack | null> {
+  if (song.lyricsId) {
+    const res = await fetch(`${BASE_URL}/get/${song.lyricsId}`);
+    if (res.ok) return (await res.json()) as LrclibTrack;
+  }
+  return getLyrics(song.name, song.artist);
+}

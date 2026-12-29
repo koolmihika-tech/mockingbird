@@ -164,6 +164,19 @@ export async function signOut() {
     return { error };
 }
 
+//Permanently deletes the signed-in account and its data, then signs out. Needs
+//Supabase/migrations/20261229_delete_account.sql. Throws if nothing was deleted.
+export async function deleteAccount() {
+  const { error } = await supabase.rpc("delete_own_account");
+  if (error) throw error;
+
+  currentUserId = null;
+  currentAppSessionId = null;
+  currentDbSessionId = null;
+  // Local scope: the server-side sessions went with the account.
+  await supabase.auth.signOut({ scope: "local" });
+}
+
 //Setting the user's display name
 export async function updateDisplayName(displayName: string) {
   const { data, error } = await supabase.auth.updateUser({
