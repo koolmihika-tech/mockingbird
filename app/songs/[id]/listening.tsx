@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Button, Surface, Text } from "react-native-paper";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { useAppTheme, type AppTheme } from "../../../constants/theme";
@@ -12,7 +12,7 @@ import { SONGS } from "../../../data/songs";
 import { useSongUnlock } from "../../../hooks/useSongUnlock";
 
 /** Slow-mode playback speed (1 is normal). */
-const SLOW_RATE = 0.7;
+const SLOW_RATE = 0.5;
 /** Chance a question is a phrase rather than a single word, when both exist. */
 const PHRASE_SHARE = 0.35;
 
@@ -88,7 +88,11 @@ export default function SongListeningScreen() {
   const play = useCallback(() => {
     if (!current) return;
     try {
-      player.playbackRate = slow ? SLOW_RATE : 1;
+      // Not `player.playbackRate = …`: that property is read-only on iOS and Android.
+      const rate = slow ? SLOW_RATE : 1;
+      // Web only keeps the voice's pitch at "high"; Android rejects a second argument.
+      if (Platform.OS === "web") player.setPlaybackRate(rate, "high");
+      else player.setPlaybackRate(rate);
     } catch {
       // Rate control isn't available everywhere; play at normal speed.
     }
@@ -237,11 +241,9 @@ export default function SongListeningScreen() {
                 <Text variant="titleMedium" style={{ color: isRight ? theme.colors.success : theme.colors.error, fontWeight: "800" }}>
                   {isRight ? "Correct!" : `Not quite — it was “${current.text}”`}
                 </Text>
-                {current.gloss ? (
-                  <Text variant="bodyMedium" style={styles.gloss}>
-                    {current.text}: {current.gloss}
-                  </Text>
-                ) : null}
+                <Text variant="bodyMedium" style={styles.gloss}>
+                  {current.text}: {current.gloss}
+                </Text>
                 <View style={styles.feedbackActions}>
                   <Button mode="outlined" icon="volume-high" onPress={play}>
                     Hear it again

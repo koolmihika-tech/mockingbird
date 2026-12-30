@@ -18,6 +18,7 @@ TTS voice to blur.
 Usage (from the repo root):
     python ml/listening/build_items.py            # writes data/listening/items.json
     python ml/listening/build_items.py --review   # also prints every pair
+Phrases are translated by hand in ml/listening/phrase_translations.json.
 Then:
     python ml/listening/generate_clips.py         # synthesises the audio
 
@@ -42,6 +43,8 @@ from spellchecker import SpellChecker
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(__file__).resolve().parent / "cache"
 OVERRIDES = Path(__file__).resolve().parent / "overrides.json"
+# English for every phrase; the build stops if one is missing.
+PHRASE_TRANSLATIONS = Path(__file__).resolve().parent / "phrase_translations.json"
 OUT = ROOT / "data" / "listening" / "items.json"
 
 WORDS_PER_SONG = 15
@@ -215,6 +218,7 @@ def main() -> None:
     exclude_targets = {t.lower() for t in ov.get("excludeTargets", [])}
 
     vocab = json.loads((ROOT / "data" / "vocabulary.json").read_text(encoding="utf-8"))
+    translations = json.loads(PHRASE_TRANSLATIONS.read_text(encoding="utf-8"))
     pair_cache: dict[str, str | None] = {}
 
     def distractor_for(word: str) -> str | None:
@@ -290,9 +294,14 @@ def main() -> None:
                     "kind": "phrase",
                     "text": phrase,
                     "distractor": alt,
+                    "gloss": translations.get(phrase, ""),
                     "clip": clip_id(phrase),
                 }
             )
+
+    missing = sorted({i["text"] for i in items if not i["gloss"]})
+    if missing:
+        raise SystemExit(f"Add English for these to {PHRASE_TRANSLATIONS.name}: {missing}")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

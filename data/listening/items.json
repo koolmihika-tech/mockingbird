@@ -140,6 +140,7 @@
   "kind": "phrase",
   "text": "si duele una pena",
   "distractor": "si duele una cena",
+  "gloss": "if a sorrow hurts",
   "clip": "15efb4da464e"
  },
  {
@@ -148,6 +149,7 @@
   "kind": "phrase",
   "text": "puede vencer la sequía",
   "distractor": "puede vender la sequía",
+  "gloss": "can overcome the drought",
   "clip": "2ccd681a3275"
  },
  {
@@ -156,6 +158,7 @@
   "kind": "phrase",
   "text": "para encontrar el camino",
   "distractor": "para encontrar el casino",
+  "gloss": "to find the way",
   "clip": "ef3124cfe39d"
  },
  {
@@ -164,6 +167,7 @@
   "kind": "phrase",
   "text": "para entender el destino",
   "distractor": "para encender el destino",
+  "gloss": "to understand destiny",
   "clip": "eafd6e15cd70"
  },
  {
@@ -172,6 +176,7 @@
   "kind": "phrase",
   "text": "empieza a soñar",
   "distractor": "empieza a sonar",
+  "gloss": "start dreaming",
   "clip": "30d67bb5ef99"
  },
  {
@@ -234,7 +239,7 @@
   "kind": "word",
   "text": "salvador",
   "distractor": "saltador",
-  "gloss": "in 'San Salvador' (capital of El Salvador) and 'El Salvador' (country) (proper noun)",
+  "gloss": "savior; El Salvador is a country and San Salvador is its capital",
   "clip": "98ac177e5ce7"
  },
  {
@@ -315,6 +320,7 @@
   "kind": "phrase",
   "text": "me gusta la vecina",
   "distractor": "me gusta la cecina",
+  "gloss": "I like the neighbor (female)",
   "clip": "abdd54fc1d51"
  },
  {
@@ -323,6 +329,7 @@
   "kind": "phrase",
   "text": "cinco de la mañana",
   "distractor": "circo de la mañana",
+  "gloss": "five in the morning",
   "clip": "af8f9c924265"
  },
  {
@@ -331,6 +338,7 @@
   "kind": "phrase",
   "text": "remedio chino e infalible",
   "distractor": "remedio chico e infalible",
+  "gloss": "Chinese and infallible remedy",
   "clip": "5f35fb9b88d0"
  },
  {
@@ -339,6 +347,7 @@
   "kind": "phrase",
   "text": "me gusta la cena",
   "distractor": "me gusta la pena",
+  "gloss": "I like dinner",
   "clip": "275435af8405"
  },
  {
@@ -347,6 +356,7 @@
   "kind": "phrase",
   "text": "cuatro de la mañana",
   "distractor": "cuadro de la mañana",
+  "gloss": "four in the morning",
   "clip": "ea65d154aada"
  },
  {
@@ -490,6 +500,7 @@
   "kind": "phrase",
   "text": "siento que vuelvo a empezar",
   "distractor": "siento que vuelvo a empeñar",
+  "gloss": "I feel like I'm starting over",
   "clip": "a44be84d801e"
  },
  {
@@ -633,6 +644,7 @@
   "kind": "phrase",
   "text": "hoy soy mejor que ayer",
   "distractor": "hoy soy menor que ayer",
+  "gloss": "today I'm better than yesterday",
   "clip": "79259d970eb2"
  },
  {
@@ -641,6 +653,7 @@
   "kind": "phrase",
   "text": "aprendemos por amar y sufrir",
   "distractor": "aprendemos por amor y sufrir",
+  "gloss": "we learn by loving and suffering",
   "clip": "1811defecebe"
  },
  {
@@ -649,6 +662,7 @@
   "kind": "phrase",
   "text": "mejor que ayer",
   "distractor": "menor que ayer",
+  "gloss": "better than yesterday",
   "clip": "a838dc5d85d0"
  },
  {
@@ -657,6 +671,7 @@
   "kind": "phrase",
   "text": "para volver a empezar",
   "distractor": "para volver a empeñar",
+  "gloss": "to start over again",
   "clip": "06975be5e214"
  },
  {
@@ -665,6 +680,7 @@
   "kind": "phrase",
   "text": "y de tanto caer",
   "distractor": "y de tonto caer",
+  "gloss": "and from falling so much",
   "clip": "e011d07b07d5"
  },
  {
@@ -745,7 +761,7 @@
   "kind": "word",
   "text": "vaya",
   "distractor": "haya",
-  "gloss": "colloquial clipped form of 'vayas' (you go / leave); 'tú no te vaya''",
+  "gloss": "(that you) go / leave (vayas, clipped as sung)",
   "clip": "9c0e423663dc"
  },
  {
@@ -790,6 +806,7 @@
   "kind": "phrase",
   "text": "déjame subirle a esta canción",
   "distractor": "déjame subirle a esta sanción",
+  "gloss": "let me turn this song up",
   "clip": "4e864dd2601c"
  },
  {
@@ -798,6 +815,7 @@
   "kind": "phrase",
   "text": "déjame escribirte una canción",
   "distractor": "déjame escribirte una sanción",
+  "gloss": "let me write you a song",
   "clip": "8856c1b6c133"
  },
  {
@@ -860,7 +878,7 @@
   "kind": "word",
   "text": "rumbo",
   "distractor": "tumbo",
-  "gloss": "course",
+  "gloss": "course / direction (rumbo a = heading for)",
   "clip": "a96b0591f024"
  },
  {
@@ -941,6 +959,7 @@
   "kind": "phrase",
   "text": "rumbo a la libertad",
   "distractor": "tumbo a la libertad",
+  "gloss": "heading for freedom",
   "clip": "f08c9d10611b"
  },
  {
@@ -949,6 +968,7 @@
   "kind": "phrase",
   "text": "un mundo más allá",
   "distractor": "un mando más allá",
+  "gloss": "a world beyond",
   "clip": "fd7d2740bb94"
  },
  {
@@ -957,6 +977,7 @@
   "kind": "phrase",
   "text": "siempre será parte de mí",
   "distractor": "siempre será arte de mí",
+  "gloss": "it will always be part of me",
   "clip": "87b1a1330a82"
  },
  {
@@ -965,6 +986,7 @@
   "kind": "phrase",
   "text": "esto acaba de empezar",
   "distractor": "esto acaba de empeñar",
+  "gloss": "this has just begun",
   "clip": "e1d4a4ff536f"
  },
  {
@@ -973,6 +995,7 @@
   "kind": "phrase",
   "text": "no íbamos a parar",
   "distractor": "no íbamos a pasar",
+  "gloss": "we weren't going to stop",
   "clip": "e7fbe65c5cd5"
  },
  {
@@ -1116,6 +1139,7 @@
   "kind": "phrase",
   "text": "besar tu boca",
   "distractor": "pesar tu boca",
+  "gloss": "to kiss your mouth",
   "clip": "ea0c0a815900"
  },
  {
@@ -1124,6 +1148,7 @@
   "kind": "phrase",
   "text": "tener contigo una noche loca",
   "distractor": "temer contigo una noche loca",
+  "gloss": "to have a crazy night with you",
   "clip": "42f6b62b504e"
  },
  {
@@ -1132,6 +1157,7 @@
   "kind": "phrase",
   "text": "la cerveza y el tequila",
   "distractor": "la certeza y el tequila",
+  "gloss": "the beer and the tequila",
   "clip": "f377a37310d0"
  },
  {
@@ -1140,6 +1166,7 @@
   "kind": "phrase",
   "text": "gente de zona",
   "distractor": "mente de zona",
+  "gloss": "people from the neighborhood (also the name of the Cuban duo in this song)",
   "clip": "0a16d70e94d0"
  },
  {
@@ -1148,6 +1175,7 @@
   "kind": "phrase",
   "text": "yo quiero estar contigo",
   "distractor": "yo quiero restar contigo",
+  "gloss": "I want to be with you",
   "clip": "90707302df57"
  },
  {
@@ -1291,6 +1319,7 @@
   "kind": "phrase",
   "text": "le gusta más la casa",
   "distractor": "le gusta más la pasa",
+  "gloss": "she likes home more",
   "clip": "f0fc6839fca2"
  },
  {
@@ -1299,6 +1328,7 @@
   "kind": "phrase",
   "text": "caminando relajada entre la gente",
   "distractor": "caminando relajada entre la mente",
+  "gloss": "walking relaxed among the people",
   "clip": "4962674d88a6"
  },
  {
@@ -1307,6 +1337,7 @@
   "kind": "phrase",
   "text": "y su cabello es largo",
   "distractor": "y su caballo es largo",
+  "gloss": "and her hair is long",
   "clip": "9a402381f3e7"
  },
  {
@@ -1450,6 +1481,7 @@
   "kind": "phrase",
   "text": "a dios le pido",
   "distractor": "a dos le pido",
+  "gloss": "I ask God",
   "clip": "580d67f1e68f"
  },
  {
@@ -1458,6 +1490,7 @@
   "kind": "phrase",
   "text": "y mi corazón entero entregarte",
   "distractor": "y mi corazón entro entregarte",
+  "gloss": "and to give you my whole heart",
   "clip": "1ea1d0414087"
  },
  {
@@ -1466,6 +1499,7 @@
   "kind": "phrase",
   "text": "un segundo más de vida",
   "distractor": "un segundo más de viva",
+  "gloss": "one more second of life",
   "clip": "5720638ba477"
  },
  {
@@ -1609,6 +1643,7 @@
   "kind": "phrase",
   "text": "llenará de primaveras este enero",
   "distractor": "llenará de primaveras este entero",
+  "gloss": "will fill this January with springtimes",
   "clip": "5fcb83c4e3a3"
  },
  {
@@ -1617,6 +1652,7 @@
   "kind": "phrase",
   "text": "el corazón que te miente",
   "distractor": "el corazón que te mente",
+  "gloss": "the heart that lies to you",
   "clip": "4397ce7a9a68"
  },
  {
@@ -1625,6 +1661,7 @@
   "kind": "phrase",
   "text": "siempre llega la calma",
   "distractor": "siempre lleva la calma",
+  "gloss": "calm always comes",
   "clip": "c42c507668ef"
  },
  {
@@ -1723,7 +1760,7 @@
   "kind": "word",
   "text": "cuenta",
   "distractor": "cuesta",
-  "gloss": "account; 'dar cuenta' = 'to report'",
+  "gloss": "tells",
   "clip": "de7f6b3e6fbe"
  },
  {
@@ -1768,6 +1805,7 @@
   "kind": "phrase",
   "text": "luna de plata",
   "distractor": "luna de playa",
+  "gloss": "silver moon",
   "clip": "6d5f4c33a71a"
  },
  {
@@ -1776,6 +1814,7 @@
   "kind": "phrase",
   "text": "si el niño llora",
   "distractor": "si el nido llora",
+  "gloss": "if the child cries",
   "clip": "40e8bf6bebe6"
  },
  {
@@ -1784,6 +1823,7 @@
   "kind": "phrase",
   "text": "qué pretendes hacer",
   "distractor": "qué pretendes haber",
+  "gloss": "what do you intend to do",
   "clip": "f481815609f9"
  },
  {
@@ -1792,6 +1832,7 @@
   "kind": "phrase",
   "text": "menguará la luna",
   "distractor": "menguará la una",
+  "gloss": "the moon will wane",
   "clip": "3883e3962101"
  },
  {
@@ -1800,6 +1841,7 @@
   "kind": "phrase",
   "text": "para no estar sola",
   "distractor": "para no restar sola",
+  "gloss": "so as not to be alone",
   "clip": "e8aeb5038e1d"
  },
  {
@@ -1853,7 +1895,7 @@
   "kind": "word",
   "text": "seca",
   "distractor": "saca",
-  "gloss": "dry (feminine); also 'it dries'",
+  "gloss": "dry (feminine); also it dries (from secar)",
   "clip": "a31ebca2b8c9"
  },
  {
@@ -1925,7 +1967,7 @@
   "kind": "word",
   "text": "frente",
   "distractor": "fuente",
-  "gloss": "forehead; also 'in front of'",
+  "gloss": "front (frente de frío = cold front); also forehead",
   "clip": "e439700a579f"
  },
  {
@@ -1943,6 +1985,7 @@
   "kind": "phrase",
   "text": "aquí se comparte",
   "distractor": "aquí se comporte",
+  "gloss": "here we share",
   "clip": "d8565091a0e2"
  },
  {
@@ -1951,6 +1994,7 @@
   "kind": "phrase",
   "text": "una viña repleta de uvas",
   "distractor": "una vida repleta de uvas",
+  "gloss": "a vineyard full of grapes",
   "clip": "1e3218a69e77"
  },
  {
@@ -1959,6 +2003,7 @@
   "kind": "phrase",
   "text": "tengo los ríos",
   "distractor": "tenso los ríos",
+  "gloss": "I have the rivers",
   "clip": "d292c10f6226"
  },
  {
@@ -1967,6 +2012,7 @@
   "kind": "phrase",
   "text": "aquí se respira lucha",
   "distractor": "aquí se respira mucha",
+  "gloss": "here you breathe struggle",
   "clip": "e0b59a389018"
  },
  {
@@ -1975,6 +2021,7 @@
   "kind": "phrase",
   "text": "para cantar con los coyotes",
   "distractor": "para contar con los coyotes",
+  "gloss": "to sing with the coyotes",
   "clip": "c05cb4450c15"
  },
  {
@@ -2001,7 +2048,7 @@
   "kind": "word",
   "text": "baja",
   "distractor": "caja",
-  "gloss": "low; also 'goes down'",
+  "gloss": "goes down / comes down",
   "clip": "0d9c30d37f6d"
  },
  {
@@ -2028,7 +2075,7 @@
   "kind": "word",
   "text": "vaya",
   "distractor": "haya",
-  "gloss": "colloquial clipped form of 'vayas' (you go / leave); 'tú no te vaya''",
+  "gloss": "(that) it goes (subjunctive)",
   "clip": "9c0e423663dc"
  },
  {
@@ -2118,6 +2165,7 @@
   "kind": "phrase",
   "text": "un disparo de nieve",
   "distractor": "un disparo de nueve",
+  "gloss": "a shot of snow",
   "clip": "02be9b60431b"
  },
  {
@@ -2126,6 +2174,7 @@
   "kind": "phrase",
   "text": "la palabra precisa",
   "distractor": "la palabra preciosa",
+  "gloss": "the precise word",
   "clip": "0ef20ea2895b"
  },
  {
@@ -2134,6 +2183,7 @@
   "kind": "phrase",
   "text": "para no verte tanto",
   "distractor": "para no verte tonto",
+  "gloss": "so as not to see you so much",
   "clip": "6f397167f4b3"
  },
  {
@@ -2142,6 +2192,7 @@
   "kind": "phrase",
   "text": "que caigan en mi espalda",
   "distractor": "que caigan en mi espada",
+  "gloss": "that they fall on my back",
   "clip": "7c03fe22e571"
  },
  {
@@ -2285,6 +2336,7 @@
   "kind": "phrase",
   "text": "smith wesson del especial",
   "distractor": "smith wesson del espacial",
+  "gloss": "a Smith & Wesson Special (a revolver)",
   "clip": "8c0dbde94116"
  },
  {
@@ -2293,6 +2345,7 @@
   "kind": "phrase",
   "text": "y créanme gente",
   "distractor": "y créanme mente",
+  "gloss": "and believe me, people",
   "clip": "7eb714bdaec9"
  },
  {
@@ -2301,6 +2354,7 @@
   "kind": "phrase",
   "text": "y pedro navaja",
   "distractor": "y pero navaja",
+  "gloss": "and Pedro Navaja (a name; navaja = switchblade)",
   "clip": "e2459d3e53a4"
  },
  {
@@ -2309,6 +2363,7 @@
   "kind": "phrase",
   "text": "no se ve un alma",
   "distractor": "no se ve un arma",
+  "gloss": "there isn't a soul in sight",
   "clip": "286a567d1ea0"
  },
  {
@@ -2317,6 +2372,7 @@
   "kind": "phrase",
   "text": "a hierro termina",
   "distractor": "a cierro termina",
+  "gloss": "dies by the sword (literally: ends by iron)",
   "clip": "ee6b452844e1"
  },
  {
@@ -2433,7 +2489,7 @@
   "kind": "word",
   "text": "vaya",
   "distractor": "haya",
-  "gloss": "colloquial clipped form of 'vayas' (you go / leave); 'tú no te vaya''",
+  "gloss": "(that) I go (subjunctive)",
   "clip": "9c0e423663dc"
  },
  {
@@ -2451,7 +2507,7 @@
   "kind": "word",
   "text": "vino",
   "distractor": "vivo",
-  "gloss": "wine; also 'he / she came'",
+  "gloss": "wine; also he / she came (from venir)",
   "clip": "f0e4876639b7"
  },
  {
@@ -2460,6 +2516,7 @@
   "kind": "phrase",
   "text": "más alto que el horizonte",
   "distractor": "más algo que el horizonte",
+  "gloss": "higher than the horizon",
   "clip": "d0419c4f8e1a"
  },
  {
@@ -2468,6 +2525,7 @@
   "kind": "phrase",
   "text": "empujad al mar mi barca",
   "distractor": "empujad al mar mi marca",
+  "gloss": "push my boat out to sea",
   "clip": "6d763c9d751e"
  },
  {
@@ -2476,6 +2534,7 @@
   "kind": "phrase",
   "text": "sus largas noches de invierno",
   "distractor": "sus largas noches de infierno",
+  "gloss": "its long winter nights",
   "clip": "46e863da5f6f"
  },
  {
@@ -2484,6 +2543,7 @@
   "kind": "phrase",
   "text": "mi cuerpo será camino",
   "distractor": "mi cuero será camino",
+  "gloss": "my body will be a path",
   "clip": "57515dcf1ce1"
  },
  {
@@ -2492,6 +2552,7 @@
   "kind": "phrase",
   "text": "sigue jugando en tu playa",
   "distractor": "sigue jugando en tu plata",
+  "gloss": "keeps playing on your beach",
   "clip": "b7eb6e8dc72f"
  },
  {
@@ -2635,6 +2696,7 @@
   "kind": "phrase",
   "text": "me encantaría matar esta canción",
   "distractor": "me encantaría matar esta sanción",
+  "gloss": "I would love to kill this song",
   "clip": "1c7a06b344ba"
  },
  {
@@ -2643,6 +2705,7 @@
   "kind": "phrase",
   "text": "como quisiera calmar mi aflicción",
   "distractor": "como quisiera calamar mi aflicción",
+  "gloss": "how I would like to soothe my sorrow",
   "clip": "3ea9848c80b8"
  },
  {
@@ -2651,6 +2714,7 @@
   "kind": "phrase",
   "text": "me encantaría robar tu corazón",
   "distractor": "me encantaría rodar tu corazón",
+  "gloss": "I would love to steal your heart",
   "clip": "4865f40aca56"
  }
 ]

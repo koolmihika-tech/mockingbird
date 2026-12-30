@@ -1,7 +1,7 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-// lrclib.net — free, no API key required
+// lrclib.net — free; registering the app only raises the rate limits
 // Provides plain lyrics and synced (timestamped) lyrics
 const BASE_URL = "https://lrclib.net/api";
 
@@ -9,8 +9,16 @@ const BASE_URL = "https://lrclib.net/api";
 // homepage or email (https://lrclib.net/docs).
 const CONTACT = ""; // a public homepage or email address
 const CLIENT = `Mockingbird v${Constants.expoConfig?.version ?? "1"}${CONTACT && ` (${CONTACT})`}`;
+// The "App ID" of a client-side application from https://lrclib.net/developers.
+// It is public, so it can live here. Never put an lrclib API key in the app: that
+// is a secret for servers. lrclib rejects wrong IDs with a 401, so leave this
+// empty rather than guess.
+const APP_ID: string = "Vt0I2bVWWsjoiXjzQUZ53-TaxndEu63fjYektA4IdW8";
 // Browsers don't reliably let a page set User-Agent, so web uses lrclib's alternative.
-const HEADERS = { [Platform.OS === "web" ? "Lrclib-Client" : "User-Agent"]: CLIENT };
+const HEADERS: Record<string, string> = {
+  [Platform.OS === "web" ? "Lrclib-Client" : "User-Agent"]: CLIENT,
+  ...(APP_ID ? { "Lrclib-App-Id": APP_ID } : {}),
+};
 
 export interface LrclibTrack {
   id: number;

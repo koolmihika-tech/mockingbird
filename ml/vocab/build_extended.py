@@ -37,6 +37,9 @@ SUBLEVELS = {"B1": 3, "B2": 3, "C1": 2, "C2": 1}
 SENSITIVE = ("sex", "drugs", "violence")
 COMMON_RANK = 1500  # at least this frequent: never above B1
 
+# Deck meanings that describe the word without defining it.
+TRANSLATIONS = {"cholo": "mestizo or Indigenous person (often derogatory)"}
+
 # Words Wiktionary lacks in this spelling but which are worth keeping.
 RESPELL = {
     "adn": "ADN", "ong": "ONG", "dni": "DNI", "iva": "IVA", "cd": "CD", "suiza": "Suiza", "noruega": "Noruega",
@@ -154,7 +157,7 @@ def candidates(cache: Path, marks: dict[str, set[str]]) -> tuple[list[dict], Cou
             elif rank <= COMMON_RANK and word not in vulgar:
                 level = "B1"
             out.append({
-                "word": word, "pos": pos, "gender": gender, "translation": e["translation"], "level": level,
+                "word": word, "pos": pos, "gender": gender, "translation": TRANSLATIONS.get(word, e["translation"]), "level": level,
                 "rank": rank, "vulgar": word in vulgar,
                 "sensitive": [k for k in SENSITIVE if word in marks[k]], "example": {"es": e["es"], "en": e["en"]},
             })

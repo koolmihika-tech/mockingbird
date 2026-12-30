@@ -10,8 +10,8 @@ export interface ListeningItem {
   text: string;
   /** A look-alike that differs from `text` by one sound. */
   distractor: string;
-  /** English meaning, for words. */
-  gloss?: string;
+  /** English meaning. */
+  gloss: string;
   /** Key into LISTENING_CLIPS. */
   clip: string;
 }

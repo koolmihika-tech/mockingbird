@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const PREFERRED_LANGUAGES = ["es-MX", "es-US", "es-419"];
 
 /** Slow-mode speech rate (1.0 is normal). */
-const SLOW_RATE = 0.7;
+const SLOW_RATE = 0.5;
 
 async function findVoice(): Promise<string | undefined> {
   const voices = await Speech.getAvailableVoicesAsync();
