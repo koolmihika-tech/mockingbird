@@ -95,7 +95,7 @@ export default function ProfileScreen() {
               {displayName}
             </Text>
             <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
-              {level ? `Level ${level}` : user ? "Level not set" : "—"}
+              {level ? `Level ${level}` : "—"}
             </Text>
           </View>
 

@@ -1,3 +1,4 @@
+import { levelRowId } from "../../data/curriculum";
 import { supabase } from "../lib/supabase";
 
 export interface Level {
@@ -12,32 +13,12 @@ export interface LevelTopic extends Level {
   goal: string | null;
 }
 
-export async function fetchAvailableLevels(): Promise<Level[]> {
-  const { data, error } = await supabase
-    .schema("Mockingbird")
-    .from("levels")
-    .select("*")
-    .eq("level_name", "1")
-    .order("level_id");
-
-  if (error) throw error;
-
-  // The levels table holds one row per (level, topic), so a level_name repeats.
-  // Collapse to the first row of each unique level_name — the picker only needs
-  // one button per level.
-  const seen = new Set<string>();
-  return (data ?? []).filter((level) => {
-    if (seen.has(level.level_name)) return false;
-    seen.add(level.level_name);
-    return true;
-  });
-}
-
-export async function saveUserLevel(userId: string, levelId: string): Promise<void> {
+/** Everyone starts at level 1. A user who already has a level keeps it. */
+export async function ensureDefaultLevel(userId: string): Promise<void> {
   const { error } = await supabase
     .schema("Mockingbird")
     .from("user_levels")
-    .upsert({ user_id: userId, level_id: levelId }, { onConflict: "user_id" });
+    .upsert({ user_id: userId, level_id: levelRowId("1") }, { onConflict: "user_id", ignoreDuplicates: true });
 
   if (error) throw error;
 }

@@ -5,9 +5,11 @@ import { ActivityIndicator, Avatar, Button, Chip, Text, TextInput } from "react-
 import { AppScaffold } from "../components/AppScaffold";
 import { useAppTheme } from "../constants/theme";
 import { useSupabaseAuth } from "../context/SupabaseAuth";
+import { getCurrentLevelName } from "../data/curriculum";
+import { fetchCompletedLessonIds } from "../Supabase/services/activityHistory";
 import { updateDisplayName } from "../Supabase/services/authenticate";
 import { fetchAvatars, fetchUserAvatar, updateUserAvatar, type Avatar as AvatarOption } from "../Supabase/services/avatars";
-import { fetchAvailableLevels, fetchUserLevel, saveUserLevel, type Level } from "../Supabase/services/levels";
+import { fetchUserLevel } from "../Supabase/services/levels";
 
 export default function PreferencesScreen() {
   const router = useRouter();
@@ -17,28 +19,21 @@ export default function PreferencesScreen() {
   // Holds the chosen avatar's `title` (the key stored in Mockingbird.user_avatar).
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [levels, setLevels] = useState<Level[]>([]);
-  const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const [level, setLevel] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     Promise.all([
-      fetchAvailableLevels(),
-      fetchUserLevel(user.id),
       fetchAvatars(),
       fetchUserAvatar(user.id),
+      fetchUserLevel(user.id),
+      fetchCompletedLessonIds(user.id),
     ])
-      .then(([levelData, currentLevel, avatarData, currentAvatar]) => {
-        setLevels(levelData);
+      .then(([avatarData, currentAvatar, levelData, completedLessons]) => {
+        setLevel(getCurrentLevelName(levelData?.level_name, completedLessons));
         setAvatars(avatarData);
-        if (currentLevel) {
-          // Match on level_name so the right chip highlights even if the stored
-          // id points at a different row of the same level.
-          const chip = levelData.find((l) => l.level_name === currentLevel.level_name);
-          setSelectedLevel((chip ?? currentLevel).level_id);
-        }
         if (user.user_metadata?.display_name) setName(user.user_metadata.display_name);
         if (currentAvatar) setSelectedAvatar(currentAvatar);
       })
@@ -49,15 +44,14 @@ export default function PreferencesScreen() {
       .finally(() => setLoading(false));
   }, [user]);
 
-  const canContinue = name.trim().length > 0 && selectedLevel !== null;
+  const canContinue = name.trim().length > 0;
 
   async function handleContinue() {
-    if (!user || !canContinue || !selectedLevel) return;
+    if (!user || !canContinue) return;
 
     setSaving(true);
     try {
       if (selectedAvatar) await updateUserAvatar(user.id, selectedAvatar);
-      await saveUserLevel(user.id, selectedLevel);
       // Last: this updates `user`, which makes other screens reload.
       await updateDisplayName(name.trim());
       router.replace("/profile");
@@ -134,23 +128,12 @@ export default function PreferencesScreen() {
               Your current level
             </Text>
             <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: 6 }}>
-              This is assigned by default.
+              Everyone starts at level 1. Complete lessons to level up.
             </Text>
             {loading ? (
               <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 24 }} />
             ) : (
-              <View style={styles.grid}>
-                {levels.map((level) => (
-                  <Chip
-                    key={level.level_id}
-                    selected={selectedLevel === level.level_id}
-                    showSelectedCheck
-                    onPress={() => setSelectedLevel(level.level_id)}
-                  >
-                    Level {level.level_name}
-                  </Chip>
-                ))}
-              </View>
+              <Chip style={styles.levelChip}>{level ? `Level ${level}` : "—"}</Chip>
             )}
           </View>
         </ScrollView>
@@ -179,7 +162,7 @@ const styles = StyleSheet.create({
   input: { marginTop: 12 },
   avatarGrid: { flexDirection: "row", flexWrap: "wrap", marginTop: 16, gap: 8 },
   avatarOption: { padding: 4, borderRadius: 34, borderWidth: 2 },
-  grid: { flexDirection: "row", flexWrap: "wrap", marginTop: 16, gap: 10 },
+  levelChip: { alignSelf: "flex-start", marginTop: 16 },
   footer: { paddingHorizontal: 24, paddingBottom: 24, paddingTop: 12 },
   continueContent: { paddingVertical: 6 },
 });

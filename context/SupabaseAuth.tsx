@@ -2,6 +2,7 @@ import { createContext, ReactNode, useContext, useEffect, useState } from "react
 import { supabase } from "../Supabase/lib/supabase";
 import { deleteAccount as deleteUserAccount, signIn, signInWithApple, signInWithGoogle, signOut, signUp } from "../Supabase/services/authenticate";
 import { DEFAULT_AVATAR, updateUserAvatar } from "../Supabase/services/avatars";
+import { ensureDefaultLevel } from "../Supabase/services/levels";
 import { ensureDefaultPrefs } from "../Supabase/services/preferences";
 
 export type AuthResult = { ok: boolean; error?: string };
@@ -51,6 +52,7 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     ensureDefaultPrefs(userId).catch((e) => console.error("Failed to set default genre:", e));
+    ensureDefaultLevel(userId).catch((e) => console.error("Failed to set default level:", e));
   }, [userId]);
 
   async function login(email: string, password: string): Promise<AuthResult> {
