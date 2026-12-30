@@ -1,5 +1,5 @@
-import { useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { ActivityIndicator, Button, Text } from "react-native-paper";
 import { AppScaffold } from "./AppScaffold";
@@ -8,8 +8,8 @@ import { useAppTheme } from "../constants/theme";
 import { useSupabaseAuth } from "../context/SupabaseAuth";
 import { SONGS } from "../data/songs";
 import vocab from "../data/vocabulary.json";
-import { logLessonHistory } from "../Supabase/services/lessonHistory";
 import { generateQuestions, Question } from "../Supabase/services/questions";
+import { logSongHistory } from "../Supabase/services/songHistory";
 
 type Mode = "reading" | "writing";
 
@@ -18,7 +18,6 @@ type Mode = "reading" | "writing";
  *  app/lessons/[id].tsx), just fixed to one mode instead of toggling. */
 export function SongPracticeScreen({ songId, mode, title }: { songId: string; mode: Mode; title: string }) {
   const theme = useAppTheme();
-  const router = useRouter();
   const { user } = useSupabaseAuth();
   const song = SONGS.find((s) => s.id === songId);
 
@@ -27,11 +26,10 @@ export function SongPracticeScreen({ songId, mode, title }: { songId: string; mo
   const [error, setError] = useState<string | null>(null);
 
   // All song questions are vocab-word based (no grammar/vocab split like
-  // lesson-topic questions), so the whole session logs as one vocab attempt.
+  // lesson-topic questions), so each set logs as one attempt.
   const [answers, setAnswers] = useState<boolean[]>([]);
   const lastEventTimeRef = useRef(Date.now());
   const vocabTimeMsRef = useRef(0);
-  const loggedRef = useRef(false);
 
   const words = song ? Object.keys((vocab as Record<string, Record<string, string>>)[song.name] ?? {}) : [];
 
@@ -48,16 +46,17 @@ export function SongPracticeScreen({ songId, mode, title }: { songId: string; mo
 
   async function handleGenerate() {
     if (!song) return;
+    saveRef.current();
     setQuestions(null);
+    setAnswers([]);
     setError(null);
     setLoading(true);
     try {
       const result = await generateQuestions(song.name, words, mode);
       setQuestions(result);
-      setAnswers([]);
       vocabTimeMsRef.current = 0;
       lastEventTimeRef.current = Date.now();
-      loggedRef.current = false;
+      savedRef.current = "nothing";
     } catch (e: any) {
       setError(e.message ?? "Could not generate questions.");
     } finally {
@@ -65,19 +64,33 @@ export function SongPracticeScreen({ songId, mode, title }: { songId: string; mo
     }
   }
 
-  async function handleExit() {
-    if (!loggedRef.current && user && song && questions && questions.length > 0 && answers.length > 0) {
-      loggedRef.current = true;
-      const correctCount = answers.filter((a) => a === true).length;
-      const score = Math.round((correctCount / questions.length) * 100);
-      await logLessonHistory(user.id, song.historyId, {
-        vocabTimeSec: Math.round(vocabTimeMsRef.current / 1000),
-        vocabAccuracy: score,
-        totalAccuracy: score,
-      });
-    }
-    router.back();
-  }
+  // Saves the attempt. A finished set is saved at once; an unfinished one when
+  // the learner leaves it or asks for new questions. If they leave, come back
+  // and finish, that is saved too.
+  const savedRef = useRef<"nothing" | "partial" | "complete">("nothing");
+  const saveRef = useRef(() => {});
+  saveRef.current = () => {
+    if (!user || !song || !questions?.length || !answers.some((a) => a !== undefined)) return;
+    // answers is sparse: questions can be answered in any order.
+    const complete = questions.every((_, i) => answers[i] !== undefined);
+    if (savedRef.current === "complete" || (savedRef.current === "partial" && !complete)) return;
+    savedRef.current = complete ? "complete" : "partial";
+
+    const correctCount = answers.filter((a) => a === true).length;
+    void logSongHistory(user.id, song.historyId, {
+      mode,
+      timeSec: Math.round(vocabTimeMsRef.current / 1000),
+      accuracy: Math.round((correctCount / questions.length) * 100),
+    });
+  };
+
+  useEffect(() => {
+    if (questions?.every((_, i) => answers[i] !== undefined)) saveRef.current();
+  }, [answers, questions]);
+
+  // Covers every way of leaving: back arrow, back gesture, footer and menu.
+  useFocusEffect(useCallback(() => () => saveRef.current(), []));
+  useEffect(() => () => saveRef.current(), []);
 
   useEffect(() => {
     if (song && words.length > 0) handleGenerate();
@@ -95,7 +108,7 @@ export function SongPracticeScreen({ songId, mode, title }: { songId: string; mo
   }
 
   return (
-    <AppScaffold title={`${song.displayName ?? song.name} — ${title}`} back onBack={handleExit}>
+    <AppScaffold title={`${song.displayName ?? song.name} — ${title}`} back>
       <ScrollView contentContainerStyle={styles.container}>
         <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant, marginBottom: 20 }}>
           {song.displayName ? song.name : song.artist}

@@ -1,3 +1,5 @@
+import * as Crypto from "expo-crypto";
+import { trackWrite } from "../lib/pendingWrites";
 import { supabase } from "../lib/supabase";
 import { getCurrentDbSessionId } from "./authenticate";
 
@@ -11,18 +13,36 @@ export interface LessonHistoryEntry {
 }
 
 // One row per lesson attempt: how long the learner spent on grammar- vs
-// vocab-tagged questions (Question.category), and
-// how accurately they answered each. lesson_id is
-// VocabLesson.level_id (data/curriculum.ts)
-// or, for song practice, a song's data/songs.ts historyId. Grammar fields
-// are omitted (inserted as null, not 0) for song sessions, which have no
-// grammar/vocab split: a 0 would read as a real failed attempt to the ML
-// feature pipeline (ml/fetch_lesson_history.py), fabricating grammar
-// struggle that was never actually attempted.
-export async function logLessonHistory(userId: string, lessonId: string, entry: LessonHistoryEntry) {
+// vocab-tagged questions (Question.category), and how accurately they answered
+// each. lesson_id references levels.level_id (data/curriculum.ts levelRowId),
+// so a row records the level practised, not the topic within it. Grammar
+// fields are null, not 0, when there was no grammar: a 0 would read as a real
+// failed attempt to the ML feature pipeline (ml/fetch_lesson_history.py).
+// Song practice is not a level: it goes to song_history (songHistory.ts).
+export function logLessonHistory(userId: string, lessonId: string, entry: LessonHistoryEntry) {
+  return trackWrite(insertLessonHistory(userId, lessonId, entry));
+}
+
+// The user_sessions row to link a history row to. A session restored at app
+// launch logs no new sign-in, so this falls back to the learner's latest one.
+export async function resolveSessionId(userId: string): Promise<string | null> {
+  const current = getCurrentDbSessionId();
+  if (current) return current;
+  const { data } = await supabase
+    .from("user_sessions")
+    .select("session_id")
+    .eq("user_id", userId)
+    .order("sign_in", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data?.session_id ?? null;
+}
+
+async function insertLessonHistory(userId: string, lessonId: string, entry: LessonHistoryEntry) {
   const { error } = await supabase.from("lesson_history").insert({
+    id: Crypto.randomUUID(),
     user_id: userId,
-    session_id: getCurrentDbSessionId(),
+    session_id: await resolveSessionId(userId),
     lesson_id: lessonId,
     grammar_time: entry.grammarTimeSec ?? null,
     vocab_time: entry.vocabTimeSec,
