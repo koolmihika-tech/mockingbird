@@ -21,7 +21,9 @@ export const NAV_ITEMS: NavItem[] = [
 /** Secondary destinations shown below the primary ones in the drawer. */
 export const DRAWER_EXTRA_ITEMS: { label: string; route: string; icon: Icon }[] = [
   { label: "Progress", route: "/progress", icon: "chart-line" },
-  { label: "Resources", route: "/resources", icon: "book-open-page-variant" },
+  { label: "Privacy", route: "/privacy", icon: "shield-account-outline" },
+  { label: "About Us", route: "/about", icon: "information-outline" },
+  { label: "Credits", route: "/credits", icon: "copyright" },
 ];
 
 export function isRouteActive(pathname: string, route: string): boolean {
