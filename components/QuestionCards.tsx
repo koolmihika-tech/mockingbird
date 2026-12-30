@@ -3,8 +3,9 @@ import { useState } from "react";
 import { StyleSheet, View, type StyleProp, type TextStyle } from "react-native";
 import { ActivityIndicator, Button, Card, Text, TextInput } from "react-native-paper";
 import { useAppTheme } from "../constants/theme";
+import { useAiConsent } from "../context/AiConsent";
 import { Question } from "../Supabase/services/questions";
-import { gradeWriting, type WritingGrade, type WritingLevel } from "../Supabase/services/writingGrade";
+import { gradeWriting, ruleCheck, type WritingGrade, type WritingLevel } from "../Supabase/services/writingGrade";
 
 // The rule behind the answer, shown once the learner has answered so every
 // question teaches as well as tests. Renders nothing if the question has none.
@@ -249,6 +250,8 @@ export function ShortAnswerCard({
   const [grading, setGrading] = useState(false);
   const [grade, setGrade] = useState<WritingGrade | null>(null);
   const [gradeError, setGradeError] = useState<string | null>(null);
+  const [aiDeclined, setAiDeclined] = useState(false);
+  const { requestConsent } = useAiConsent();
 
   async function runGrade() {
     setGrading(true);
@@ -264,12 +267,24 @@ export function ShortAnswerCard({
     }
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
+    // Only sentences that pass the on-device rules are sent to Gemini, so only
+    // those need permission.
+    if (!ruleCheck(question, value.trim())) {
+      const consent = await requestConsent("writing");
+      if (consent === "cancelled") return;
+      if (consent === "denied") {
+        setSubmitted(true);
+        setAiDeclined(true);
+        skipCheck();
+        return;
+      }
+    }
     setSubmitted(true);
     void runGrade();
   }
 
-  // Grading service unavailable: let the learner move on without a penalty.
+  // Grading service unavailable, or AI feedback turned off: let the learner move on without a penalty.
   function skipCheck() {
     setGradeError(null);
     setGrade(null);
@@ -338,6 +353,11 @@ export function ShortAnswerCard({
           </View>
         ) : (
           <View style={styles.feedbackBlock}>
+            {aiDeclined && (
+              <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant }}>
+                AI feedback is off, so your sentence wasn&apos;t checked. You can turn it on from the Privacy page.
+              </Text>
+            )}
             {grade && verdict && (
               <>
                 <View style={[styles.verdictBadge, { backgroundColor: verdictBg }]}>

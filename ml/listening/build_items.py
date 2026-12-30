@@ -177,7 +177,9 @@ def fetch_lines(song: dict) -> list[str]:
         return json.loads(cache.read_text(encoding="utf-8"))
     qs = urllib.parse.urlencode({"track_name": song["name"], "artist_name": song["artist"]})
     try:
-        with urllib.request.urlopen(f"https://lrclib.net/api/get?{qs}", timeout=20) as r:
+        # lrclib requires clients to identify themselves (see api/lrclib.ts).
+        req = urllib.request.Request(f"https://lrclib.net/api/get?{qs}", headers={"User-Agent": "Mockingbird build_items.py v1"})
+        with urllib.request.urlopen(req, timeout=20) as r:
             data = json.load(r)
     except Exception as e:  # noqa: BLE001 - no lyrics just means no phrases
         print(f"  ! no lyrics for {song['name']}: {e}")

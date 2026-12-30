@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import { supabase } from "../Supabase/lib/supabase";
-import { deleteAccount as deleteUserAccount, signIn, signInWithGoogle, signOut, signUp } from "../Supabase/services/authenticate";
+import { deleteAccount as deleteUserAccount, signIn, signInWithApple, signInWithGoogle, signOut, signUp } from "../Supabase/services/authenticate";
 import { DEFAULT_AVATAR, updateUserAvatar } from "../Supabase/services/avatars";
 import { ensureDefaultPrefs } from "../Supabase/services/preferences";
 
@@ -11,6 +11,7 @@ interface SupabaseAuthContextType {
   login: (email: string, password: string) => Promise<AuthResult>;
   signup: (email: string, password: string, displayName?: string) => Promise<AuthResult>;
   loginWithGoogle: () => Promise<AuthResult>;
+  loginWithApple: () => Promise<AuthResult>;
   logout: () => Promise<void>;
   deleteAccount: () => Promise<AuthResult>;
   isLoading: boolean;
@@ -22,6 +23,7 @@ const SupabaseAuthContext = createContext<SupabaseAuthContextType>({
   login: async () => ({ ok: false }),
   signup: async () => ({ ok: false }),
   loginWithGoogle: async () => ({ ok: false }),
+  loginWithApple: async () => ({ ok: false }),
   logout: async () => {},
   deleteAccount: async () => ({ ok: false }),
   isLoading: false,
@@ -106,14 +108,32 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  // A closed Apple sheet comes back as not ok with no error.
+  async function loginWithApple(): Promise<AuthResult> {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const data = await signInWithApple();
+      if (data) setUser(data.user);
+      return { ok: !!data };
+    } catch (e: any) {
+      const message = e.message ?? "Apple sign in failed";
+      setError(message);
+      return { ok: false, error: message };
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   async function logout() {
     await signOut();
     setUser(null);
   }
 
+  // Backing out at the Apple sheet comes back as not ok with no error.
   async function deleteAccount(): Promise<AuthResult> {
     try {
-      await deleteUserAccount();
+      if (!(await deleteUserAccount())) return { ok: false };
       setUser(null);
       return { ok: true };
     } catch (e: any) {
@@ -123,7 +143,7 @@ export function SupabaseAuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SupabaseAuthContext.Provider value={{ user, login, signup, loginWithGoogle, logout, deleteAccount, isLoading, error }}>
+    <SupabaseAuthContext.Provider value={{ user, login, signup, loginWithGoogle, loginWithApple, logout, deleteAccount, isLoading, error }}>
       {children}
     </SupabaseAuthContext.Provider>
   );

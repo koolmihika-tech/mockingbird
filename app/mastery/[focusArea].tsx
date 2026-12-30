@@ -1,5 +1,5 @@
-import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Text } from "react-native-paper";
 import { AppScaffold } from "../../components/AppScaffold";
@@ -15,7 +15,8 @@ export default function MasteryDetailScreen() {
   const [detail, setDetail] = useState<TopicMasteryDetail | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  // Reloaded on focus so a lesson done since the last visit shows.
+  useFocusEffect(useCallback(() => {
     if (!user || !focusArea) {
       setDetail(null);
       setLoading(false);
@@ -24,7 +25,7 @@ export default function MasteryDetailScreen() {
     fetchTopicMasteryDetail(user.id, focusArea)
       .then(setDetail)
       .finally(() => setLoading(false));
-  }, [user, focusArea]);
+  }, [user, focusArea]));
 
   return (
     <AppScaffold title={focusArea ?? "Mastery"} back>

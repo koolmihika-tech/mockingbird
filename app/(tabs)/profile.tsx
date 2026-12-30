@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Platform, ScrollView, StyleSheet, View } from "react-native";
 import { ActivityIndicator, Appbar, Avatar, Button, Card, Dialog, Portal, ProgressBar, Surface, Text } from "react-native-paper";
 import { AppScaffold } from "../../components/AppScaffold";
 import { MasteryDial } from "../../components/MasteryDial";
@@ -38,7 +38,7 @@ export default function ProfileScreen() {
     const result = await deleteAccount();
     setDeleting(false);
     if (result.ok) closeDeleteDialog();
-    else setDeleteError(result.error ?? "Could not delete your account");
+    else setDeleteError(result.error ?? null);
   }
 
   // Reloaded on focus so changes made in preferences show on return.
@@ -148,6 +148,9 @@ export default function ProfileScreen() {
             </Surface>
           )}
 
+          <Button mode="text" icon="shield-account-outline" onPress={() => router.push("/privacy" as any)} style={styles.privacyBtn}>
+            Privacy
+          </Button>
           {user && (
             <Button mode="outlined" icon="logout" onPress={logout} style={styles.logoutBtn}>
               Log out
@@ -174,6 +177,11 @@ export default function ProfileScreen() {
             <Text variant="bodyMedium">
               This permanently deletes your account, including your history, progress and badges. It cannot be undone.
             </Text>
+            {user?.app_metadata?.providers?.includes("apple") && Platform.OS === "ios" && (
+              <Text variant="bodyMedium" style={{ marginTop: 12 }}>
+                Apple will ask you to sign in once more so we can disconnect your Apple account.
+              </Text>
+            )}
             {deleteError && (
               <Text variant="bodyMedium" style={{ color: theme.colors.error, marginTop: 12 }}>
                 {deleteError}
@@ -205,6 +213,7 @@ const styles = StyleSheet.create({
   sectionLabel: { marginTop: 28, marginBottom: 12 },
   masteryWrap: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 16 },
   emptyCard: { borderRadius: 16, padding: 16 },
-  logoutBtn: { marginTop: 32 },
+  privacyBtn: { marginTop: 32 },
+  logoutBtn: { marginTop: 8 },
   deleteBtn: { marginTop: 8 },
 });

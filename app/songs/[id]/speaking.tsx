@@ -7,6 +7,7 @@ import { getSongLyrics, parseSyncedLyrics } from "../../../api/lrclib";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { PronunciationResult } from "../../../components/PronunciationResult";
 import { useAppTheme, type AppTheme } from "../../../constants/theme";
+import { useAiConsent } from "../../../context/AiConsent";
 import { SONGS } from "../../../data/songs";
 import { useSpeakLine } from "../../../hooks/useSpeakLine";
 import { useVoiceRecorder } from "../../../hooks/useVoiceRecorder";
@@ -53,8 +54,12 @@ export default function SongSpeakingScreen() {
     setTranscribeError(null);
   }, [recordingUri]);
 
+  const { requestConsent } = useAiConsent();
+
   const checkAccuracy = useCallback(async () => {
     if (!lyric) return;
+    // The recording leaves the device only once they've agreed to it.
+    if ((await requestConsent("voice", true)) !== "granted") return;
     setTranscribing(true);
     setTranscribeError(null);
     setAssessment(null);
@@ -67,7 +72,7 @@ export default function SongSpeakingScreen() {
     } finally {
       setTranscribing(false);
     }
-  }, [lyric, getRecordingBase64]);
+  }, [lyric, getRecordingBase64, requestConsent]);
 
   // Reference audio: the lyric line read aloud by a Spanish (Mexico) TTS voice.
   const { speak, stop: stopSpeech, speaking, hasVoice, voicesLoaded } = useSpeakLine();
@@ -337,7 +342,7 @@ export default function SongSpeakingScreen() {
               ? Platform.OS === "web"
                 ? "Mockingbird can't use your microphone. Allow microphone access for this site in your browser's settings, then try again."
                 : "Mockingbird can't use your microphone. Turn on microphone access for Mockingbird in Settings to record yourself."
-              : "Mockingbird uses your microphone to record you saying lyric lines so you can play them back. Recordings stay on your device."}
+              : "Mockingbird uses your microphone to record you saying lyric lines so you can play them back. A recording leaves your device only if you choose to check its accuracy."}
           </Text>
           {permission === "blocked" ? (
             Platform.OS !== "web" && (

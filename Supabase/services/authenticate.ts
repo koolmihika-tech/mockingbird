@@ -1,3 +1,4 @@
+import * as AppleAuthentication from "expo-apple-authentication";
 import * as AuthSession from "expo-auth-session";
 import { getQueryParams } from "expo-auth-session/build/QueryParams";
 import * as Crypto from "expo-crypto";
@@ -157,6 +158,53 @@ export async function signInWithGoogle() {
   return sessionData;
 }
 
+//Signing in / up with Apple, through the native iOS sheet. Returns null if the
+//user closes it. Supabase needs the bundle ID listed under Auth > Providers >
+//Apple > Client IDs.
+export async function signInWithApple() {
+  // Apple signs the hash into its token and Supabase checks it against the raw
+  // value, so a stolen token can't be replayed.
+  const rawNonce = Crypto.randomUUID();
+  const nonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
+
+  let credential: AppleAuthentication.AppleAuthenticationCredential;
+  try {
+    credential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+      nonce,
+    });
+  } catch (e: any) {
+    if (e?.code === "ERR_REQUEST_CANCELED") return null;
+    throw e;
+  }
+  if (!credential.identityToken) throw new Error("Apple didn't return a sign-in token.");
+
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: "apple",
+    token: credential.identityToken,
+    nonce: rawNonce,
+  });
+  if (error) throw error;
+
+  // Apple shares the name only the first time, so save it now or lose it.
+  let user = data.user;
+  const name = [credential.fullName?.givenName, credential.fullName?.familyName].filter(Boolean).join(" ");
+  if (name && !user.user_metadata?.display_name) {
+    try {
+      user = (await updateDisplayName(name)).user;
+    } catch (e) {
+      console.error("Failed to save the name from Apple:", e);
+    }
+  }
+
+  await logSessionStart(user.id);
+  await checkAndAwardBadges(user.id);
+  return { user };
+}
+
 //Signing out
 export async function signOut() {
     await logSessionEnd();
@@ -164,9 +212,34 @@ export async function signOut() {
     return { error };
 }
 
+//Asks Apple to revoke this app's access, as Apple requires on account deletion.
+//Revoking needs a fresh authorization code, so the Apple sheet opens again.
+async function revokeAppleAccess(): Promise<"revoked" | "cancelled" | "failed"> {
+  try {
+    // Someone can also be signed in to this account on Android or the web.
+    if (!(await AppleAuthentication.isAvailableAsync())) return "failed";
+    const { authorizationCode } = await AppleAuthentication.signInAsync();
+    if (!authorizationCode) return "failed";
+    const { error } = await supabase.functions.invoke("revoke-apple-token", { body: { authorizationCode } });
+    if (error) throw error;
+    return "revoked";
+  } catch (e: any) {
+    if (e?.code === "ERR_REQUEST_CANCELED") return "cancelled";
+    console.error("Failed to revoke Apple access:", e);
+    return "failed";
+  }
+}
+
 //Permanently deletes the signed-in account and its data, then signs out. Needs
-//Supabase/migrations/20261229_delete_account.sql. Throws if nothing was deleted.
-export async function deleteAccount() {
+//Supabase/migrations/20261229_delete_account.sql. Throws if nothing was deleted,
+//and returns false if the user backed out at the Apple sheet.
+export async function deleteAccount(): Promise<boolean> {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const usesApple = !!sessionData.session?.user.app_metadata?.providers?.includes("apple");
+  // Must come first: the function only accepts a user who still exists.
+  const apple = usesApple ? await revokeAppleAccess() : null;
+  if (apple === "cancelled") return false;
+
   const { error } = await supabase.rpc("delete_own_account");
   if (error) throw error;
 
@@ -175,6 +248,16 @@ export async function deleteAccount() {
   currentDbSessionId = null;
   // Local scope: the server-side sessions went with the account.
   await supabase.auth.signOut({ scope: "local" });
+
+  // A problem at Apple's end shouldn't stop someone deleting their account, but
+  // they can finish the job themselves.
+  if (apple === "failed") {
+    Alert.alert(
+      "Account Deleted",
+      "Your account is gone, but we couldn't disconnect it from Apple. To do that, open Settings on your iPhone, tap your name, then Sign in with Apple, and remove Mockingbird."
+    );
+  }
+  return true;
 }
 
 //Setting the user's display name

@@ -1,6 +1,16 @@
+import Constants from "expo-constants";
+import { Platform } from "react-native";
+
 // lrclib.net — free, no API key required
 // Provides plain lyrics and synced (timestamped) lyrics
 const BASE_URL = "https://lrclib.net/api";
+
+// lrclib requires every client to identify itself with its name, version and a
+// homepage or email (https://lrclib.net/docs).
+const CONTACT = ""; // a public homepage or email address
+const CLIENT = `Mockingbird v${Constants.expoConfig?.version ?? "1"}${CONTACT && ` (${CONTACT})`}`;
+// Browsers don't reliably let a page set User-Agent, so web uses lrclib's alternative.
+const HEADERS = { [Platform.OS === "web" ? "Lrclib-Client" : "User-Agent"]: CLIENT };
 
 export interface LrclibTrack {
   id: number;
@@ -18,7 +28,7 @@ export async function searchLyrics(
   artistName: string
 ): Promise<LrclibTrack[]> {
   const params = new URLSearchParams({ track_name: trackName, artist_name: artistName });
-  const res = await fetch(`${BASE_URL}/search?${params}`);
+  const res = await fetch(`${BASE_URL}/search?${params}`, { headers: HEADERS });
 
   if (!res.ok) throw new Error(`lrclib error: ${res.status}`);
 
@@ -37,7 +47,7 @@ export async function getLyrics(
   if (albumName) params.set("album_name", albumName);
   if (duration) params.set("duration", String(duration));
 
-  const res = await fetch(`${BASE_URL}/get?${params}`);
+  const res = await fetch(`${BASE_URL}/get?${params}`, { headers: HEADERS });
 
   if (res.status === 404) return null; // no match found
   if (!res.ok) throw new Error(`lrclib error: ${res.status}`);
@@ -63,7 +73,7 @@ export function parseSyncedLyrics(lrc: string): { time: number; text: string }[]
 /** A song's pinned lyrics record, or a name match if it has none. */
 export async function getSongLyrics(song: { name: string; artist: string; lyricsId?: number }): Promise<LrclibTrack | null> {
   if (song.lyricsId) {
-    const res = await fetch(`${BASE_URL}/get/${song.lyricsId}`);
+    const res = await fetch(`${BASE_URL}/get/${song.lyricsId}`, { headers: HEADERS });
     if (res.ok) return (await res.json()) as LrclibTrack;
   }
   return getLyrics(song.name, song.artist);

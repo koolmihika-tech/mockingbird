@@ -1,12 +1,12 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useRef, useState } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { Button, Text } from "react-native-paper";
 import { AppScaffold } from "../../../components/AppScaffold";
 import { QuestionCard } from "../../../components/QuestionCards";
 import { useAppTheme } from "../../../constants/theme";
 import { useSupabaseAuth } from "../../../context/SupabaseAuth";
-import { getLesson } from "../../../data/curriculum";
+import { getLesson, levelRowId } from "../../../data/curriculum";
 import { getGrammarFocus } from "../../../data/grammar";
 import { buildLessonQuestions } from "../../../data/vocab/lessons";
 import { logActivity } from "../../../Supabase/services/activityHistory";
@@ -42,25 +42,49 @@ export default function TopicPracticeScreen() {
     });
   }
 
-  async function handleExit() {
+  // Saves the attempt. A finished lesson is saved at once; an unfinished one
+  // when the learner leaves it, however they leave (back arrow, back gesture,
+  // footer or menu). If they come back and finish, that is saved too.
+  const savedRef = useRef<"nothing" | "partial" | "complete">("nothing");
+  const saveRef = useRef(() => {});
+  saveRef.current = () => {
     // Just looking (e.g. on the way to the flashcards) isn't an attempt.
-    if (user && lesson && answers.some((a) => a !== null)) {
-      const accuracyOf = (category?: "grammar" | "vocab") => {
-        const results = answers.filter((_, i) => !category || questions[i].category === category);
-        return Math.round((results.filter((a) => a === true).length / results.length) * 100);
+    if (!user || !lesson || !answers.some((a) => a !== null)) return;
+    const complete = answers.every((a) => a !== null);
+    if (savedRef.current === "complete" || (savedRef.current === "partial" && !complete)) return;
+    savedRef.current = complete ? "complete" : "partial";
+
+    const accuracyOf = (category?: "grammar" | "vocab") => {
+      const results = answers.filter((_, i) => !category || questions[i].category === category);
+      return Math.round((results.filter((a) => a === true).length / results.length) * 100);
+    };
+    const score = accuracyOf();
+    const has = (category: "grammar" | "vocab") => questions.some((q) => q.category === category);
+    void logActivity(user.id, "lesson", lesson.lessonId, score);
+    void logLessonHistory(user.id, levelRowId(lesson.level_name), {
+      grammarTimeSec: Math.round(timeMsRef.current.grammar / 1000),
+      vocabTimeSec: Math.round(timeMsRef.current.vocab / 1000),
+      grammarAccuracy: has("grammar") ? accuracyOf("grammar") : null,
+      vocabAccuracy: has("vocab") ? accuracyOf("vocab") : 0,
+      totalAccuracy: score,
+    });
+  };
+
+  useEffect(() => {
+    if (answers.every((a) => a !== null)) saveRef.current();
+  }, [answers]);
+
+  // Opening the flashcards is a detour, not leaving the lesson.
+  const studyingRef = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      studyingRef.current = false;
+      return () => {
+        if (!studyingRef.current) saveRef.current();
       };
-      const score = accuracyOf();
-      await logActivity(user.id, "lesson", lesson.lessonId, score);
-      await logLessonHistory(user.id, lesson.level_id, {
-        grammarTimeSec: Math.round(timeMsRef.current.grammar / 1000),
-        vocabTimeSec: Math.round(timeMsRef.current.vocab / 1000),
-        grammarAccuracy: accuracyOf("grammar"),
-        vocabAccuracy: accuracyOf("vocab"),
-        totalAccuracy: score,
-      });
-    }
-    router.back();
-  }
+    }, [])
+  );
+  useEffect(() => () => saveRef.current(), []);
 
   if (!lesson) {
     return (
@@ -73,7 +97,7 @@ export default function TopicPracticeScreen() {
   }
 
   return (
-    <AppScaffold title={lesson.topics} back onBack={handleExit}>
+    <AppScaffold title={lesson.topics} back>
       <ScrollView contentContainerStyle={styles.container}>
         <Text variant="bodyMedium" style={{ color: theme.colors.onSurfaceVariant }}>
           Level {lesson.level_name} · {questions.length} questions
@@ -85,7 +109,10 @@ export default function TopicPracticeScreen() {
           mode="text"
           icon="cards-outline"
           compact
-          onPress={() => router.push(`/levels/${lesson.level_name}/decks/${lesson.topic}` as any)}
+          onPress={() => {
+            studyingRef.current = true;
+            router.push(`/levels/${lesson.level_name}/decks/${lesson.topic}` as any);
+          }}
           style={styles.studyBtn}
         >
           Study the flashcards

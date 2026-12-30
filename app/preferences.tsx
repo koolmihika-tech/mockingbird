@@ -134,7 +134,7 @@ export default function PreferencesScreen() {
               Your current level
             </Text>
             <Text variant="bodySmall" style={{ color: theme.colors.onSurfaceVariant, marginTop: 6 }}>
-              More levels are coming soon.
+              This is assigned by default.
             </Text>
             {loading ? (
               <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 24 }} />

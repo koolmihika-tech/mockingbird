@@ -1,9 +1,19 @@
+import { pendingWritesSettled, trackWrite } from "../lib/pendingWrites";
 import { supabase } from "../lib/supabase";
 import { getCurrentDbSessionId } from "./authenticate";
 
 export type ActivityType = "song played" | "lesson";
 
-export async function logActivity(
+export function logActivity(
+  userId: string,
+  activityType: ActivityType,
+  activityId: string,
+  score?: number
+) {
+  return trackWrite(insertActivity(userId, activityType, activityId, score));
+}
+
+async function insertActivity(
   userId: string,
   activityType: ActivityType,
   activityId: string,
@@ -49,6 +59,7 @@ export const PASSING_SCORE = 70;
 // lessons path. Every attempt is still logged; only attempts scoring at
 // least PASSING_SCORE count as complete, and one passing attempt is enough.
 export async function fetchCompletedLessonIds(userId: string): Promise<Set<string>> {
+  await pendingWritesSettled();
   const { data, error } = await supabase
     .from("user_activity_history")
     .select("activity_id")

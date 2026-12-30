@@ -1,9 +1,10 @@
-import { CURRICULUM, VOCAB_LESSONS } from "../../data/curriculum";
+import { CURRICULUM, levelRowId, VOCAB_LESSONS } from "../../data/curriculum";
+import { pendingWritesSettled } from "../lib/pendingWrites";
 import { supabase } from "../lib/supabase";
 
 export interface TopicMastery {
   focusArea: string;
-  accuracy: number | null; // 0-100 average of lesson_history.total_accuracy, or null if never attempted
+  accuracy: number | null; // 0-100 average score, or null if never attempted
   attempts: number;
 }
 
@@ -22,9 +23,28 @@ export interface TopicMasteryDetail {
 
 type AccuracySum = { total: number; count: number };
 
-// lesson_history.total_accuracy summed per lesson_id (== VocabLesson.level_id), for one user.
-async function fetchAccuracyByLevelId(userId: string): Promise<Map<string, AccuracySum>> {
-  const { data: history, error } = await supabase
+type ScoreRow = { key: unknown; score: number | null };
+
+function sumByKey(rows: ScoreRow[]): Map<string, AccuracySum> {
+  const sums = new Map<string, AccuracySum>();
+  for (const { key, score } of rows) {
+    if (score == null) continue;
+    const entry = sums.get(String(key)) ?? { total: 0, count: 0 };
+    entry.total += score;
+    entry.count += 1;
+    sums.set(String(key), entry);
+  }
+  return sums;
+}
+
+function toAccuracy(entry: AccuracySum | undefined) {
+  return { accuracy: entry ? Math.round(entry.total / entry.count) : null, attempts: entry?.count ?? 0 };
+}
+
+// lesson_history.total_accuracy per level (lesson_id == levels.level_id), for one user.
+async function fetchAccuracyByLevelRow(userId: string): Promise<Map<string, AccuracySum>> {
+  await pendingWritesSettled();
+  const { data, error } = await supabase
     .from("lesson_history")
     .select("lesson_id, total_accuracy")
     .eq("user_id", userId);
@@ -33,73 +53,53 @@ async function fetchAccuracyByLevelId(userId: string): Promise<Map<string, Accur
     console.error("Failed to fetch lesson history for mastery:", error.message);
   }
 
-  const sums = new Map<string, AccuracySum>();
-  for (const row of history ?? []) {
-    if (row.total_accuracy == null) continue;
-    const entry = sums.get(row.lesson_id) ?? { total: 0, count: 0 };
-    entry.total += row.total_accuracy;
-    entry.count += 1;
-    sums.set(row.lesson_id, entry);
+  return sumByKey((data ?? []).map((row) => ({ key: row.lesson_id, score: row.total_accuracy })));
+}
+
+// lesson_history only records the level, so scores per topic come from
+// user_activity_history, whose activity_id is VocabLesson.lessonId.
+async function fetchAccuracyByLessonId(userId: string): Promise<Map<string, AccuracySum>> {
+  await pendingWritesSettled();
+  const { data, error } = await supabase
+    .from("user_activity_history")
+    .select("activity_id, score")
+    .eq("user_id", userId)
+    .eq("activity_type", "lesson");
+
+  if (error) {
+    console.error("Failed to fetch lesson scores for mastery:", error.message);
   }
-  return sums;
+
+  return sumByKey((data ?? []).map((row) => ({ key: row.activity_id, score: row.score })));
 }
 
 // One entry per level title in data/curriculum.ts, in level progression order — including
-// topics the user hasn't attempted yet (accuracy: null) — so the profile
-// page can show a mastery dial for every topic.
+// levels the user hasn't attempted yet (accuracy: null) — so the profile
+// page can show a mastery dial for every one.
 export async function fetchTopicMastery(userId: string): Promise<TopicMastery[]> {
-  const sumsByLevelId = await fetchAccuracyByLevelId(userId);
-
-  const sumsByFocusArea = new Map<string, AccuracySum>();
-  for (const t of VOCAB_LESSONS) {
-    const levelSum = sumsByLevelId.get(t.level_id);
-    if (!t.focus_area || !levelSum) continue;
-    const entry = sumsByFocusArea.get(t.focus_area) ?? { total: 0, count: 0 };
-    entry.total += levelSum.total;
-    entry.count += levelSum.count;
-    sumsByFocusArea.set(t.focus_area, entry);
-  }
-
-  return CURRICULUM.map(({ focusArea }) => {
-    const entry = sumsByFocusArea.get(focusArea);
-    return {
-      focusArea,
-      accuracy: entry ? Math.round(entry.total / entry.count) : null,
-      attempts: entry?.count ?? 0,
-    };
-  });
+  const sums = await fetchAccuracyByLevelRow(userId);
+  return CURRICULUM.map(({ focusArea, levelName }) => ({
+    focusArea,
+    ...toAccuracy(sums.get(levelRowId(levelName))),
+  }));
 }
 
-// Drill-down for the "View details" page: the cumulative accuracy across a
-// whole focus area, plus one entry per vocab topic within it.
+// Drill-down for the "View details" page: the level's cumulative accuracy,
+// plus one entry per vocab topic within it.
 export async function fetchTopicMasteryDetail(userId: string, focusArea: string): Promise<TopicMasteryDetail> {
-  const sumsByLevelId = await fetchAccuracyByLevelId(userId);
-
-  const areaTopics = VOCAB_LESSONS.filter((t) => t.focus_area === focusArea);
-
-  let overallTotal = 0;
-  let overallCount = 0;
-  const subtopics: SubtopicMastery[] = areaTopics.map((t) => {
-    const entry = sumsByLevelId.get(t.level_id);
-    if (entry) {
-      overallTotal += entry.total;
-      overallCount += entry.count;
-    }
-    return {
-      levelId: t.level_id,
-      topic: t.topics,
-      accuracy: entry ? Math.round(entry.total / entry.count) : null,
-      attempts: entry?.count ?? 0,
-    };
-  });
+  const [levelSums, lessonSums] = await Promise.all([
+    fetchAccuracyByLevelRow(userId),
+    fetchAccuracyByLessonId(userId),
+  ]);
+  const level = CURRICULUM.find((l) => l.focusArea === focusArea);
 
   return {
     focusArea,
-    overall: {
-      focusArea,
-      accuracy: overallCount > 0 ? Math.round(overallTotal / overallCount) : null,
-      attempts: overallCount,
-    },
-    subtopics,
+    overall: { focusArea, ...toAccuracy(level && levelSums.get(levelRowId(level.levelName))) },
+    subtopics: VOCAB_LESSONS.filter((t) => t.focus_area === focusArea).map((t) => ({
+      levelId: t.level_id,
+      topic: t.topics,
+      ...toAccuracy(lessonSums.get(t.lessonId)),
+    })),
   };
 }

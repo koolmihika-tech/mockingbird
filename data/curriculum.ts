@@ -76,8 +76,15 @@ export const CURRICULUM: CurriculumLevel[] = [
   { levelName: "16", grade: "C1", focusArea: "Abstract Thought", topics: PEOPLE_AND_IDEAS },
 ];
 
-/** lesson_history.lesson_id is a uuid, so vocab lessons use fixed ones made of
- *  this prefix and their lesson id. */
+/** The "Mockingbird".levels row for a level, which lesson_history.lesson_id
+ *  references. The ids are those inserted by
+ *  Supabase/migrations/20261229_levels_curriculum.sql. */
+export function levelRowId(levelName: string): string {
+  return "5e550001-0000-4000-8000-" + levelName.padStart(12, "0");
+}
+
+/** An id for each vocab lesson, used to route to it (it is not a database
+ *  row), made of this prefix and the lesson id. */
 const VOCAB_LESSON_ID_PREFIX = "5e550000-0000-4000-8000-";
 
 /** One lesson: a vocab topic at one CEFR grade. */

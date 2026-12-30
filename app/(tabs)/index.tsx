@@ -1,4 +1,5 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import * as AppleAuthentication from "expo-apple-authentication";
 import { useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
@@ -15,7 +16,7 @@ import { getLoginStreak } from "../../Supabase/services/streak";
 export default function Home() {
   const router = useRouter();
   const theme = useAppTheme();
-  const { user, login, signup, loginWithGoogle, logout, isLoading } = useSupabaseAuth();
+  const { user, login, signup, loginWithGoogle, loginWithApple, logout, isLoading } = useSupabaseAuth();
   const { currentLevelName } = useLevelProgress();
   // The auth modal has two tabs — "login" and "signup" — the user picks up front.
   // `notice` carries the in-modal message (errors, or a nudge to the other tab).
@@ -42,6 +43,14 @@ export default function Home() {
       .then(setStartedIds)
       .catch(() => setStartedIds(new Set()));
   }, [user]);
+
+  // iOS only; false everywhere else, which hides the button.
+  const [appleAvailable, setAppleAvailable] = useState(false);
+  useEffect(() => {
+    AppleAuthentication.isAvailableAsync()
+      .then(setAppleAvailable)
+      .catch(() => setAppleAvailable(false));
+  }, []);
 
   function openModal() {
     setEmail("");
@@ -93,6 +102,14 @@ export default function Home() {
     setNotice(null);
     const res = await loginWithGoogle();
     if (res.ok) closeModal();
+  }
+
+  async function handleApple() {
+    if (isLoading) return;
+    setNotice(null);
+    const res = await loginWithApple();
+    if (res.ok) closeModal();
+    else if (res.error) setNotice(res.error);
   }
 
   const displayName = user?.user_metadata?.display_name ?? null;
@@ -316,6 +333,25 @@ export default function Home() {
               </Text>
               <View style={[styles.dividerLine, { backgroundColor: theme.colors.outlineVariant }]} />
             </View>
+            {appleAvailable && (
+              <AppleAuthentication.AppleAuthenticationButton
+                // Remounted per tab: the native button's label is fixed once created.
+                key={`${mode}-${theme.dark}`}
+                buttonType={
+                  mode === "signup"
+                    ? AppleAuthentication.AppleAuthenticationButtonType.SIGN_UP
+                    : AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN
+                }
+                buttonStyle={
+                  theme.dark
+                    ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                    : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
+                }
+                cornerRadius={20}
+                style={styles.appleBtn}
+                onPress={handleApple}
+              />
+            )}
             <Button
               mode="outlined"
               icon="google"
@@ -327,6 +363,16 @@ export default function Home() {
             </Button>
             <Button mode="text" onPress={closeModal}>
               Cancel
+            </Button>
+            <Button
+              mode="text"
+              compact
+              onPress={() => {
+                closeModal();
+                router.push("/privacy" as any);
+              }}
+            >
+              Privacy policy
             </Button>
           </KeyboardAvoidingView>
         </Modal>
@@ -377,6 +423,7 @@ const styles = StyleSheet.create({
   tab: { flex: 1, paddingVertical: 10, borderBottomWidth: 2 },
   input: { marginBottom: 12 },
   modalBtn: { marginBottom: 10 },
+  appleBtn: { width: "100%", height: 44, marginBottom: 10 },
   dividerRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
   dividerLine: { flex: 1, height: StyleSheet.hairlineWidth },
 });
