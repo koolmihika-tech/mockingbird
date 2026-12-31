@@ -7,13 +7,13 @@ const BASE_URL = "https://lrclib.net/api";
 
 // lrclib requires every client to identify itself with its name, version and a
 // homepage or email (https://lrclib.net/docs).
-const CONTACT = ""; // a public homepage or email address
+const CONTACT = "mihikag03@gmail.com"; 
 const CLIENT = `Mockingbird v${Constants.expoConfig?.version ?? "1"}${CONTACT && ` (${CONTACT})`}`;
 // The "App ID" of a client-side application from https://lrclib.net/developers.
 // It is public, so it can live here. Never put an lrclib API key in the app: that
 // is a secret for servers. lrclib rejects wrong IDs with a 401, so leave this
 // empty rather than guess.
-const APP_ID: string = "Vt0I2bVWWsjoiXjzQUZ53-TaxndEu63fjYektA4IdW8";
+const APP_ID: string = "WK72NOBa-oiO3TWa9Hgr8myhmNR6_UZ6yc12ovsUAkI";
 // Browsers don't reliably let a page set User-Agent, so web uses lrclib's alternative.
 const HEADERS: Record<string, string> = {
   [Platform.OS === "web" ? "Lrclib-Client" : "User-Agent"]: CLIENT,

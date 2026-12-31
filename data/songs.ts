@@ -17,6 +17,11 @@ export interface Song {
   /** Pinned lrclib record, meant to be timed to videoIds[0]; matching by name
    *  alone can return a version timed to a different recording. */
   lyricsId?: number;
+  /** Seconds added to every lyric timestamp, for a video with an intro before
+   *  the point where the lyrics record starts. */
+  lyricsOffset?: number;
+  /** Misspellings in the lyrics record, and what to show instead. */
+  lyricsFixes?: Record<string, string>;
   videoQueries: string[];
   videoIds: string[];
   // Kept in the data (with its vocabulary, history id, etc.) but left out of
@@ -66,7 +71,7 @@ const ALL_SONGS: Song[] = [
     artist: "Julieta Venegas",
     coverColor: "#B5C9A8",
     level: "3",
-    lyricsId: 932050,
+    lyricsId: 8152807,
     videoQueries: [
       "limon y sal julieta venegas",
       "limon y sal julieta venegas letra",
@@ -74,7 +79,7 @@ const ALL_SONGS: Song[] = [
       "limon y sal julieta venegas karaoke",
       "limon y sal julieta venegas cover",
     ],
-    videoIds: ["tIpzfs5tBJU"],
+    videoIds: ["J8b-o7_vids"],
   },
   {
     id: "4",
@@ -168,13 +173,14 @@ const ALL_SONGS: Song[] = [
     coverColor: "#A8B5C9",
     level: "8",
     lyricsId: 3516775,
+    lyricsOffset: 15.6,
     videoQueries: [
       "bailando enrique iglesias",
       "bailando enrique iglesias letra",
       "bailando enrique iglesias lyric video",
       "bailando karaoke español",
     ],
-    videoIds: ["b8I-7Wk_Vbc"],
+    videoIds: ["NUsoVlDFqZg"],
   },
   {
     id: "10",
@@ -216,6 +222,7 @@ const ALL_SONGS: Song[] = [
     coverColor: "#B8A9D4",
     level: "11",
     lyricsId: 1092639,
+    lyricsFixes: { "partio'": "partío" },
     videoQueries: [
       "corazon partio alejandro sanz",
       "corazon partio alejandro sanz letra",

@@ -246,7 +246,14 @@
     "vienes": "you come — from venir",
     "vuelvo": "I return; 'vuelvo a empezar' = 'I begin again' — from volver",
     "y": "and",
-    "yo": "I"
+    "yo": "I",
+    "ah": "ah (sung syllable)",
+    "ah-ah": "sung syllables with no meaning",
+    "ah-ah-ah-ah": "sung syllables with no meaning",
+    "aunque": "although / even if",
+    "estés": "you are (subjunctive) — from estar",
+    "mí": "me (after a preposition)",
+    "gracias": "thank you / thanks"
   },
   "Mejor Que Ayer": {
     "a": "to / at; 'no le temo a ser feliz'",
@@ -1170,7 +1177,8 @@
     "y": "and",
     "ya": "already / now",
     "yo": "I",
-    "partio'": "broken / split (partido, clipped as sung)"
+    "partio'": "broken / split (partido, clipped as sung)",
+    "partío": "partido, as sung: broken / split"
   },
   "Hijo de la Luna": {
     "a": "to / at (preposition)",
